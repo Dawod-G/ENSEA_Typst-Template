@@ -1,20 +1,48 @@
 name: typstyle
-# on: [push, pull_request]
-on: [workflow_dispatch]
+
+# Versions: typstyle-action follows @main to always get the latest typstyle;
+# only git-auto-commit-action, which pushes to main, is pinned to a commit SHA.
+# Dependabot (.github/dependabot.yml) proposes the updates.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
+  # Pull requests: only check the formatting, never commit
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Check formatting
+        uses: typstyle-rs/typstyle-action@main
+        with:
+          opts: --check
+
+  # main: format and commit the result
+  # (a push made with GITHUB_TOKEN does not trigger a new workflow run, so no loop)
   format:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    concurrency:
+      group: auto-commit-main
+      cancel-in-progress: false
     steps:
-    - name: Checkout
-      uses: actions/checkout@main
-      with:
-        ref: ${{ github.head_ref }}
-    - name: Run typstyle
-      uses: typstyle-rs/typstyle-action@main
-    - name: Push
-      uses: stefanzweifel/git-auto-commit-action@master
-      with:
-        commit_message: "Formatted using typstyle"
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+      - name: Run typstyle
+        uses: typstyle-rs/typstyle-action@main
+      - name: Push
+        uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
+        with:
+          commit_message: "style: format with typstyle"
