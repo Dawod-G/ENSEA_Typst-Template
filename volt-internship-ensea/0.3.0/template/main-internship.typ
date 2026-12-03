@@ -43,6 +43,8 @@
   // Optional variable, check the README for a full list
   // https://github.com/Dawod-G/ENSEA_Typst-Template/blob/main/volt-internship-ensea/0.3.0/README.md
 
+  // Language of the report: "fr" or "en"
+  lang: "fr",
   // Enable the list of figures
   enable-list-figures: true,
   // Enable the list of equations

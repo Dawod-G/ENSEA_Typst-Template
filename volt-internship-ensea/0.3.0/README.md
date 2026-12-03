@@ -24,6 +24,7 @@ typst init @preview/volt-internship-ensea:0.3.0
 | `student-info`            | `none`         | Information about the student(s)        | ✅        |
 | `title`                   | `none`         | Title of the internship report          | ✅        |
 | `internship-details`      | `none`         | Company name, location, duration, etc.  | ✅        |
+| `lang`                    | `"fr"`         | Language of the report: `"fr"` or `"en"` | ❌        |
 | `enable-abstract`         | `true`         | Enable the abstract                     | ❌        |
 | `enable-list-figures`     | `true`         | Enable the list of figures              | ❌        |
 | `enable-list-tables`      | `false`        | Enable the list of tables               | ❌        |
@@ -109,14 +110,14 @@ $ U =R times I $
 
 ### `abstract-config()`
 
-The function `abstract-config(language, doc)` defines the border and background of the abstract based on the language parameter, which can take the values `FRENCH` or `ENGLISH`.
+The function `abstract-config(language, doc)` defines the border and background of the abstract based on the language parameter, which can take the values `fr` or `en` (`FRENCH` and `ENGLISH` still work).
 
 ```typst
-#abstract-config(language: "FRENCH")[
+#abstract-config(language: "fr")[
   #lorem(25)
 ]
 
-#abstract-config(language: "ENGLISH")[
+#abstract-config(language: "en")[
   #lorem(25)
 ]
 ```
@@ -126,6 +127,10 @@ The function `abstract-config(language, doc)` defines the border and background 
 </p>
 
 ## Changelog
+
+v0.3.0 :
+- Add the variable `lang` to write the report in French (`"fr"`, default) or English (`"en"`)
+- `abstract-config()` accepts `fr` and `en`
 
 v0.2.1 :
 - Fix references to appendix headings ("showAppendices" prefix and double dot)
