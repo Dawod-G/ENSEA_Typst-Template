@@ -90,7 +90,7 @@
 
 == Une figure pour illustrer la "Liste des figures"
 #figure(
-  image("../../template/media/logo-ENSEA.png", width: 25%),
+  ensea-logo(width: 25%),
   caption: [Logo de l'ENSEA],
 )
 
