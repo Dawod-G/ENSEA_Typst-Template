@@ -108,6 +108,14 @@ $ U =R times I $
   <img src="./thumbnail/named-equation.png" width="500" />
 </p>
 
+### `ensea-logo()`
+
+The function `ensea-logo(..args)` displays the ENSEA logo shipped with the package. It takes the same arguments as `image()`, so the report needs no copy of the logo.
+
+```typst
+#figure(ensea-logo(width: 25%), caption: [Logo de l'ENSEA])
+```
+
 ### `abstract-config()`
 
 The function `abstract-config(language, doc)` defines the border and background of the abstract based on the language parameter, which can take the values `fr` or `en` (`FRENCH` and `ENGLISH` still work).

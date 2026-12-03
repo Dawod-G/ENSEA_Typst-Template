@@ -9,6 +9,10 @@
   en: (region: "gb", last-sep: " and ", objectives: "Objectives", colon: ": "),
 )
 
+// ENSEA logo of the package, usable in the report: #ensea-logo(width: 25%)
+// (the path is resolved inside the package, so the report needs no copy of it)
+#let ensea-logo(..args) = image("assets/logo-ENSEA.png", ..args)
+
 // ============================
 // MAIN CONFIGURATION
 // ============================
@@ -166,7 +170,7 @@
     #stack(
       dir: ltr, // left-to-right
       spacing: 5em, // space between contents
-      image("assets/logo-ENSEA.png", height: 40mm),
+      ensea-logo(height: 40mm),
     )
 
     #linebreak()
@@ -210,7 +214,7 @@
       #stack(
         dir: ltr,
 
-        align(left + horizon, image("assets/logo-ENSEA.png", height: 12mm)),
+        align(left + horizon, ensea-logo(height: 12mm)),
 
         align(right + bottom)[
           #text(size: 8pt)[

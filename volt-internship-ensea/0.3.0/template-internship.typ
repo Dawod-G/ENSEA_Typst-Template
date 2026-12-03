@@ -8,6 +8,10 @@
 
 #let ROSE-ENSEA = rgb("A6004C")
 
+// ENSEA logo of the package, usable in the report: #ensea-logo(width: 25%)
+// (the path is resolved inside the package, so the report needs no copy of it)
+#let ensea-logo(..args) = image("assets/logo-ENSEA.png", ..args)
+
 // Fixed texts of the template, by language.
 // Figure, table, equation and bibliography supplements are translated by Typst.
 #let STRINGS = (
@@ -455,7 +459,7 @@
     #stack(
       dir: ltr, // left-to-right
       spacing: 5em, // space between contents
-      image("assets/logo-ENSEA.png"),
+      ensea-logo(),
       company-logo,
     )
 
@@ -504,7 +508,7 @@
       #stack(
         dir: ltr,
 
-        align(left + horizon, image("assets/logo-ENSEA.png")),
+        align(left + horizon, ensea-logo()),
 
         align(center + horizon)[
           #text(size: 8pt)[

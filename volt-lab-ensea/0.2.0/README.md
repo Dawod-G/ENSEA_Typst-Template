@@ -57,6 +57,14 @@ All fields listed above are **mandatory**, except `lang`.
   <img src="./thumbnail/thumbnail-lab-2.png" width="250" />
 </p>
 
+## Custom function
+
+The function `ensea-logo(..args)` displays the ENSEA logo shipped with the package. It takes the same arguments as `image()`, so the report needs no copy of the logo.
+
+```typst
+#figure(ensea-logo(width: 25%), caption: [Logo de l'ENSEA])
+```
+
 ## Changelog
 
 v0.2.0 :

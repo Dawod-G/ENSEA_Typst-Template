@@ -59,7 +59,7 @@
 #lorem(70)
 
 == Une figure pour illustrer la "Liste des figures"
-#figure(image("media/logo-ENSEA.png", width: 25%), caption: [Logo de l'ENSEA])
+#figure(ensea-logo(width: 25%), caption: [Logo de l'ENSEA])
 
 == Une tableau pour illustrer la "Liste des tableaux" et le "Glossaire"
 #figure(
