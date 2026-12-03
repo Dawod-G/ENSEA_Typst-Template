@@ -1,0 +1,43 @@
+// English version of the report: every fixed text of the template is translated
+#import "@preview/glossy:0.8.0": *
+#show: init-glossary.with(
+  yaml("/template/glossary.yaml"),
+  term-links: true,
+)
+#import "/template-internship.typ": *
+
+#show: internship.with(
+  lang: "en",
+  abstract: abstract-config(language: "en")[#lorem(40)],
+  acknowledgements: [#lorem(40)],
+  appendices: [
+    = An appendix <appendix-a>
+    #figure(rect(), caption: [A figure in an appendix])
+    == A sub-appendix <appendix-a-1>
+  ],
+  references: bibliography("/template/references.bib", full: true),
+  company-logo: image("/template/media/logo.png"),
+  authors: ("Jane DOE", "John SMITH"),
+  student-info: [Engineering student],
+  title: [English internship report],
+  internship-details: [Internship details],
+  enable-list-figures: true,
+  enable-list-tables: true,
+  enable-list-equations: true,
+  enable-list-appendices: true,
+  enable-glossary: true,
+)
+
+= Introduction <intro>
+#figure(rect(), caption: [A figure])
+#figure(
+  table(
+    columns: 2,
+    [@ENSEA], [b],
+  ),
+  caption: [A table],
+)
+
+#named-equation($ P = I^2 times R $, <joule>, [Joule heating])
+
+See @intro, @joule, @appendix-a and @appendix-a-1, as in @newton1833philosophiae.
