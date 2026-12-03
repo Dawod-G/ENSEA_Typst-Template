@@ -29,7 +29,9 @@ Voir @intro, @annexe-a, @annexe-a-1 et @annexe-a[Appendix].
   }
 
   // Appendices are split from the main outline by the <volt-appendices> marker
-  let main = query(selector(heading).before(<volt-appendices>, inclusive: false))
+  let main = query(
+    selector(heading).before(<volt-appendices>, inclusive: false),
+  )
   let appendices = query(selector(heading).after(<volt-appendices>))
   assert.eq(appendices.map(h => h.label), (<annexe-a>, <annexe-a-1>))
   assert(main.all(h => h.at("label", default: none) != <annexe-a>))
