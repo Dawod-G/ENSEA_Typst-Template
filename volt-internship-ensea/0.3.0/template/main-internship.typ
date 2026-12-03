@@ -1,4 +1,4 @@
-#import "@preview/glossy:0.8.0": *
+#import "@preview/glossy:0.9.2": *
 #show: init-glossary.with(yaml("glossary.yaml"), term-links: true)
 #import "abstract.typ": *
 #import "acknowledgements.typ": *

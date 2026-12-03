@@ -1,6 +1,6 @@
 // English version of the report: every fixed text of the template is translated.
 // It is also compiled with --pdf-standard a-2a,ua-1 by the CI.
-#import "@preview/glossy:0.8.0": *
+#import "@preview/glossy:0.9.2": *
 #show: init-glossary.with(
   yaml("/template/glossary.yaml"),
   term-links: true,

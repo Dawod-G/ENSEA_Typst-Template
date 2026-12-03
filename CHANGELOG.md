@@ -29,6 +29,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - Exemple : les deux résumés sont séparés par `#v(1.8em)` au lieu de `#v(1.5em + 1.5em)`, pour garder le même espacement sans le titre invisible.
 - Les tests vérifient le code du dépôt au lieu de la version publiée.
 - Version minimale de Typst : 0.14.0 (PDF balisés, `math.equation(alt:)`).
+- Dépendances : hydra 0.6.3 (corrige un plantage possible sous Typst 0.15) et glossy 0.9.2. Avec glossy 0.9, un terme affiché en forme courte, longue ou complète (`@terme:short`, `:long`, `:both`) compte désormais comme sa première utilisation.
 - Le résumé anglais est déclaré en anglais britannique (`en-GB`) et non plus `en-FR`.
 
 #### Supprimé
@@ -37,6 +38,10 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - Titre invisible que `abstract-config()` insérait pour masquer le chapitre du pied de page.
 
 ### [0.2.1][internship-0.2.1] - Non publié
+
+#### Modifié
+
+- Dépendance hydra 0.6.3, qui corrige un plantage possible sous Typst 0.15.
 
 #### Corrigé
 
