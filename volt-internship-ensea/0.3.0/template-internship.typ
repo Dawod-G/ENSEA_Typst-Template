@@ -555,14 +555,21 @@
   //   },
   // )
 
-  // Acknowledgements configuration
-  counter(page).update(1)
-  heading(numbering: none, outlined: false, t.acknowledgements)
-  acknowledgements
+  // Acknowledgements and abstract (front matter):
+  // as usual in academic reports, their figures and equations are not numbered
+  // nor listed in the lists of figures, tables and equations
+  {
+    set figure(numbering: none, outlined: false)
+    set math.equation(numbering: none)
 
-  if (enable-abstract) {
-    pagebreak()
-    abstract
+    counter(page).update(1)
+    heading(numbering: none, outlined: false, t.acknowledgements)
+    acknowledgements
+
+    if (enable-abstract) {
+      pagebreak()
+      abstract
+    }
   }
 
   pagebreak()

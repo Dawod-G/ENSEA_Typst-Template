@@ -34,6 +34,8 @@ typst init @preview/volt-internship-ensea:0.3.0
 | `enable-bibliography`     | `true`         | Enable the bibliography                 | ❌        |
 | `enable-appendices`       | `true`         | Enable the appendices                   | ❌        |
 
+Figures, tables and equations placed in the acknowledgements or the abstract (front matter) are not numbered nor listed, as usual in academic reports.
+
 ## Example
 ```typst
 #import "@preview/glossy:0.8.0": *
@@ -139,6 +141,8 @@ The function `abstract-config(language, doc)` defines the border and background 
 v0.3.0 :
 - Add the variable `lang` to write the report in French (`"fr"`, default) or English (`"en"`)
 - `abstract-config()` accepts `fr` and `en`
+- Add the function `ensea-logo()`
+- Front-matter figures and equations are no longer numbered nor listed
 
 v0.2.1 :
 - Fix references to appendix headings ("showAppendices" prefix and double dot)
