@@ -10,7 +10,11 @@
 
 // ENSEA logo of the package, usable in the report: #ensea-logo(width: 25%)
 // (the path is resolved inside the package, so the report needs no copy of it)
-#let ensea-logo(..args) = image("assets/logo-ENSEA.png", ..args)
+#let ensea-logo(alt: "Logo ENSEA", ..args) = image(
+  "assets/logo-ENSEA.png",
+  alt: alt,
+  ..args,
+)
 
 // Fixed texts of the template, by language.
 // Figure, table, equation and bibliography supplements are translated by Typst.
@@ -95,7 +99,7 @@
       inset: 8pt,
       outset: 5pt,
       radius: 10pt,
-      [#set text(lang: "en")
+      [#set text(lang: "en", region: "gb")
         #heading(numbering: none, outlined: false)[Abstract]
         #doc],
     )
@@ -484,7 +488,11 @@
     #block(text(weight: 400, size: 14pt, student-info))
 
     #linebreak()
-    #block(text(weight: 700, size: 20pt, title))
+    // Title element: tagged as the document title in the PDF (accessibility)
+    // (same look as before: the title's own style and spacing are neutralized)
+    #show std.title: set text(weight: 700, size: 20pt)
+    #show std.title: set block(spacing: 0pt)
+    #block(text(weight: 700, size: 20pt, std.title(title)))
   ]
 
   linebreak()
@@ -587,7 +595,10 @@
     // make level 1 headings bold
     if it.element.func() == heading {
       v(1em, weak: true)
-      strong(it)
+      // set rule rather than strong(): a Strong tag around the entry
+      // would break the outline structure required by PDF/UA
+      set text(weight: "bold")
+      it
     } // make figure prefix bold
     else if (it.element.func() == figure) {
       v(1em, weak: true)

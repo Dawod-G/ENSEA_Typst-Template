@@ -16,8 +16,8 @@
   // VARIABLES TO MODIFY
   // ============================
 
-  // Path to the company logo
-  company-logo: image("media/logo.png"),
+  // Company logo, with a text alternative for accessibility
+  company-logo: image("media/logo.png", alt: "Logo de l'entreprise"),
 
   // Name(s) of the report author(s)
   authors: (
@@ -91,12 +91,17 @@ Dans le traité "*Philosophiæ Naturalis Principia Mathematica*" @newton1833phil
 Cette équation a un nom qui apparaît dans la "Liste des équations" :
 
 #named-equation(
-  $ P =I^2 times R $,
+  math.equation(
+    block: true,
+    alt: "P égale I au carré fois R",
+    $ P = I^2 times R $,
+  ),
   <Effet-Joule>,
   [Effet Joule],
 )
 
-Celle-ci non : $ U =R times I $
+Celle-ci non :
+#math.equation(block: true, alt: "U égale R fois I", $ U = R times I $)
 
 == Titre de niveau 2
 #lorem(50)

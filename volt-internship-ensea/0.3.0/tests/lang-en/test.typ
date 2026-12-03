@@ -1,4 +1,5 @@
-// English version of the report: every fixed text of the template is translated
+// English version of the report: every fixed text of the template is translated.
+// It is also compiled with --pdf-standard a-2a,ua-1 by the CI.
 #import "@preview/glossy:0.8.0": *
 #show: init-glossary.with(
   yaml("/template/glossary.yaml"),
@@ -12,11 +13,15 @@
   acknowledgements: [#lorem(40)],
   appendices: [
     = An appendix <appendix-a>
-    #figure(rect(), caption: [A figure in an appendix])
+    #figure(
+      rect(),
+      alt: "An empty rectangle",
+      caption: [A figure in an appendix],
+    )
     == A sub-appendix <appendix-a-1>
   ],
   references: bibliography("/template/references.bib", full: true),
-  company-logo: image("/template/media/logo.png"),
+  company-logo: image("/template/media/logo.png", alt: "Company logo"),
   authors: ("Jane DOE", "John SMITH"),
   student-info: [Engineering student],
   title: [English internship report],
@@ -29,7 +34,7 @@
 )
 
 = Introduction <intro>
-#figure(rect(), caption: [A figure])
+#figure(rect(), alt: "An empty rectangle", caption: [A figure])
 #figure(
   table(
     columns: 2,
@@ -38,6 +43,14 @@
   caption: [A table],
 )
 
-#named-equation($ P = I^2 times R $, <joule>, [Joule heating])
+#named-equation(
+  math.equation(
+    block: true,
+    alt: "P equals I squared times R",
+    $ P = I^2 times R $,
+  ),
+  <joule>,
+  [Joule heating],
+)
 
 See @intro, @joule, @appendix-a and @appendix-a-1, as in @newton1833philosophiae.

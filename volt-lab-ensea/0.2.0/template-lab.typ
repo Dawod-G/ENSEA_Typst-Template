@@ -11,7 +11,11 @@
 
 // ENSEA logo of the package, usable in the report: #ensea-logo(width: 25%)
 // (the path is resolved inside the package, so the report needs no copy of it)
-#let ensea-logo(..args) = image("assets/logo-ENSEA.png", ..args)
+#let ensea-logo(alt: "Logo ENSEA", ..args) = image(
+  "assets/logo-ENSEA.png",
+  alt: alt,
+  ..args,
+)
 
 // ============================
 // MAIN CONFIGURATION
@@ -143,7 +147,10 @@
     // make level 1 headings bold
     if it.element.func() == heading {
       v(1em, weak: true)
-      strong(it)
+      // set rule rather than strong(): a Strong tag around the entry
+      // would break the outline structure required by PDF/UA
+      set text(weight: "bold")
+      it
     } // make figure prefix bold
     else {
       v(1em, weak: true)
@@ -174,7 +181,11 @@
     )
 
     #linebreak()
-    #block(text(weight: 700, size: 22pt, title))
+    // Title element: tagged as the document title in the PDF (accessibility)
+    // (same look as before: the title's own style and spacing are neutralized)
+    #show std.title: set text(weight: 700, size: 22pt)
+    #show std.title: set block(spacing: 0pt)
+    #block(text(weight: 700, size: 22pt, std.title(title)))
 
     #linebreak()
     #block(
