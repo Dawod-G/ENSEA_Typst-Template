@@ -4,11 +4,16 @@
 // Shows `height` of an A4 page from `from` below its top edge, without the side margins.
 // The image gets an explicit height: otherwise its default `fit: "cover"` would
 // crop it around its centre to fit the available height.
-#let crop(page, from, height) = block(clip: true, width: 17cm, height: height, move(
-  dx: -2cm,
-  dy: -from,
-  image(".pages/" + str(page) + ".png", width: 21cm, height: 29.7cm),
-))
+#let crop(page, from, height) = block(
+  clip: true,
+  width: 17cm,
+  height: height,
+  move(
+    dx: -2cm,
+    dy: -from,
+    image(".pages/" + str(page) + ".png", width: 21cm, height: 29.7cm),
+  ),
+)
 
 #set page(width: 17cm, height: auto, margin: 0pt)
 #crop(6, 2.2cm, 2.5cm)
