@@ -22,7 +22,7 @@ jobs:
       TYPST_PACKAGE_CACHE_PATH: ${{ github.workspace }}/.typst-cache
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7
 
       - name: Find the latest version
         id: version
@@ -39,7 +39,7 @@ jobs:
             "$TYPST_PACKAGE_CACHE_PATH/preview/${{ matrix.package }}/${{ steps.version.outputs.version }}"
 
       - name: Setup Typst
-        uses: typst-community/setup-typst@fbac17edf51dfb2f55acc53e0519c58fc4c9f597 # v5.3.3
+        uses: typst-community/setup-typst@v5
 
       - name: Compile the template
         working-directory: ${{ steps.version.outputs.dir }}
@@ -49,7 +49,7 @@ jobs:
           done
 
       - name: Setup Tytanic
-        uses: typst-community/setup-tytanic@91194b909ce8657f9010b1052bd098bb43d6dbcb # v1.1.0
+        uses: typst-community/setup-tytanic@v1
 
       - name: Run the tests
         working-directory: ${{ steps.version.outputs.dir }}
