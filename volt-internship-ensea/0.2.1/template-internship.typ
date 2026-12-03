@@ -147,8 +147,8 @@
 #let appendices-config(doc) = {
   counter(heading).update(0)
 
-  // I hope no one will use the 'supplement' option for appendices ^_^
-  show heading.where(): set heading(supplement: "showAppendices")
+  // Marks the start of the appendices, to split them from the main outline
+  [#metadata(none) <volt-appendices>]
 
   // From the Polytechnique Typst Template by remigerme:
   // https://github.com/remigerme/typst-polytechnique
@@ -355,6 +355,24 @@
     },
   )
 
+  // References to appendix headings: "Annexe A", "Annexe A.1"
+  show ref: it => {
+    let el = it.element
+    if (
+      el != none
+        and el.func() == heading
+        and state("BACKMATTER", false).at(el.location())
+    ) {
+      let supplement = if it.supplement == auto { [Annexe] } else {
+        it.supplement
+      }
+      let nums = counter(heading).at(el.location())
+      link(el.location(), [#supplement~#numbering("A.1", ..nums)])
+    } else {
+      it
+    }
+  }
+
   // Reset figure, table and equation counters to 0 at each level-1 heading
   show heading.where(level: 1): hdr => {
     counter(figure.where(kind: image)).update(0)
@@ -546,20 +564,14 @@
       // indent: 1em,
     )
   } else {
-    // From Reddit:
-    // https://www.reddit.com/r/typst/comments/1kaqxje/comment/mppn4ie/
-    context {
-      let qrytarget = heading // ou figure, un label, un sélecteur, etc...
-      outline(
-        title: [Table des matières],
-        // indent: 1em,
-        target: selector.or(
-          ..query(qrytarget)
-            .filter(it => it.supplement != [showAppendices])
-            .map(it => it.func().where(supplement: it.supplement)),
-        ),
-      )
-    }
+    // Appendices are listed separately, in the "Liste des annexes"
+    outline(
+      title: [Table des matières],
+      // indent: 1em,
+      target: if enable-appendices {
+        selector(heading).before(<volt-appendices>, inclusive: false)
+      } else { heading },
+    )
   }
 
   // Figure contents configuration
@@ -591,9 +603,7 @@
     pagebreak()
     heading(numbering: none)[Liste des annexes]
     v(HEADING-LVL-1-SPACING - 0.5em)
-    outline(title: none, target: heading.where(
-      supplement: [showAppendices],
-    ))
+    outline(title: none, target: selector(heading).after(<volt-appendices>))
   }
 
   if (enable-glossary) {

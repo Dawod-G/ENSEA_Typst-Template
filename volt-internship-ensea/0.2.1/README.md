@@ -127,6 +127,9 @@ The function `abstract-config(language, doc)` defines the border and background 
 
 ## Changelog
 
+v0.2.1 :
+- Fix references to appendix headings ("showAppendices" prefix and double dot)
+
 v0.2.0 :
 - Add the function `named-equation()`  
 - Add a list of equations and the variable `enable-list-equations`  
