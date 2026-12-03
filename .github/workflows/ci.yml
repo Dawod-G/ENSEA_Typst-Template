@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [volt-internship-ensea, volt-lab-ensea]
+    env:
+      # Local package cache: the package under test is copied into it, so that
+      # `@preview/<package>:<version>` resolves to the code of this repository
+      TYPST_PACKAGE_CACHE_PATH: ${{ github.workspace }}/.typst-cache
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Find the latest version
+        id: version
+        run: |
+          version=$(ls "${{ matrix.package }}" | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
+          echo "Latest version: $version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "dir=${{ matrix.package }}/$version" >> "$GITHUB_OUTPUT"
+
+      - name: Use the local package instead of the published one
+        run: |
+          mkdir -p "$TYPST_PACKAGE_CACHE_PATH/preview/${{ matrix.package }}"
+          cp -r "${{ steps.version.outputs.dir }}" \
+            "$TYPST_PACKAGE_CACHE_PATH/preview/${{ matrix.package }}/${{ steps.version.outputs.version }}"
+
+      - name: Setup Typst
+        uses: typst-community/setup-typst@fbac17edf51dfb2f55acc53e0519c58fc4c9f597 # v5.3.3
+
+      - name: Compile the template
+        working-directory: ${{ steps.version.outputs.dir }}
+        run: |
+          for f in template/main-*.typ; do
+            typst compile --package-cache-path "$TYPST_PACKAGE_CACHE_PATH" "$f" "$RUNNER_TEMP/$(basename "$f" .typ).pdf"
+          done
+
+      - name: Setup Tytanic
+        uses: typst-community/setup-tytanic@91194b909ce8657f9010b1052bd098bb43d6dbcb # v1.1.0
+
+      - name: Run the tests
+        working-directory: ${{ steps.version.outputs.dir }}
+        run: tt run
