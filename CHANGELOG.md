@@ -1,0 +1,140 @@
+# Journal des modifications
+
+Toutes les modifications notables de ce dépôt sont consignées dans ce fichier.
+
+Le format s'appuie sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
+Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son propre
+[versionnage sémantique](https://semver.org/lang/fr/), daté du jour de sa publication.
+
+- [volt-internship-ensea](#volt-internship-ensea) : rapports de stage
+- [volt-lab-ensea](#volt-lab-ensea) : comptes rendus de TP
+- [Dépôt](#dépôt) : ce qui ne fait partie d'aucun paquet (README, CI)
+
+## volt-internship-ensea
+
+### [0.3.0][internship-0.3.0] - Non publié
+
+#### Ajouté
+
+- Paramètre `lang` : rapport en français (`"fr"`, par défaut) ou en anglais (`"en"`). Tous les textes fixes du template sont traduits (page de garde, « Chapitre », « Annexe », sommaire, listes, glossaire, remerciements, « et »).
+- Fonction `ensea-logo()`, qui affiche le logo ENSEA fourni par le paquet.
+- Tests `lang-en` et `front-matter`.
+
+#### Modifié
+
+- `abstract-config()` accepte `fr` et `en` ; `FRENCH` et `ENGLISH` restent acceptés.
+- Les figures, tableaux et équations des remerciements et du résumé ne sont plus numérotés ni listés, comme d'usage pour les pages liminaires.
+- Le pied de page n'affiche le chapitre en cours qu'à partir du corps du rapport.
+- Exemple : les deux résumés sont séparés par `#v(1.8em)` au lieu de `#v(1.5em + 1.5em)`, pour garder le même espacement sans le titre invisible.
+- Les tests vérifient le code du dépôt au lieu de la version publiée.
+
+#### Supprimé
+
+- Copie du logo dans `template/media/logo-ENSEA.png`, remplacée par `ensea-logo()`.
+- Titre invisible que `abstract-config()` insérait pour masquer le chapitre du pied de page.
+
+### [0.2.1][internship-0.2.1] - Non publié
+
+#### Corrigé
+
+- Les renvois vers une annexe affichaient « showAppendices Annexe A. » ; ils affichent maintenant « Annexe A » et « Annexe A.1 ».
+
+#### Ajouté
+
+- Test de non-régression `appendix-refs`.
+
+### [0.2.0][internship-0.2.0] - 2025-09-29
+
+#### Ajouté
+
+- Fonction `named-equation()`.
+- Liste des équations et variable `enable-list-equations`.
+- Numérotation des équations par chapitre (1.1, 1.2, 2.1…).
+
+#### Modifié
+
+- Numéros d'équation et préfixes de figure en gras, y compris dans les listes des figures et des tableaux.
+- Le résumé est placé juste après les remerciements.
+
+#### Corrigé
+
+- Lien du sommaire qui ne fonctionnait pas.
+- Annexes de niveau supérieur à 1 dans le sommaire.
+- Groupes du glossaire.
+- Espacement des titres.
+
+### [0.1.2][internship-0.1.2] - 2025-08-21
+
+#### Corrigé
+
+- Problème d'import.
+
+### [0.1.1][internship-0.1.1] - 2025-08-20
+
+#### Corrigé
+
+- Problème d'import (bibliographie).
+
+### [0.1.0][internship-0.1.0] - 2025-08-15
+
+- Première version.
+
+## volt-lab-ensea
+
+### [0.2.0][lab-0.2.0] - Non publié
+
+#### Ajouté
+
+- Paramètre `lang` : compte rendu en français (`"fr"`, par défaut) ou en anglais (`"en"`).
+- Fonction `ensea-logo()`, qui affiche le logo ENSEA fourni par le paquet.
+- Test `lang-en`.
+
+#### Modifié
+
+- Version minimale de Typst déclarée dans `typst.toml` (`compiler = "0.13.0"`).
+- Les tests vérifient le code du dépôt au lieu de la version publiée.
+
+#### Supprimé
+
+- Copie du logo dans `template/media/logo-ENSEA.png`, remplacée par `ensea-logo()`.
+
+### [0.1.1][lab-0.1.1] - 2025-09-29
+
+#### Modifié
+
+- Césure et justification désactivées dans le sommaire.
+- Numéros d'équation et préfixes de figure en gras.
+
+#### Corrigé
+
+- Espacement des titres.
+
+### [0.1.0][lab-0.1.0] - 2025-08-15
+
+- Première version.
+
+## Dépôt
+
+### Non publié
+
+#### Ajouté
+
+- Ce journal des modifications et la procédure de publication dans le README.
+
+#### Modifié
+
+- README : liens vers les dernières versions, choix de la langue.
+
+#### Supprimé
+
+- Bloc « Letter template » commenté du README, qui pointait vers un dossier disparu.
+
+[internship-0.3.0]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.2.0...HEAD
+[internship-0.2.1]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.2.0...HEAD
+[internship-0.2.0]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.1.2...volt-internship-ensea/v0.2.0
+[internship-0.1.2]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.1.1...volt-internship-ensea/v0.1.2
+[internship-0.1.1]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.1.0...volt-internship-ensea/v0.1.1
+[internship-0.1.0]: https://github.com/Dawod-G/ENSEA_Typst-Template/releases/tag/volt-internship-ensea/v0.1.0
+[lab-0.2.0]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-lab-ensea/v0.1.1...HEAD
+[lab-0.1.1]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-lab-ensea/v0.1.0...volt-lab-ensea/v0.1.1
+[lab-0.1.0]: https://github.com/Dawod-G/ENSEA_Typst-Template/releases/tag/volt-lab-ensea/v0.1.0

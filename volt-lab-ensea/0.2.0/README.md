@@ -67,15 +67,7 @@ The function `ensea-logo(..args)` displays the ENSEA logo shipped with the packa
 
 ## Changelog
 
-v0.2.0 :
-- Add the variable `lang` to write the report in French (`"fr"`, default) or English (`"en"`)
-
-v0.1.1 :
-- Disable hyphenation and paragraph justification in outline  
-- Add bold to equation numbering and figure prefix  
-- Fix heading spacing
-
-v0.1.0 : Initial release
+See [CHANGELOG.md](https://github.com/Dawod-G/ENSEA_Typst-Template/blob/main/CHANGELOG.md) (in French).
 
 ## Contributions
 

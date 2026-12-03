@@ -138,30 +138,7 @@ The function `abstract-config(language, doc)` defines the border and background 
 
 ## Changelog
 
-v0.3.0 :
-- Add the variable `lang` to write the report in French (`"fr"`, default) or English (`"en"`)
-- `abstract-config()` accepts `fr` and `en`
-- Add the function `ensea-logo()`
-- Front-matter figures and equations are no longer numbered nor listed
-- The footer shows the current chapter from the body only (the abstract no longer needs a hidden heading; if you separate the French and English abstracts with `#v(1.5em + 1.5em)`, use `#v(1.8em)` to keep the same spacing)
-
-v0.2.1 :
-- Fix references to appendix headings ("showAppendices" prefix and double dot)
-
-v0.2.0 :
-- Add the function `named-equation()`  
-- Add a list of equations and the variable `enable-list-equations`  
-- Add equation numbering based on chapter (e.g., 1.1, 1.2, 2.1)  
-- Add bold to equation numbering and figure prefix, and also to figure prefix in the list of tables and list of figures  
-- Move the abstract just after the acknowledgements  
-- Fix the link in the outline that isn't working  
-- Fix appendices in outline for headings with level > 1  
-- Fix groups in glossary  
-- Fix heading spacing
-
-v0.1.2 : Fix import issue  
-v0.1.1 : Fix import issue  
-v0.1.0 : Initial release
+See [CHANGELOG.md](https://github.com/Dawod-G/ENSEA_Typst-Template/blob/main/CHANGELOG.md) (in French).
 
 ## Contributions
 
