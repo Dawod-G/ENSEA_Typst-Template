@@ -52,7 +52,7 @@ Figures, tables and equations placed in the acknowledgements or the abstract (fr
   appendices: annexes(),
   references: bibliography("references.bib", full: true),
 
-  company-logo: image("media/logo.png"),
+  company-logo: image("media/logo.png", alt: "Logo de l'entreprise"),
   authors: (
     "Jean DUPONT",
   ),
@@ -84,6 +84,22 @@ Figures, tables and equations placed in the acknowledgements or the abstract (fr
   <img src="./thumbnail/thumbnail-internship-5.png" width="250" />
   <img src="./thumbnail/thumbnail-internship-6.png" width="250" />
 </p>
+
+## Accessibility
+
+The template produces a tagged PDF that complies with **PDF/UA-1** (accessibility) and **PDF/A-2a** (archiving), on condition that your own content does too. Typst (0.14 or later) checks it when you export:
+
+```sh
+typst compile --pdf-standard a-2a,ua-1 main-internship.typ
+```
+
+In the web app: *Export* → *PDF* → *PDF standard*. If something is missing, the export fails with an explanation. Checklist for your content:
+- Give every image a text alternative: `image("plot.png", alt: "…")`. The ENSEA logo already has one (`ensea-logo()`, overridable with `alt:`).
+- Give the company logo a text alternative: `company-logo: image("logo.png", alt: "Logo of …")`.
+- Give every equation a text alternative: `#math.equation(block: true, alt: "U equals R times I", $ U = R times I $)`.
+- In tables, mark the header row with `table.header(…)`.
+- Do not skip heading levels (`=` then `===`).
+- Keep `lang` consistent with the language of the report.
 
 ## Custom fonction
 ### `named-equation()`

@@ -1,4 +1,5 @@
-// English version of the lab report: every fixed text of the template is translated
+// English version of the lab report: every fixed text of the template is translated.
+// It is also compiled with --pdf-standard a-2a,ua-1 by the CI.
 #import "/template-lab.typ": *
 
 #show: report.with(
@@ -12,6 +13,6 @@
 #outline()
 
 = Introduction <intro>
-#figure(rect(), caption: [A figure])
-$ U = R times I $ <ohm>
+#figure(rect(), alt: "An empty rectangle", caption: [A figure])
+#math.equation(block: true, alt: "U equals R times I", $ U = R times I $) <ohm>
 See @intro and @ohm.
