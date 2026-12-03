@@ -106,9 +106,11 @@ In the web app: *Export* → *PDF* → *PDF standard*. If something is missing, 
 
 The function `named-equation(equation, label, name)` associates a description and a label with an equation, allowing its name to be displayed in the list of equations.
 
-The name only appears in the list of equations of a report that uses `#show: internship.with(…)` with `enable-list-equations: true`: the list entries are formatted by the template. The image below is taken from the example report.
+The name only appears in the list of equations of a report that uses `#show: internship.with(…)` with `enable-list-equations: true`: the list entries are formatted by the template. The image below is the output of this code alone: without the template, the list shows the equations but not their names.
 
 ```typst
+#import "@preview/volt-internship-ensea:0.3.0": named-equation
+
 #set math.equation(numbering: "(1)")
 
 #outline(target: math.equation, title: "List of Equations") \
@@ -125,7 +127,7 @@ $ U =R times I $
 ```
 
 <p align="center">
-  <img src="./thumbnail/named-equation.png" width="500" alt="List of equations showing the name of a named equation, and the two equations in the text" />
+  <img src="./thumbnail/named-equation.png" width="500" alt="List of equations, and a named and an unnamed equation" />
 </p>
 
 ### `ensea-logo()`
@@ -141,6 +143,8 @@ The function `ensea-logo(..args)` displays the ENSEA logo shipped with the packa
 The function `abstract-config(language, doc)` defines the border and background of the abstract based on the language parameter, which can take the values `fr` or `en` (`FRENCH` and `ENGLISH` still work).
 
 ```typst
+#import "@preview/volt-internship-ensea:0.3.0": abstract-config
+
 #abstract-config(language: "fr")[
   #lorem(25)
 ]

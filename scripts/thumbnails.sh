@@ -6,7 +6,8 @@
 #
 # - renders every page of template/main-*.typ at 300 ppi (A4: 2480x3508 px);
 # - copies the pages listed below to thumbnail/thumbnail-<prefix>-<n>.png;
-# - compiles every thumbnail/*.typ (crops of those pages) to a PNG of the same name.
+# - compiles every thumbnail/*.typ (the README examples of the custom functions)
+#   to a PNG of the same name.
 set -euo pipefail
 
 dir=${1%/}
@@ -38,7 +39,7 @@ done
 
 for src in "$dir"/thumbnail/*.typ; do
   [ -e "$src" ] || continue
-  typst compile --root "$dir" --ppi 300 "$src" "${src%.typ}.png"
+  typst compile --root "$dir" --package-cache-path "$cache" --ppi 300 "$src" "${src%.typ}.png"
 done
 
 echo "Thumbnails of $package $version regenerated."
