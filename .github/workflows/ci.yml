@@ -66,6 +66,19 @@ jobs:
             typst compile --package-cache-path "$TYPST_PACKAGE_CACHE_PATH" "$f" "$RUNNER_TEMP/$(basename "$f" .typ).pdf"
           done
 
+      # Accessibility: the example (French) and the lang-en test (English) must
+      # comply with PDF/A-2a and PDF/UA-1; the export fails otherwise
+      - name: Check PDF/A-2a and PDF/UA-1 conformance
+        if: matrix.typst == 'latest'
+        working-directory: ${{ steps.version.outputs.dir }}
+        run: |
+          for f in template/main-*.typ tests/lang-en/test.typ; do
+            [ -e "$f" ] || continue
+            echo "Checking $f"
+            typst compile --root . --package-cache-path "$TYPST_PACKAGE_CACHE_PATH" \
+              --pdf-standard a-2a,ua-1 "$f" "$RUNNER_TEMP/ua.pdf"
+          done
+
       # Tytanic embeds its own Typst: the tests run once, in the "latest" job
       - name: Setup Tytanic
         if: matrix.typst == 'latest'
