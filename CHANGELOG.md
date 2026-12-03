@@ -19,6 +19,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - Paramètre `lang` : rapport en français (`"fr"`, par défaut) ou en anglais (`"en"`). Tous les textes fixes du template sont traduits (page de garde, « Chapitre », « Annexe », sommaire, listes, glossaire, remerciements, « et »).
 - Fonction `ensea-logo()`, qui affiche le logo ENSEA fourni par le paquet.
 - Tests `lang-en` et `front-matter`.
+- Conformité **PDF/UA-1** (accessibilité) et PDF/A-2a : sommaire correctement balisé, titre de couverture balisé comme titre du document, texte alternatif par défaut pour `ensea-logo()`, textes alternatifs dans l'exemple, section « Accessibility » dans le README.
 
 #### Modifié
 
@@ -27,6 +28,8 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - Le pied de page n'affiche le chapitre en cours qu'à partir du corps du rapport.
 - Exemple : les deux résumés sont séparés par `#v(1.8em)` au lieu de `#v(1.5em + 1.5em)`, pour garder le même espacement sans le titre invisible.
 - Les tests vérifient le code du dépôt au lieu de la version publiée.
+- Version minimale de Typst : 0.14.0 (PDF balisés, `math.equation(alt:)`).
+- Le résumé anglais est déclaré en anglais britannique (`en-GB`) et non plus `en-FR`.
 
 #### Supprimé
 
@@ -88,10 +91,11 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - Paramètre `lang` : compte rendu en français (`"fr"`, par défaut) ou en anglais (`"en"`).
 - Fonction `ensea-logo()`, qui affiche le logo ENSEA fourni par le paquet.
 - Test `lang-en`.
+- Conformité **PDF/UA-1** (accessibilité) et PDF/A-2a : titre de couverture balisé comme titre du document, texte alternatif par défaut pour `ensea-logo()`, section « Accessibility » dans le README.
 
 #### Modifié
 
-- Version minimale de Typst déclarée dans `typst.toml` (`compiler = "0.13.0"`).
+- Version minimale de Typst déclarée dans `typst.toml` : 0.14.0 (PDF balisés).
 - Les tests vérifient le code du dépôt au lieu de la version publiée.
 
 #### Supprimé
