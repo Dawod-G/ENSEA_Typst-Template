@@ -1,0 +1,69 @@
+name: maintain-main
+
+# Everything that is committed automatically on main, in a single job and a
+# single commit: formatting, README links and thumbnails.
+# One workflow avoids the cancelled runs and the races between several
+# workflows pushing to main. If two pushes come close together, the pending run
+# may be replaced by the newest one, which works on the latest state anyway.
+#
+# Versions: typstyle-action follows @main to always get the latest typstyle;
+# only git-auto-commit-action, which pushes to main, is pinned to a commit SHA.
+# Dependabot (.github/dependabot.yml) proposes the updates.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  maintain:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: maintain-main
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0 # release tags are needed to skip published versions
+
+      - name: Format with typstyle
+        uses: typstyle-rs/typstyle-action@main
+
+      - name: Update the README links to the latest versions
+        run: |
+          for package in volt-internship-ensea volt-lab-ensea; do
+            new=$(ls "$package" | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
+            old=$(grep -oP "$package/\K[0-9]+\.[0-9]+\.[0-9]+" README.md | head -n 1)
+            echo "$package: $old -> $new"
+            sed -i "s#$package/$old#$package/$new#g" README.md
+          done
+          internship=$(ls volt-internship-ensea | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
+          lab=$(ls volt-lab-ensea | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
+          sed -i "s/## Internship template: for internship reports.*/## Internship template: for internship reports (v$internship)/" README.md
+          sed -i "s/## Lab template: for lab reports.*/## Lab template: for lab reports (v$lab)/" README.md
+
+      - name: Setup Typst
+        uses: typst-community/setup-typst@v5
+
+      # A version that has a release tag (volt-<package>/vX.Y.Z) is published on
+      # Typst Universe: its thumbnails are left untouched
+      - name: Regenerate the thumbnails
+        run: |
+          for package in volt-internship-ensea volt-lab-ensea; do
+            version=$(ls "$package" | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
+            if git rev-parse -q --verify "refs/tags/$package/v$version" > /dev/null; then
+              echo "$package $version is published (tag found): skipped"
+              continue
+            fi
+            bash scripts/thumbnails.sh "$package/$version"
+          done
+
+      # A push made with GITHUB_TOKEN does not trigger a new workflow run, so no loop
+      - name: Commit
+        uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
+        with:
+          commit_message: "chore: maintain main (format, README links, thumbnails)"
