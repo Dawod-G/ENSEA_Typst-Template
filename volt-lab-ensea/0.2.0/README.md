@@ -23,8 +23,9 @@ typst init @preview/volt-lab-ensea:0.2.0
 | `authors`        | `none`        | Name(s) of the student(s) contributing to the report |
 | `student-info`   | `none`        | Information about the student(s)                     |
 | `lab-description`| `none`        | Description of the lab objectives                    |
+| `lang`           | `"fr"`        | Language of the report: `"fr"` or `"en"` (optional)  |
 
-All fields listed above are **mandatory**.
+All fields listed above are **mandatory**, except `lang`.
 
 ## Example
 
@@ -57,6 +58,9 @@ All fields listed above are **mandatory**.
 </p>
 
 ## Changelog
+
+v0.2.0 :
+- Add the variable `lang` to write the report in French (`"fr"`, default) or English (`"en"`)
 
 v0.1.1 :
 - Disable hyphenation and paragraph justification in outline  

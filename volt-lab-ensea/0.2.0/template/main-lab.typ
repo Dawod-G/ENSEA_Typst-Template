@@ -19,6 +19,9 @@
     Promotion 20XX #linebreak()
     Année 20XX/20XX],
 
+  // Language of the report: "fr" or "en"
+  lang: "fr",
+
   // Description of the lab objectives
   lab-description: [
     - #lorem(15) #linebreak()
