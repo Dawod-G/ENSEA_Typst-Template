@@ -143,6 +143,7 @@ v0.3.0 :
 - `abstract-config()` accepts `fr` and `en`
 - Add the function `ensea-logo()`
 - Front-matter figures and equations are no longer numbered nor listed
+- The footer shows the current chapter from the body only (the abstract no longer needs a hidden heading; if you separate the French and English abstracts with `#v(1.5em + 1.5em)`, use `#v(1.8em)` to keep the same spacing)
 
 v0.2.1 :
 - Fix references to appendix headings ("showAppendices" prefix and double dot)
