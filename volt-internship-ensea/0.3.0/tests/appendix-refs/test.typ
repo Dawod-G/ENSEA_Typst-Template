@@ -1,6 +1,6 @@
 // Regression test: references to appendix headings
 // must read "Annexe A" / "Annexe A.1", not "showAppendices Annexe A."
-#import "@preview/volt-internship-ensea:0.3.0": *
+#import "/template-internship.typ": *
 
 #show: internship.with(
   company-logo: image("../../template/media/logo.png"),

@@ -3,11 +3,28 @@
   yaml("../../template/glossary.yaml"),
   term-links: true,
 )
-#import "../../template/abstract.typ": *
 #import "../../template/acknowledgements.typ": *
 #import "../../template/appendices.typ": *
 
-#import "@preview/volt-internship-ensea:0.3.0": *
+// Test the local code of the package, not the published version
+#import "/template-internship.typ": *
+
+// Same as template/abstract.typ, which imports the published package
+#let abstract() = [
+  #abstract-config(language: "fr")[
+    #lorem(70)
+
+    #underline()[*Mots clés*] : #lorem(5)
+  ]
+
+  #v(1.5em + 1.5em)
+
+  #abstract-config(language: "en")[
+    #lorem(70)
+
+    #underline()[*Keywords*]: #lorem(5)
+  ]
+]
 
 #show: internship.with(
   abstract: abstract(),

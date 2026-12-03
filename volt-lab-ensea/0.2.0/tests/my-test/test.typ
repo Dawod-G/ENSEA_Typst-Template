@@ -1,4 +1,5 @@
-#import "@preview/volt-lab-ensea:0.2.0": *
+// Test the local code of the package, not the published version
+#import "/template-lab.typ": *
 
 // ============================
 // VARIABLES TO MODIFY
