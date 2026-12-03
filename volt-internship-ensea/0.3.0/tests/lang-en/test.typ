@@ -30,7 +30,13 @@
 
 = Introduction <intro>
 #figure(rect(), caption: [A figure])
-#figure(table(columns: 2, [@ENSEA], [b]), caption: [A table])
+#figure(
+  table(
+    columns: 2,
+    [@ENSEA], [b],
+  ),
+  caption: [A table],
+)
 
 #named-equation($ P = I^2 times R $, <joule>, [Joule heating])
 
