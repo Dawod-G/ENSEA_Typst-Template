@@ -1,5 +1,5 @@
 #import "@preview/glossy:0.8.0": *
-#import "@preview/hydra:0.6.2": anchor, hydra
+#import "@preview/hydra:0.6.2": anchor, hydra, selectors
 
 // Global variables
 #let HEADING-LVL-1-SPACING = 1.5em
@@ -78,7 +78,6 @@
 #let abstract-config(language: none, doc) = {
   // "FRENCH" and "ENGLISH" are kept for compatibility with versions < 0.3.0
   if language in ("fr", "FRENCH") {
-    text(size: 0pt)[#heading(outlined: false, numbering: none)[]] // to avoid Hydra(1) in the footer
     block(
       fill: none,
       stroke: rgb("CCCCCC"),
@@ -90,7 +89,6 @@
         #doc],
     )
   } else if language in ("en", "ENGLISH") {
-    text(size: 0pt)[#heading(outlined: false, numbering: none)[]] // to avoid Hydra(1) in the footer
     block(
       fill: rgb("EEEEEE"),
       stroke: rgb("EEEEEE"),
@@ -534,7 +532,16 @@
 
         align(left + top)[#text(size: 8pt)[
           #box(width: 85%)[
-            #emph(hydra(1))
+            // Current chapter, from the body only: the front matter
+            // (acknowledgements, abstract, outlines, glossary) is skipped
+            #if here().page() >= locate(<volt-body>).page() {
+              emph(hydra(selectors.custom(
+                heading.where(level: 1),
+                filter: (ctx, e) => (
+                  query(selector(<volt-body>).before(e.location())).len() > 0
+                ),
+              )))
+            }
           ]
         ]],
 
@@ -681,6 +688,8 @@
   // counter(page).update(1)
   // set page(numbering: "1/1")
 
+  // Marks the start of the body, from which the footer shows the chapter
+  [#metadata(none) <volt-body>]
   body
 
   // Bibliography configuration

@@ -17,7 +17,7 @@
     #underline()[*Mots clés*] : #lorem(5)
   ]
 
-  #v(1.5em + 1.5em)
+  #v(1.8em)
 
   #abstract-config(language: "en")[
     #lorem(70)
