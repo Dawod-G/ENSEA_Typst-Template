@@ -16,6 +16,8 @@ jobs:
       fail-fast: false
       matrix:
         package: [volt-internship-ensea, volt-lab-ensea]
+        # minimum: the `compiler` version declared in typst.toml
+        typst: [minimum, latest]
     env:
       # Local package cache: the package under test is copied into it, so that
       # `@preview/<package>:<version>` resolves to the code of this repository
@@ -32,6 +34,20 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "dir=${{ matrix.package }}/$version" >> "$GITHUB_OUTPUT"
 
+      - name: Choose the Typst version
+        id: typst
+        run: |
+          typst_version=latest
+          if [ "${{ matrix.typst }}" = minimum ]; then
+            typst_version=$(grep -oP '^compiler\s*=\s*"\K[^"]+' "${{ steps.version.outputs.dir }}/typst.toml" || true)
+            if [ -z "$typst_version" ]; then
+              echo "::warning::no compiler field in typst.toml, testing with the latest Typst"
+              typst_version=latest
+            fi
+          fi
+          echo "Typst version: $typst_version"
+          echo "version=$typst_version" >> "$GITHUB_OUTPUT"
+
       - name: Use the local package instead of the published one
         run: |
           mkdir -p "$TYPST_PACKAGE_CACHE_PATH/preview/${{ matrix.package }}"
@@ -40,6 +56,8 @@ jobs:
 
       - name: Setup Typst
         uses: typst-community/setup-typst@v5
+        with:
+          typst-version: ${{ steps.typst.outputs.version }}
 
       - name: Compile the template
         working-directory: ${{ steps.version.outputs.dir }}
@@ -48,9 +66,12 @@ jobs:
             typst compile --package-cache-path "$TYPST_PACKAGE_CACHE_PATH" "$f" "$RUNNER_TEMP/$(basename "$f" .typ).pdf"
           done
 
+      # Tytanic embeds its own Typst: the tests run once, in the "latest" job
       - name: Setup Tytanic
+        if: matrix.typst == 'latest'
         uses: typst-community/setup-tytanic@v1
 
       - name: Run the tests
+        if: matrix.typst == 'latest'
         working-directory: ${{ steps.version.outputs.dir }}
         run: tt run
