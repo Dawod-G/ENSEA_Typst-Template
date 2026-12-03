@@ -90,6 +90,8 @@ Figures, tables and equations placed in the acknowledgements or the abstract (fr
 
 The function `named-equation(equation, label, name)` associates a description and a label with an equation, allowing its name to be displayed in the list of equations.
 
+The name only appears in the list of equations of a report that uses `#show: internship.with(…)` with `enable-list-equations: true`: the list entries are formatted by the template. The image below is taken from the example report.
+
 ```typst
 #set math.equation(numbering: "(1)")
 

@@ -120,6 +120,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 #### Ajouté
 
 - Ce journal des modifications et la procédure de publication dans le README.
+- Vignettes générées depuis l'exemple : script `scripts/thumbnails.sh` et workflow `thumbnails`, qui les régénère à chaque push sur `main` pour les versions sans tag. Les extraits `abstract-config.png` et `named-equation.png` sont des recadrages de pages de l'exemple (`thumbnail/*.typ`).
 
 #### Modifié
 

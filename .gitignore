@@ -22,3 +22,6 @@
 
 # End of https://www.toptal.com/developers/gitignore/api/visualstudiocode
 notepad.txt
+
+# Pages rendered by scripts/thumbnails.sh (removed when it ends)
+**/thumbnail/.pages/
