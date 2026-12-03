@@ -29,6 +29,19 @@ Custom templates for documents made at ENSEA, in French or English (`lang: "fr"`
   <img src="volt-internship-ensea/0.3.0/thumbnail/thumbnail-internship-6.png" width="250" />
 </p>
 
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) (in French).
+
+## Releasing a new version
+
+1. Copy the latest version folder (e.g. `volt-internship-ensea/0.3.0`) to the new version number.
+2. Bump the version in `typst.toml`, the `@preview` imports of `template/` and the README links.
+3. Make the changes, then move the `CHANGELOG.md` entry from "Non publié" to the new version with its date.
+4. Submit the folder to [typst/packages](https://github.com/typst/packages).
+5. Once it is published, tag the commit of `main`:
+   `git tag -a volt-internship-ensea/v0.3.0 -m "volt-internship-ensea 0.3.0 (published on Typst Universe)"`, then `git push origin --tags`.
+
 ## Contributions
 
 If you find any issues or have suggestions for improvements, feel free to open an issue or submit a pull request. 
