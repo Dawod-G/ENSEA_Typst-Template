@@ -131,7 +131,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - Ce journal des modifications et la procédure de publication dans le README.
 - Vignettes générées depuis l'exemple : script `scripts/thumbnails.sh`, lancé à chaque push sur `main` pour les versions sans tag.
 - Workflow unique `maintain-main` pour tout ce qui est commité automatiquement sur `main` (formatage typstyle, liens du README, vignettes), en un seul commit. Il remplace `update-README-links`, `thumbnails` et le job de formatage de `typstyle`, qui ne fait plus que vérifier les PR.
-- Vérification PDF/A-2a + PDF/UA-1 (accessibilité) des exemples et des tests anglais dans la CI. Les images `abstract-config.png` et `named-equation.png` sont le rendu du code des exemples du README (`thumbnail/*.typ`).
+- Vérification PDF/A-2a + PDF/UA-1 (accessibilité) des exemples et des tests anglais dans la CI. Les images `abstract-config.png` et `named-equation.png` sont le rendu du code des exemples du README, que le script lit directement dans le README.
 
 #### Modifié
 

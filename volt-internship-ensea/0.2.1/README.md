@@ -87,7 +87,11 @@ typst init @preview/volt-internship-ensea:0.2.1
 
 The function `named-equation(equation, label, name)` associates a description and a label with an equation, allowing its name to be displayed in the list of equations.
 
+The name only appears in the list of equations of a report that uses `#show: internship.with(…)` with `enable-list-equations: true`: the list entries are formatted by the template. The image below is the output of this code alone: without the template, the list shows the equations but not their names.
+
 ```typst
+#import "@preview/volt-internship-ensea:0.2.1": named-equation
+
 #set math.equation(numbering: "(1)")
 
 #outline(target: math.equation, title: "List of Equations") \
@@ -104,7 +108,7 @@ $ U =R times I $
 ```
 
 <p align="center">
-  <img src="./thumbnail/named-equation.png" width="500" alt="List of equations showing the name of a named equation, and the two equations in the text" />
+  <img src="./thumbnail/named-equation.png" width="500" alt="List of equations, and a named and an unnamed equation" />
 </p>
 
 ### `abstract-config()`
@@ -112,9 +116,13 @@ $ U =R times I $
 The function `abstract-config(language, doc)` defines the border and background of the abstract based on the language parameter, which can take the values `FRENCH` or `ENGLISH`.
 
 ```typst
+#import "@preview/volt-internship-ensea:0.2.1": abstract-config
+
 #abstract-config(language: "FRENCH")[
   #lorem(25)
 ]
+
+#v(1.5em + 1.5em)
 
 #abstract-config(language: "ENGLISH")[
   #lorem(25)
