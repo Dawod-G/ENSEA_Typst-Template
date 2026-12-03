@@ -3,6 +3,12 @@
 #let HEADING-LVL-2-SPACING = 1.25em
 #let HEADING-LVL-3-SPACING = 1em
 
+// Fixed texts of the template, by language
+#let STRINGS = (
+  fr: (region: "fr", last-sep: " et ", objectives: "Objectifs", colon: " : "),
+  en: (region: "gb", last-sep: " and ", objectives: "Objectives", colon: ": "),
+)
+
 // ============================
 // MAIN CONFIGURATION
 // ============================
@@ -12,6 +18,7 @@
   authors: none,
   student-info: none,
   lab-description: none,
+  lang: "fr", // "fr" or "en"
   body,
 ) = {
   // Check if all mandatory variables are defined.
@@ -39,6 +46,11 @@
     )
   }
 
+  if lang not in STRINGS {
+    panic("The `lang` variable must be either \"fr\" or \"en\".")
+  }
+  let t = STRINGS.at(lang)
+
   set document(author: authors, title: title)
 
   set page(paper: "a4", margin: auto)
@@ -46,11 +58,12 @@
   // if "weak: true", the page break is skipped if the current page is already empty
   set pagebreak(weak: true)
 
-  set text(font: "New Computer Modern", size: 10pt, lang: "fr", region: "fr")
-  // for English: lang: 'en' and region: 'us'
-  // For other languages/regions, refer to this page:
-  // lang: https://en.wikipedia.org/wiki/ISO_639
-  // region: https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2
+  set text(
+    font: "New Computer Modern",
+    size: 10pt,
+    lang: lang,
+    region: t.region,
+  )
 
   // Display links in blue.
   show link: set text(fill: blue.darken(40%))
@@ -165,7 +178,7 @@
         weight: 700,
         size: 16pt,
         [#(
-          authors.map(strong).join(", ", last: " et ")
+          authors.map(strong).join(", ", last: t.last-sep)
         )],
       ),
     )
@@ -178,7 +191,7 @@
         text(
           weight: 400,
           size: 12pt,
-          [#underline[*Objectifs*] : #lab-description],
+          [#underline[*#t.objectives*]#t.colon#lab-description],
         ),
       )
     ]
@@ -216,7 +229,7 @@
 
         align(left + top)[#text(size: 8pt)[
           #box(width: 85%)[#(
-            authors.join(", ", last: " et ")
+            authors.join(", ", last: t.last-sep)
           )]]],
 
         align(right + top)[#text(size: 8pt)[
