@@ -75,14 +75,14 @@ Figures, tables and equations placed in the acknowledgements or the abstract (fr
 ```
 
 <p align="center">
-  <img src="./thumbnail/thumbnail-internship-1.png" width="250" />
-  <img src="./thumbnail/thumbnail-internship-2.png" width="250" />
+  <img src="./thumbnail/thumbnail-internship-1.png" width="250" alt="Cover page of the internship report" />
+  <img src="./thumbnail/thumbnail-internship-2.png" width="250" alt="Acknowledgements page" />
   <br/>
-  <img src="./thumbnail/thumbnail-internship-3.png" width="250" />
-  <img src="./thumbnail/thumbnail-internship-4.png" width="250" />
+  <img src="./thumbnail/thumbnail-internship-3.png" width="250" alt="French and English abstracts" />
+  <img src="./thumbnail/thumbnail-internship-4.png" width="250" alt="Table of contents" />
     <br/>
-  <img src="./thumbnail/thumbnail-internship-5.png" width="250" />
-  <img src="./thumbnail/thumbnail-internship-6.png" width="250" />
+  <img src="./thumbnail/thumbnail-internship-5.png" width="250" alt="Introduction chapter with a figure, a table and a citation" />
+  <img src="./thumbnail/thumbnail-internship-6.png" width="250" alt="Appendix with a figure" />
 </p>
 
 ## Accessibility
@@ -125,7 +125,7 @@ $ U =R times I $
 ```
 
 <p align="center">
-  <img src="./thumbnail/named-equation.png" width="500" />
+  <img src="./thumbnail/named-equation.png" width="500" alt="List of equations showing the name of a named equation, and the two equations in the text" />
 </p>
 
 ### `ensea-logo()`
@@ -151,7 +151,7 @@ The function `abstract-config(language, doc)` defines the border and background 
 ```
 
 <p align="center">
-  <img src="./thumbnail/abstract-config.png" width="500" />
+  <img src="./thumbnail/abstract-config.png" width="500" alt="French abstract in a bordered box and English abstract in a grey box" />
 </p>
 
 ## Changelog
