@@ -8,7 +8,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 
 - [volt-internship-ensea](#volt-internship-ensea) : rapports de stage
 - [volt-lab-ensea](#volt-lab-ensea) : comptes rendus de TP
-- [Dépôt](#dépôt) : ce qui ne fait partie d'aucun paquet (README, CI)
+- [Dépôt](#depot) : ce qui ne fait partie d'aucun paquet (README, CI)
 
 ## volt-internship-ensea
 
@@ -117,7 +117,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 
 - Première version.
 
-## Dépôt
+## <a id="depot"></a>Dépôt
 
 ### Non publié
 
