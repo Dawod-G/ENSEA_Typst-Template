@@ -195,24 +195,21 @@
   // Marks the start of the appendices, to split them from the main outline
   [#metadata(none) <volt-appendices>]
 
-  // From the Polytechnique Typst Template by remigerme:
-  // https://github.com/remigerme/typst-polytechnique
-  let appendix(body, title: STRINGS.at(lang).appendix) = {
-    // From https://github.com/typst/typst/discussions/3630
-    set heading(
-      numbering: (..nums) => {
-        let vals = nums.pos()
-        let s = ""
-        if vals.len() == 1 {
-          s += title + " "
-        }
-        s += numbering("A.1.", ..vals)
-        s
-      },
-    )
-    doc
-  }
-  show: appendix
+  // "Annexe A." for level-1 headings, "A.1." below
+  // From https://github.com/typst/typst/discussions/3630
+  let title = STRINGS.at(lang).appendix
+  set heading(
+    numbering: (..nums) => {
+      let vals = nums.pos()
+      let s = ""
+      if vals.len() == 1 {
+        s += title + " "
+      }
+      s += numbering("A.1.", ..vals)
+      s
+    },
+  )
+  doc
 }
 
 // ============================
@@ -364,8 +361,8 @@
 
   // Adapted from the Typst forum:
   // https://forum.typst.app/t/how-to-change-numbering-in-appendix/1716/5
+  // (the heading numbering of the appendices is set in appendices-config)
   let BACKMATTER(content) = {
-    set heading(numbering: "A.1")
     counter(heading).update(0)
     state("BACKMATTER").update(true)
     content
