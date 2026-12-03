@@ -8,6 +8,49 @@
 
 #let ROSE-ENSEA = rgb("A6004C")
 
+// Fixed texts of the template, by language.
+// Figure, table, equation and bibliography supplements are translated by Typst.
+#let STRINGS = (
+  fr: (
+    region: "fr",
+    last-sep: " et ",
+    chapter: "Chapitre",
+    section: "Section",
+    appendix: "Annexe",
+    report: "RAPPORT DE STAGE",
+    acknowledgements: "Remerciements",
+    contents: "Table des matières",
+    list-figures: "Liste des figures",
+    list-tables: "Liste des tableaux",
+    list-equations: "Liste des équations",
+    list-appendices: "Liste des annexes",
+    glossary: "Glossaire",
+    school-info: [Établissement public, sous tutelle du ministère de l'Enseignement Supérieur et de la Recherche #linebreak()
+      Habilité par la CTI à délivrer le diplôme d'Ingénieur #linebreak()
+      Membre de la Conférence des grandes écoles #linebreak()
+      Membre de CY-Alliance],
+  ),
+  en: (
+    region: "gb",
+    last-sep: " and ",
+    chapter: "Chapter",
+    section: "Section",
+    appendix: "Appendix",
+    report: "INTERNSHIP REPORT",
+    acknowledgements: "Acknowledgements",
+    contents: "Contents",
+    list-figures: "List of Figures",
+    list-tables: "List of Tables",
+    list-equations: "List of Equations",
+    list-appendices: "List of Appendices",
+    glossary: "Glossary",
+    school-info: [Public institution under the supervision of the French Ministry of Higher Education and Research #linebreak()
+      Accredited by the CTI to award the engineering degree #linebreak()
+      Member of the Conférence des grandes écoles #linebreak()
+      Member of CY-Alliance],
+  ),
+)
+
 // ============================
 // NAMED EQUATIONS
 // Adapted from the Typst Discord
@@ -29,7 +72,8 @@
 // ============================
 
 #let abstract-config(language: none, doc) = {
-  if language == "FRENCH" {
+  // "FRENCH" and "ENGLISH" are kept for compatibility with versions < 0.3.0
+  if language in ("fr", "FRENCH") {
     text(size: 0pt)[#heading(outlined: false, numbering: none)[]] // to avoid Hydra(1) in the footer
     block(
       fill: none,
@@ -37,10 +81,11 @@
       inset: 8pt,
       outset: 5pt,
       radius: 10pt,
-      [#heading(numbering: none, outlined: false)[Résumé]
+      [#set text(lang: "fr", region: "fr")
+        #heading(numbering: none, outlined: false)[Résumé]
         #doc],
     )
-  } else if language == "ENGLISH" {
+  } else if language in ("en", "ENGLISH") {
     text(size: 0pt)[#heading(outlined: false, numbering: none)[]] // to avoid Hydra(1) in the footer
     block(
       fill: rgb("EEEEEE"),
@@ -53,7 +98,7 @@
         #doc],
     )
   } else {
-    panic("Language must be either `FRENCH` or `ENGLISH`")
+    panic("Language must be either `fr` or `en`")
   }
 }
 
@@ -144,7 +189,7 @@
 // APPENDIX CONFIGURATION
 // ============================
 
-#let appendices-config(doc) = {
+#let appendices-config(doc, lang: "fr") = {
   counter(heading).update(0)
 
   // Marks the start of the appendices, to split them from the main outline
@@ -152,7 +197,7 @@
 
   // From the Polytechnique Typst Template by remigerme:
   // https://github.com/remigerme/typst-polytechnique
-  let appendix(body, title: "Annexe") = {
+  let appendix(body, title: STRINGS.at(lang).appendix) = {
     // From https://github.com/typst/typst/discussions/3630
     set heading(
       numbering: (..nums) => {
@@ -190,6 +235,7 @@
   enable-abstract: true,
   enable-bibliography: true,
   enable-appendices: true,
+  lang: "fr", // "fr" or "en"
   // File to import
   abstract: none,
   acknowledgements: none,
@@ -228,6 +274,11 @@
     )
   }
 
+  if lang not in STRINGS {
+    panic("The `lang` variable must be either \"fr\" or \"en\".")
+  }
+  let t = STRINGS.at(lang)
+
   set document(author: authors, title: title)
 
   set page(paper: "a4", margin: auto)
@@ -235,11 +286,12 @@
   // if "weak: true", the page break is skipped if the current page is already empty
   set pagebreak(weak: true)
 
-  set text(font: "New Computer Modern", size: 10pt, lang: "fr", region: "fr")
-  // for English: lang: 'en' and region: 'us'
-  // For other languages/regions, refer to this page:
-  // lang: https://en.wikipedia.org/wiki/ISO_639
-  // region: https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2
+  set text(
+    font: "New Computer Modern",
+    size: 10pt,
+    lang: lang,
+    region: t.region,
+  )
 
   // Display links in blue, except in the outline
   show link: it => {
@@ -268,8 +320,8 @@
     it
   }
 
-  show heading: set heading(supplement: "Section")
-  show heading.where(level: 1): set heading(supplement: "Chapitre")
+  show heading: set heading(supplement: t.section)
+  show heading.where(level: 1): set heading(supplement: t.chapter)
 
   show heading: it => [
     #underline()[#it]
@@ -363,7 +415,7 @@
         and el.func() == heading
         and state("BACKMATTER", false).at(el.location())
     ) {
-      let supplement = if it.supplement == auto { [Annexe] } else {
+      let supplement = if it.supplement == auto { t.appendix } else {
         it.supplement
       }
       let nums = counter(heading).at(el.location())
@@ -397,10 +449,7 @@
       text(
         weight: 400,
         size: 14pt,
-        [Établissement public, sous tutelle du ministère de l'Enseignement Supérieur et de la Recherche #linebreak()
-          Habilité par la CTI à délivrer le diplôme d'Ingénieur #linebreak()
-          Membre de la Conférence des grandes écoles #linebreak()
-          Membre de CY-Alliance],
+        t.school-info,
       ),
     )
 
@@ -418,7 +467,7 @@
       text(
         weight: 700,
         size: 22pt,
-        [RAPPORT DE STAGE],
+        t.report,
       ),
     )
 
@@ -428,7 +477,7 @@
         weight: 700,
         size: 16pt,
         [#(
-          authors.map(strong).join(", ", last: " et ")
+          authors.map(strong).join(", ", last: t.last-sep)
         )],
       ),
     )
@@ -464,7 +513,7 @@
           #text(size: 8pt)[
             #box(width: 75%)[
               #(
-                authors.join(", ", last: " et ")
+                authors.join(", ", last: t.last-sep)
               ) \
               #title
             ]]
@@ -507,7 +556,7 @@
 
   // Acknowledgements configuration
   counter(page).update(1)
-  heading(numbering: none, outlined: false)[Remerciements]
+  heading(numbering: none, outlined: false, t.acknowledgements)
   acknowledgements
 
   if (enable-abstract) {
@@ -560,13 +609,13 @@
 
   if not (enable-list-appendices) {
     outline(
-      title: [Table des matières],
+      title: t.contents,
       // indent: 1em,
     )
   } else {
     // Appendices are listed separately, in the "Liste des annexes"
     outline(
-      title: [Table des matières],
+      title: t.contents,
       // indent: 1em,
       target: if enable-appendices {
         selector(heading).before(<volt-appendices>, inclusive: false)
@@ -577,7 +626,7 @@
   // Figure contents configuration
   if (enable-list-figures) {
     pagebreak()
-    heading(numbering: none)[Liste des figures]
+    heading(numbering: none, t.list-figures)
     v(HEADING-LVL-1-SPACING - 0.5em)
     outline(title: none, target: figure.where(kind: image))
   }
@@ -585,7 +634,7 @@
   // Table contents configuration
   if (enable-list-tables) {
     pagebreak()
-    heading(numbering: none)[Liste des tableaux]
+    heading(numbering: none, t.list-tables)
     v(HEADING-LVL-1-SPACING - 0.5em)
     outline(title: none, target: figure.where(kind: table))
   }
@@ -593,7 +642,7 @@
   // Equation contents configuration
   if (enable-list-equations) {
     pagebreak()
-    heading(numbering: none)[Liste des équations]
+    heading(numbering: none, t.list-equations)
     v(HEADING-LVL-1-SPACING - 0.5em)
     outline(title: none, target: math.equation)
   }
@@ -601,7 +650,7 @@
   // Appendix contents configuration
   if (enable-list-appendices) and (enable-appendices) {
     pagebreak()
-    heading(numbering: none)[Liste des annexes]
+    heading(numbering: none, t.list-appendices)
     v(HEADING-LVL-1-SPACING - 0.5em)
     outline(title: none, target: selector(heading).after(<volt-appendices>))
   }
@@ -609,7 +658,7 @@
   if (enable-glossary) {
     pagebreak()
     glossary-config(glossary(
-      title: "Glossaire",
+      title: t.glossary,
       theme: my-glossary-theme,
       sort: true,
       ignore-case: false,
@@ -638,6 +687,6 @@
   if (enable-appendices) {
     pagebreak()
     show: BACKMATTER // to change numbering style in Appendix
-    appendices-config(appendices)
+    appendices-config(appendices, lang: lang)
   }
 }
