@@ -18,7 +18,6 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 
 - Paramètre `lang` : rapport en français (`"fr"`, par défaut) ou en anglais (`"en"`). Tous les textes fixes du template sont traduits (page de garde, « Chapitre », « Annexe », sommaire, listes, glossaire, remerciements, « et »).
 - Fonction `ensea-logo()`, qui affiche le logo ENSEA fourni par le paquet.
-- Tests `lang-en` et `front-matter`.
 - Conformité **PDF/UA-1** (accessibilité) et PDF/A-2a : sommaire correctement balisé, titre de couverture balisé comme titre du document, texte alternatif par défaut pour `ensea-logo()`, textes alternatifs dans l'exemple, section « Accessibility » dans le README.
 
 #### Modifié
@@ -27,7 +26,6 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - Les figures, tableaux et équations des remerciements et du résumé ne sont plus numérotés ni listés, comme d'usage pour les pages liminaires.
 - Le pied de page n'affiche le chapitre en cours qu'à partir du corps du rapport.
 - Exemple : les deux résumés sont séparés par `#v(1.8em)` au lieu de `#v(1.5em + 1.5em)`, pour garder le même espacement sans le titre invisible.
-- Les tests vérifient le code du dépôt au lieu de la version publiée.
 - Version minimale de Typst : 0.14.0 (PDF balisés, `math.equation(alt:)`).
 - Dépendances : hydra 0.6.3 (corrige un plantage possible sous Typst 0.15) et glossy 0.9.2. Avec glossy 0.9, un terme affiché en forme courte, longue ou complète (`@terme:short`, `:long`, `:both`) compte désormais comme sa première utilisation.
 - Le résumé anglais est déclaré en anglais britannique (`en-GB`) et non plus `en-FR`.
@@ -46,10 +44,6 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 #### Corrigé
 
 - Les renvois vers une annexe affichaient « showAppendices Annexe A. » ; ils affichent maintenant « Annexe A » et « Annexe A.1 ».
-
-#### Ajouté
-
-- Test de non-régression `appendix-refs`.
 
 ### [0.2.0][internship-0.2.0] - 2025-09-29
 
@@ -89,19 +83,17 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 
 ## volt-lab-ensea
 
-### [0.2.0][lab-0.2.0] - Non publié
+### [0.2.0][lab-0.2.0] - 2026-12-04
 
 #### Ajouté
 
 - Paramètre `lang` : compte rendu en français (`"fr"`, par défaut) ou en anglais (`"en"`).
 - Fonction `ensea-logo()`, qui affiche le logo ENSEA fourni par le paquet.
-- Test `lang-en`.
 - Conformité **PDF/UA-1** (accessibilité) et PDF/A-2a : titre de couverture balisé comme titre du document, texte alternatif par défaut pour `ensea-logo()`, section « Accessibility » dans le README.
 
 #### Modifié
 
 - Version minimale de Typst déclarée dans `typst.toml` : 0.14.0 (PDF balisés).
-- Les tests vérifient le code du dépôt au lieu de la version publiée.
 
 #### Supprimé
 
@@ -132,14 +124,12 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - Vignettes générées depuis l'exemple : script `scripts/thumbnails.sh`, lancé à chaque push sur `main` pour les versions sans tag.
 - Workflow unique `maintain-main` pour tout ce qui est commité automatiquement sur `main` (formatage typstyle, liens du README, vignettes), en un seul commit. Il remplace `update-README-links`, `thumbnails` et le job de formatage de `typstyle`, qui ne fait plus que vérifier les PR.
 - Vérification PDF/A-2a + PDF/UA-1 (accessibilité) des exemples et des tests anglais dans la CI. Les images `abstract-config.png` et `named-equation.png` sont le rendu du code des exemples du README, que le script lit directement dans le README (complété des paramètres obligatoires du template, puis recadré).
+- Tests `lang-en` et `front-matter` (internship), test `lang-en` (lab) et test de non-régression `appendix-refs` (internship).
 
 #### Modifié
 
 - README : liens vers les dernières versions, choix de la langue.
-
-#### Supprimé
-
-- Bloc « Letter template » commenté du README, qui pointait vers un dossier disparu.
+- Les tests vérifient le code du dépôt au lieu de la version publiée.
 
 [internship-0.3.0]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.2.0...HEAD
 [internship-0.2.1]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.2.0...HEAD
@@ -147,6 +137,6 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 [internship-0.1.2]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.1.1...volt-internship-ensea/v0.1.2
 [internship-0.1.1]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.1.0...volt-internship-ensea/v0.1.1
 [internship-0.1.0]: https://github.com/Dawod-G/ENSEA_Typst-Template/releases/tag/volt-internship-ensea/v0.1.0
-[lab-0.2.0]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-lab-ensea/v0.1.1...HEAD
+[lab-0.2.0]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-lab-ensea/v0.1.1...volt-lab-ensea/v0.2.0
 [lab-0.1.1]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-lab-ensea/v0.1.0...volt-lab-ensea/v0.1.1
 [lab-0.1.0]: https://github.com/Dawod-G/ENSEA_Typst-Template/releases/tag/volt-lab-ensea/v0.1.0
