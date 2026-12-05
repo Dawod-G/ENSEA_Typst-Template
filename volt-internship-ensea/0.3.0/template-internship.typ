@@ -22,6 +22,9 @@
   fr: (
     region: "fr",
     last-sep: " et ",
+    // French typography: no line break before the dash or the colon
+    caption-sep: [~-- ],
+    colon-sep: [~: ],
     chapter: "Chapitre",
     section: "Section",
     appendix: "Annexe",
@@ -41,6 +44,8 @@
   en: (
     region: "gb",
     last-sep: " and ",
+    caption-sep: [: ],
+    colon-sep: [: ],
     chapter: "Chapter",
     section: "Section",
     appendix: "Appendix",
@@ -148,16 +153,16 @@
     // Format the term parts
     let term = text(weight: "bold", entry.short)
     let long-form = if entry.long == none {
-      [ ]
+      []
     } else {
-      [ (#entry.long) ]
+      [ (#entry.long)]
     }
 
-    // Format the description with proper spacing
+    // Format the description with the separator of the document language
     let description = if entry.description == none {
       []
     } else {
-      [: #entry.description]
+      context [#STRINGS.at(text.lang).colon-sep#entry.description]
     }
 
     // Create the complete entry with hanging indent
@@ -338,7 +343,7 @@
 
   show figure.caption: it => if not (it.numbering == none) {
     context text(
-      [*#it.supplement #it.counter.display()* -- #it.body],
+      [*#it.supplement #it.counter.display()*#t.caption-sep#it.body],
     )
   } else {
     context text(
