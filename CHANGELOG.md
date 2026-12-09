@@ -37,7 +37,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - Copie du logo dans `template/media/logo-ENSEA.png`, remplacée par `ensea-logo()`.
 - Titre invisible que `abstract-config()` insérait pour masquer le chapitre du pied de page.
 
-### [0.2.1][internship-0.2.1] - Non publié
+### [0.2.1][internship-0.2.1] - 2026-12-09
 
 #### Modifié
 
@@ -133,8 +133,8 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - README : liens vers les dernières versions, choix de la langue.
 - Les tests vérifient le code du dépôt au lieu de la version publiée.
 
-[internship-0.3.0]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.2.0...HEAD
-[internship-0.2.1]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.2.0...HEAD
+[internship-0.3.0]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.2.1...HEAD
+[internship-0.2.1]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.2.0...volt-internship-ensea/v0.2.1
 [internship-0.2.0]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.1.2...volt-internship-ensea/v0.2.0
 [internship-0.1.2]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.1.1...volt-internship-ensea/v0.1.2
 [internship-0.1.1]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.1.0...volt-internship-ensea/v0.1.1
