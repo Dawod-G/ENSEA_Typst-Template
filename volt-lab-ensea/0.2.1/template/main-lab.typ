@@ -15,7 +15,7 @@
   ),
 
   // Information about the student(s) and the lab session
-  student-info: [*Élèves ingénieurs en X#super[ème] année*, groupe X #linebreak()
+  student-info: [*Élèves ingénieurs en X#super[e] année*, groupe X #linebreak()
     Promotion 20XX, année 20XX/20XX #linebreak()
     Électronique, séance du JJ/MM/AAAA #linebreak()
     Encadrant : M. *Pierre LEFEVRE*],

@@ -44,8 +44,10 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - La numérotation des extraits de code légendés repart à 1 à chaque chapitre et à chaque annexe (« Listing 2.1 » au lieu de « Listing 2.2 »).
 - `company-logo` donné comme un simple chemin (`"media/logo.png"`) affichait ce texte sur la couverture et dans les en-têtes. Le template s'arrête maintenant avec un message qui montre la bonne écriture : `image("media/logo.png", alt: "…")`. Le README est corrigé.
 - Une figure contenant des sous-figures affichait le numéro de la dernière sous-figure (« Figure 1.3 » au lieu de « Figure 1.1 »), différent de celui des renvois.
-- Un tableau légendé plus haut qu'une page perdait ses dernières lignes sur le pied de page. Il continue maintenant sur la page suivante ; les tableaux plus courts restent d'un seul tenant.
+- Un tableau ou un extrait de code légendé plus haut qu'une page perdait ses dernières lignes. Il continue maintenant sur la page suivante ; les plus courts restent d'un seul tenant, même avec `#show figure: set block(breakable: true)`. Limite : un tableau ou un code flottant (`placement:`) n'est toujours pas coupé.
 - `authors` accepte un nom seul (`"Jean DUPONT"`) : oublier la virgule de `("Jean DUPONT",)` arrêtait la compilation avec un message obscur.
+- La description du lien vers une annexe, lue par les lecteurs d'écran, disait « Chapitre Annexe A. » ; elle dit maintenant « Annexe A. ».
+- Exemple : « Xe année » et « 1er mars » suivent l'usage typographique, et un terme ajouté à la fin de `glossary.yaml` n'est plus rattaché à « ENSEA ».
 - Les messages d'erreur de `student-info` et `internship-details` demandent un contenu entre crochets `[…]`, et non plus une chaîne.
 
 ### [0.2.1][internship-0.2.1] - 2026-12-09
@@ -108,7 +110,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 #### Corrigé
 
 - Une figure contenant des sous-figures affichait le numéro de la dernière sous-figure (« Figure 3 » au lieu de « Figure 1 »), différent de celui des renvois.
-- Un tableau légendé plus haut qu'une page perdait ses dernières lignes sur le pied de page. Il continue maintenant sur la page suivante ; les tableaux plus courts restent d'un seul tenant.
+- Un tableau ou un extrait de code légendé plus haut qu'une page perdait ses dernières lignes. Il continue maintenant sur la page suivante ; les plus courts restent d'un seul tenant, même avec `#show figure: set block(breakable: true)`. Limite : un tableau ou un code flottant (`placement:`) n'est toujours pas coupé.
 - `authors` accepte un nom seul (`"Jean DUPONT"`) : oublier la virgule de `("Jean DUPONT",)` arrêtait la compilation avec un message obscur.
 - Les messages d'erreur de `student-info` et `lab-description` demandent un contenu entre crochets `[…]`, et non plus une chaîne.
 

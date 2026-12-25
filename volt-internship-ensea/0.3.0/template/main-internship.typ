@@ -25,7 +25,7 @@
   ),
 
   // Information about the student(s)
-  student-info: [*Élève ingénieur en X#super[ème] année* #linebreak()
+  student-info: [*Élève ingénieur en X#super[e] année* #linebreak()
     Promotion 20XX #linebreak()
     Année 20XX/20XX],
 
@@ -33,7 +33,7 @@
   title: [#lorem(10)],
 
   // Company name, location, duration, etc.
-  internship-details: [Stage effectué du *1er mars au 30 août 2025*, au sein de la société *TechSolutions*, située à Paris.
+  internship-details: [Stage effectué du *1#super[er] mars au 30 août 2025*, au sein de la société *TechSolutions*, située à Paris.
 
     Sous la responsabilité de : #linebreak()
     - M. *Pierre LEFEVRE*, Directeur de la Stratégie #linebreak()

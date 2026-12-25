@@ -36,7 +36,7 @@
     list-equations: "Liste des équations",
     list-appendices: "Liste des annexes",
     glossary: "Glossaire",
-    school-info: [Établissement public, sous tutelle du ministère de l'Enseignement Supérieur et de la Recherche #linebreak()
+    school-info: [Établissement public, sous tutelle du ministère de l'Enseignement supérieur et de la Recherche #linebreak()
       Habilité par la CTI à délivrer le diplôme d'Ingénieur #linebreak()
       Membre de la Conférence des grandes écoles #linebreak()
       Membre de CY-Alliance],
@@ -220,6 +220,9 @@
       s
     },
   )
+  // The numbering already says "Annexe": without this, the description of the
+  // links to an appendix says "Chapitre Annexe A."
+  show heading: set heading(supplement: none)
   doc
 }
 
@@ -345,48 +348,58 @@
   // "Listing" in French too, instead of the default "Liste" of Typst
   show figure.where(kind: raw): set figure(supplement: "Listing")
 
+  // The number is read at the figure itself, not at its caption: below
+  // subfigures, the counter has already counted them. The location goes through
+  // the separator, which the template does not print, so that the caption rules
+  // stay outside of this one and a report can still override them.
   show figure: fig => {
-    // The number is read at the figure itself, not at its caption: below
-    // subfigures, the counter has already counted them
-    show figure.caption: it => if not (it.numbering == none) {
-      context text(
-        [*#it.supplement #numbering(
-            it.numbering,
-            ..it.counter.at(fig.location()),
-          )*#t.caption-sep#it.body],
-      )
-    } else {
-      context text(
-        [#it.body],
-      )
-    }
-
-    // Configure the figure caption alignment:
-    // if figure caption has more than one line,
-    // it makes it left-aligned
-    show figure.caption: it => {
-      layout(size => [
-        #let text-size = measure(it.supplement + it.separator + it.body)
-        #let my-align
-        #if text-size.width < size.width {
-          my-align = center
-        } else {
-          my-align = left
-        }
-        #align(my-align, text(size: 8pt)[#it])
-      ])
-    }
-
+    set figure.caption(separator: metadata(fig.location()))
     fig
   }
 
-  // A table higher than a page continues on the next one, instead of losing its
-  // last rows below the page; shorter tables are kept in one piece
-  show figure.where(kind: table): set block(breakable: true)
-  show figure.where(kind: table, placement: none): fig => layout(size => {
-    let height = measure(fig, width: size.width).height
-    if height > size.height { fig } else { block(breakable: false, fig) }
-  })
+  show figure.caption: it => if not (it.numbering == none) {
+    context {
+      let sep = figure.caption.separator
+      let in-figure = type(sep) == content and sep.func() == metadata
+      let number = it.counter.at(if in-figure { sep.value } else { here() })
+      [*#it.supplement #numbering(it.numbering, ..number)*#t.caption-sep#it.body]
+    }
+  } else {
+    context text(
+      [#it.body],
+    )
+  }
+
+  // Configure the figure caption alignment:
+  // if figure caption has more than one line,
+  // it makes it left-aligned
+  show figure.caption: it => {
+    layout(size => [
+      #let text-size = measure(it.supplement + it.separator + it.body)
+      #let my-align
+      #if text-size.width < size.width {
+        my-align = center
+      } else {
+        my-align = left
+      }
+      #align(my-align, text(size: 8pt)[#it])
+    ])
+  }
+
+  // A table or a listing higher than a page continues on the next one, instead
+  // of losing its last lines below the page; shorter ones are kept in one piece
+  let long-figure = figure.where(kind: table).or(figure.where(kind: raw))
+  show long-figure: set block(breakable: true)
+  show long-figure: fig => if fig.placement != none {
+    fig
+  } else {
+    layout(size => {
+      let height = measure(fig, width: size.width).height
+      if height > size.height { fig } else { block(breakable: false, fig) }
+    })
+  }
+  // A caption placed above a table stays with it
+  show figure.caption: set block(sticky: true)
 
   // Configure the raw block properties
   show raw.where(block: true): set par(justify: false)
