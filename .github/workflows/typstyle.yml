@@ -16,6 +16,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # release tags are needed to skip published versions
+
+      # Published versions (with a release tag) must not change: do not check them
+      - name: Remove the published versions
+        run: |
+          for tag in $(git tag --list 'volt-*/v*'); do
+            rm -rf "${tag/\/v//}"
+          done
+
       - name: Check formatting
         uses: typstyle-rs/typstyle-action@main
         with:

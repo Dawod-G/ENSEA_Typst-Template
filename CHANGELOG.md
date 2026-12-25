@@ -138,6 +138,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 
 - README : liens vers les dernières versions, choix de la langue.
 - Les tests vérifient le code du dépôt au lieu de la version publiée.
+- typstyle ne formate et ne vérifie plus les versions publiées (celles qui ont un tag).
 
 [internship-0.3.0]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.2.1...HEAD
 [internship-0.2.1]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.2.0...volt-internship-ensea/v0.2.1

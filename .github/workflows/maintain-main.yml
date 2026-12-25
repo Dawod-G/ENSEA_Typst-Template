@@ -33,6 +33,15 @@ jobs:
       - name: Format with typstyle
         uses: typstyle-rs/typstyle-action@main
 
+      # typstyle-action only accepts a single path, so it formats every version:
+      # undo it for the published ones, which must not change
+      - name: Restore the published versions
+        run: |
+          for tag in $(git tag --list 'volt-*/v*'); do
+            dir="${tag/\/v//}"
+            if [ -d "$dir" ]; then git checkout -- "$dir"; fi
+          done
+
       - name: Update the README links to the latest versions
         run: |
           for package in volt-internship-ensea volt-lab-ensea; do
