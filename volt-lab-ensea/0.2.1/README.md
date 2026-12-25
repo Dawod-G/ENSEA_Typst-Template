@@ -38,7 +38,7 @@ All fields listed above are **mandatory**, except `lang`.
     "Jean DUPONT",
     "Marie DUBOIS",
   ),
-  student-info: [*Élève ingénieur en X#super[ème] année* #linebreak()
+  student-info: [*Élève ingénieur en X#super[e] année* #linebreak()
     Promotion 20XX #linebreak()
     Année 20XX/20XX],
   lab-description: [
@@ -59,15 +59,15 @@ All fields listed above are **mandatory**, except `lang`.
 
 ## Accessibility
 
-The template produces a tagged PDF that complies with **PDF/UA-1** (accessibility) and **PDF/A-2a** (archiving), on condition that your own content does too. Typst (0.14 or later) checks it when you export:
+The template produces a tagged PDF that complies with **PDF/UA-1** (accessibility) and **PDF/A-2a** (archiving), on condition that your own content does too. Typst checks part of it when you export (0.15 or later; with Typst 0.14, export one standard at a time, for example `--pdf-standard ua-1`):
 
 ```sh
 typst compile --pdf-standard a-2a,ua-1 main-lab.typ
 ```
 
-In the web app: *Export* → *PDF* → *PDF standard*. If something is missing, the export fails with an explanation. Checklist for your content:
+In the web app: *Export* → *PDF* → *PDF standard*. The export fails with an explanation if a text alternative is missing or a heading level is skipped, but Typst cannot check everything, such as table headers or the language. Checklist for your content:
 - Give every image a text alternative: `image("plot.png", alt: "…")`. The ENSEA logo already has one (`ensea-logo()`, overridable with `alt:`).
-- Give every equation a text alternative: `#math.equation(block: true, alt: "U equals R times I", $ U = R times I $)`.
+- Give every equation a text alternative: `#math.equation(block: true, alt: "U equals R times I", $ U = R times I $)`. This also applies to equations within the text: `#math.equation(alt: "R", $R$)`.
 - In tables, mark the header row with `table.header(…)`.
 - Do not skip heading levels (`=` then `===`).
 - Keep `lang` consistent with the language of the report.

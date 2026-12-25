@@ -24,6 +24,10 @@ typst init @preview/volt-internship-ensea:0.3.0
 | `student-info`            | `none`         | Information about the student(s)        | ✅        |
 | `title`                   | `none`         | Title of the internship report          | ✅        |
 | `internship-details`      | `none`         | Company name, location, duration, etc.  | ✅        |
+| `abstract`                | `none`         | Abstract, see [`abstract-config()`](#abstract-config) | ❌        |
+| `acknowledgements`        | `none`         | Acknowledgements                        | ❌        |
+| `appendices`              | `none`         | Appendices                              | ❌        |
+| `references`              | `none`         | Bibliography: `bibliography("references.bib")` | ❌        |
 | `lang`                    | `"fr"`         | Language of the report: `"fr"` or `"en"` | ❌        |
 | `enable-abstract`         | `true`         | Enable the abstract                     | ❌        |
 | `enable-list-figures`     | `true`         | Enable the list of figures              | ❌        |
@@ -56,11 +60,11 @@ Figures, tables and equations placed in the acknowledgements or the abstract (fr
   authors: (
     "Jean DUPONT",
   ),
-  student-info: [*Élève ingénieur en X#super[ème] année* #linebreak()
+  student-info: [*Élève ingénieur en X#super[e] année* #linebreak()
     Promotion 20XX #linebreak()
     Année 20XX/20XX],
   title: [#lorem(10)],
-  internship-details: [Stage effectué du *1er mars au 30 août 2025*, au sein de la société *TechSolutions*, située à Paris.
+  internship-details: [Stage effectué du *1#super[er] mars au 30 août 2025*, au sein de la société *TechSolutions*, située à Paris.
 
     Sous la responsabilité de : #linebreak()
     - M. *Pierre LEFEVRE*, Directeur de la Stratégie #linebreak()
@@ -87,16 +91,16 @@ Figures, tables and equations placed in the acknowledgements or the abstract (fr
 
 ## Accessibility
 
-The template produces a tagged PDF that complies with **PDF/UA-1** (accessibility) and **PDF/A-2a** (archiving), on condition that your own content does too. Typst (0.14 or later) checks it when you export:
+The template produces a tagged PDF that complies with **PDF/UA-1** (accessibility) and **PDF/A-2a** (archiving), on condition that your own content does too. Typst checks part of it when you export (0.15 or later; with Typst 0.14, export one standard at a time, for example `--pdf-standard ua-1`):
 
 ```sh
 typst compile --pdf-standard a-2a,ua-1 main-internship.typ
 ```
 
-In the web app: *Export* → *PDF* → *PDF standard*. If something is missing, the export fails with an explanation. Checklist for your content:
+In the web app: *Export* → *PDF* → *PDF standard*. The export fails with an explanation if a text alternative is missing or a heading level is skipped, but Typst cannot check everything, such as table headers or the language. Checklist for your content:
 - Give every image a text alternative: `image("plot.png", alt: "…")`. The ENSEA logo already has one (`ensea-logo()`, overridable with `alt:`).
 - Give the company logo a text alternative: `company-logo: image("logo.png", alt: "Logo of …")`.
-- Give every equation a text alternative: `#math.equation(block: true, alt: "U equals R times I", $ U = R times I $)`.
+- Give every equation a text alternative: `#math.equation(block: true, alt: "U equals R times I", $ U = R times I $)`. This also applies to equations within the text: `#math.equation(alt: "R", $R$)`.
 - In tables, mark the header row with `table.header(…)`.
 - Do not skip heading levels (`=` then `===`).
 - Keep `lang` consistent with the language of the report.
@@ -185,4 +189,4 @@ If you find any issues or have suggestions for improvements, feel free to open a
 
 ## License
 
-The Typst template is licensed under the [MIT license](https://github.com/Dawod-G/ENSEA_Typst-Template/blob/volt-internship-ensea/v0.2.1/LICENSE.md). This license does not apply to the ENSEA logo or associated image files, which remain the property of ENSEA.
+The Typst template is licensed under the [MIT license](https://github.com/Dawod-G/ENSEA_Typst-Template/blob/volt-internship-ensea/v0.2.1/LICENSE.md). This license does not apply to the ENSEA logo (`assets/logo-ENSEA.png`), which remains the property of ENSEA.

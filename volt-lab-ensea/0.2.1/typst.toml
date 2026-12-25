@@ -9,9 +9,13 @@ description = "Unofficial template for lab reports at ENSEA, a French engineerin
 repository = "https://github.com/Dawod-G/ENSEA_Typst-Template"
 keywords = ["ensea", "school", "engineering", "report"]
 categories = ["report"]
-exclude = ["/thumbnail/*", "/tests/*"]
+exclude = ["/thumbnail/", "/tests/"]
 
 [template]
 path = "template"
 entrypoint = "main-lab.typ"
 thumbnail = "./thumbnail/thumbnail-lab-1.png"
+
+[tool.package-check.lints]
+# The README links to its latest version and to the changelog on purpose
+"readme/link/repo/default-branch" = { allow.matches = ['https://github\.com/Dawod-G/ENSEA_Typst-Template/blob/main/.*'] }
