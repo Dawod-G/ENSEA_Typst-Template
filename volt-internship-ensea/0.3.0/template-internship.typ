@@ -252,9 +252,9 @@
   body,
 ) = {
   // Check if all mandatory variables are defined.
-  if company-logo == none {
+  if company-logo == none or type(company-logo) == str {
     panic(
-      "The `company-logo` variable must be defined. It should be a string representing the path to the company logo.",
+      "The `company-logo` variable must be defined. It should be an image, not a path: `company-logo: image(\"media/logo.png\", alt: \"...\")`.",
     )
   }
 
@@ -423,7 +423,9 @@
         and el.func() == heading
         and state("BACKMATTER", false).at(el.location())
     ) {
-      let supplement = if it.supplement == auto { t.appendix } else {
+      let supplement = if it.supplement == auto {
+        t.appendix
+      } else {
         it.supplement
       }
       let nums = counter(heading).at(el.location())
@@ -433,10 +435,11 @@
     }
   }
 
-  // Reset figure, table and equation counters to 0 at each level-1 heading
+  // Reset figure, table, listing and equation counters to 0 at each level-1 heading
   show heading.where(level: 1): hdr => {
     counter(figure.where(kind: image)).update(0)
     counter(figure.where(kind: table)).update(0)
+    counter(figure.where(kind: raw)).update(0)
     counter(math.equation).update(0)
     hdr
   }
@@ -650,7 +653,9 @@
       // indent: 1em,
       target: if enable-appendices {
         selector(heading).before(<volt-appendices>, inclusive: false)
-      } else { heading },
+      } else {
+        heading
+      },
     )
   }
 
