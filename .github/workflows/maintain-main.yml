@@ -6,7 +6,7 @@ name: maintain-main
 # workflows pushing to main. If two pushes come close together, the pending run
 # may be replaced by the newest one, which works on the latest state anyway.
 #
-# Versions: typstyle-action follows @main to always get the latest typstyle;
+# Versions: typstyle-action is pinned to a commit, updated by Dependabot;
 # only git-auto-commit-action, which pushes to main, is pinned to a commit SHA.
 # Dependabot (.github/dependabot.yml) proposes the updates.
 
@@ -31,7 +31,7 @@ jobs:
           fetch-depth: 0 # release tags are needed to skip published versions
 
       - name: Format with typstyle
-        uses: typstyle-rs/typstyle-action@main
+        uses: typstyle-rs/typstyle-action@9d664ac8abb76b15bd98172d182e467e24f6de08 # v1.0.2
 
       # typstyle-action only accepts a single path, so it formats every version:
       # undo it for the published ones, which must not change

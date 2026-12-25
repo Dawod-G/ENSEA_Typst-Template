@@ -2,7 +2,7 @@ name: typstyle
 
 # Pull requests: only check the formatting, never commit.
 # On main, formatting is applied by the maintain-main workflow.
-# typstyle-action follows @main to always get the latest typstyle.
+# typstyle-action is pinned to a commit; Dependabot proposes the updates.
 
 on:
   pull_request:
@@ -27,6 +27,6 @@ jobs:
           done
 
       - name: Check formatting
-        uses: typstyle-rs/typstyle-action@main
+        uses: typstyle-rs/typstyle-action@9d664ac8abb76b15bd98172d182e467e24f6de08 # v1.0.2
         with:
           opts: --check
