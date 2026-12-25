@@ -95,6 +95,21 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 
 ## volt-lab-ensea
 
+### [0.2.1][lab-0.2.1] - Non publié
+
+#### Modifié
+
+- Exemple : un court compte rendu de TP (équation, tableau de mesures, courbe, code légendé, renvois) remplace le texte de remplissage. La page de garde montre où indiquer le groupe, la date et l'encadrant.
+- En français, un renvoi vers un titre affiche « Partie I » au lieu de « Chapitre I ».
+- Légendes en anglais : « Figure 1: … » au lieu de « Figure 1 – … », comme d'usage en anglais. Le français garde le tiret, précédé d'une espace insécable.
+
+#### Corrigé
+
+- Une figure contenant des sous-figures affichait le numéro de la dernière sous-figure (« Figure 3 » au lieu de « Figure 1 »), différent de celui des renvois.
+- Un tableau légendé plus haut qu'une page perdait ses dernières lignes sur le pied de page. Il continue maintenant sur la page suivante ; les tableaux plus courts restent d'un seul tenant.
+- `authors` accepte un nom seul (`"Jean DUPONT"`) : oublier la virgule de `("Jean DUPONT",)` arrêtait la compilation avec un message obscur.
+- Les messages d'erreur de `student-info` et `lab-description` demandent un contenu entre crochets `[…]`, et non plus une chaîne.
+
 ### [0.2.0][lab-0.2.0] - 2026-12-04
 
 #### Ajouté
@@ -136,7 +151,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - Vignettes générées depuis l'exemple : script `scripts/thumbnails.sh`, lancé à chaque push sur `main` pour les versions sans tag.
 - Workflow unique `maintain-main` pour tout ce qui est commité automatiquement sur `main` (formatage typstyle, liens du README, vignettes), en un seul commit. Il remplace `update-README-links`, `thumbnails` et le job de formatage de `typstyle`, qui ne fait plus que vérifier les PR.
 - Vérification PDF/A-2a + PDF/UA-1 (accessibilité) des exemples et des tests anglais dans la CI. Les images `abstract-config.png` et `named-equation.png` sont le rendu du code des exemples du README, que le script lit directement dans le README (complété des paramètres obligatoires du template, puis recadré).
-- Tests `lang-en` et `front-matter` (internship), test `lang-en` (lab) et tests de non-régression `appendix-refs`, `listing-numbering` et `captions` (internship).
+- Tests `lang-en` et `front-matter` (internship), test `lang-en` (lab) et tests de non-régression `appendix-refs`, `listing-numbering` (internship) et `captions` (internship et lab).
 
 #### Modifié
 
@@ -150,6 +165,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 [internship-0.1.2]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.1.1...volt-internship-ensea/v0.1.2
 [internship-0.1.1]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.1.0...volt-internship-ensea/v0.1.1
 [internship-0.1.0]: https://github.com/Dawod-G/ENSEA_Typst-Template/releases/tag/volt-internship-ensea/v0.1.0
+[lab-0.2.1]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-lab-ensea/v0.2.0...HEAD
 [lab-0.2.0]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-lab-ensea/v0.1.1...volt-lab-ensea/v0.2.0
 [lab-0.1.1]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-lab-ensea/v0.1.0...volt-lab-ensea/v0.1.1
 [lab-0.1.0]: https://github.com/Dawod-G/ENSEA_Typst-Template/releases/tag/volt-lab-ensea/v0.1.0

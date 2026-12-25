@@ -2,7 +2,7 @@
 
 Unofficial template for lab reports at ENSEA, a French engineering school.
 
-## README [here](https://github.com/Dawod-G/ENSEA_Typst-Template/blob/main/volt-lab-ensea/0.2.1/README.md)
+[View this README on GitHub](https://github.com/Dawod-G/ENSEA_Typst-Template/blob/main/volt-lab-ensea/0.2.1/README.md)
 
 ## Usage
 
@@ -11,7 +11,7 @@ Either use this template in the Typst web app:
 #import "@preview/volt-lab-ensea:0.2.1": *
 ```
 or use the command line to initialize a new project based on this template:
-```typst
+```sh
 typst init @preview/volt-lab-ensea:0.2.1
 ```
 
@@ -20,7 +20,7 @@ typst init @preview/volt-lab-ensea:0.2.1
 | Parameter        | Default Value | Description                                          |
 |------------------|---------------|------------------------------------------------------|
 | `title`          | `none`        | Title of the lab report                              |
-| `authors`        | `none`        | Name(s) of the student(s) contributing to the report |
+| `authors`        | `none`        | Name(s) of the student(s); a single name can be given alone: `"Jean DUPONT"` |
 | `student-info`   | `none`        | Information about the student(s)                     |
 | `lab-description`| `none`        | Description of the lab objectives                    |
 | `lang`           | `"fr"`        | Language of the report: `"fr"` or `"en"` (optional)  |
@@ -54,7 +54,7 @@ All fields listed above are **mandatory**, except `lang`.
 
 <p align="center">
   <img src="./thumbnail/thumbnail-lab-1.png" width="250" alt="Cover page of the lab report" />
-  <img src="./thumbnail/thumbnail-lab-2.png" width="250" alt="Page with headings, a figure and a code block" />
+  <img src="./thumbnail/thumbnail-lab-2.png" width="250" alt="Page with an equation, a table of measurements, a plot and references" />
 </p>
 
 ## Accessibility
@@ -92,4 +92,4 @@ If you find any issues or have suggestions for improvements, feel free to open a
 
 ## License
 
-The Typst template is licensed under the [MIT license](https://github.com/Dawod-G/ENSEA_Typst-Template/blob/main/LICENSE.md). This license does not apply to the ENSEA logo or associated image files, which remain the property of ENSEA.
+The Typst template is licensed under the [MIT license](https://github.com/Dawod-G/ENSEA_Typst-Template/blob/volt-lab-ensea/v0.2.0/LICENSE.md). This license does not apply to the ENSEA logo (`assets/logo-ENSEA.png`), which remains the property of ENSEA.

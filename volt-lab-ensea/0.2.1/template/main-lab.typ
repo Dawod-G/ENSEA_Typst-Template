@@ -6,7 +6,7 @@
 
 #show: report.with(
   // Title of the lab report
-  title: [#lorem(10)],
+  title: [TP n°~1 : étude d'un filtre RC passe-bas],
 
   // Name(s) of the student(s) contributing to the report
   authors: (
@@ -14,19 +14,20 @@
     "Marie DUBOIS",
   ),
 
-  // Information about the student(s)
-  student-info: [*Élève ingénieur en X#super[ème] année* #linebreak()
-    Promotion 20XX #linebreak()
-    Année 20XX/20XX],
+  // Information about the student(s) and the lab session
+  student-info: [*Élèves ingénieurs en X#super[ème] année*, groupe X #linebreak()
+    Promotion 20XX, année 20XX/20XX #linebreak()
+    Électronique, séance du JJ/MM/AAAA #linebreak()
+    Encadrant : M. *Pierre LEFEVRE*],
 
   // Language of the report: "fr" or "en"
   lang: "fr",
 
   // Description of the lab objectives
   lab-description: [
-    - #lorem(15) #linebreak()
-    - #lorem(15) #linebreak()
-    - #lorem(15)
+    - Calculer la fréquence de coupure d'un filtre RC.
+    - Mesurer son gain en fonction de la fréquence.
+    - Comparer les mesures à la théorie.
   ],
 )
 
@@ -34,28 +35,59 @@
 // DELETE THE LINES BELOW THIS COMMENT
 // ============================
 
-= Titre de niveau 1
-#lorem(70)
+= Étude théorique <theorie>
 
-== Titre de niveau 2
-#lorem(50)
+// "alt" describes the equation for screen readers;
+// the quotes avoid a space after the decimal comma
+Avec _R_ = 10~kΩ et _C_ = 10~nF, la fréquence de coupure du filtre vaut :
+#math.equation(
+  block: true,
+  alt: "f c égale 1 sur 2 pi R C, soit environ 1,59 kilohertz",
+  $ f_c = 1 / (2 pi R C) approx "1,59" "kHz" $,
+) <coupure>
 
-#figure(ensea-logo(width: 25%), caption: [Logo de l'ENSEA])
+= Mesures
 
-=== Titre de niveau 3
-#lorem(35)
+== Gain du filtre
 
-```java
-// HelloWorld.java
-public class HelloWorld {
-    public static void main(String[] args) {
-        System.out.println("Hello, World!");
-    }
-}
-```
+// A label, such as <mesures>, lets you refer to the table with @mesures
+Le @mesures donne le gain mesuré, et la @courbe le gain théorique.
 
-// Insert a page break
-#pagebreak()
+#figure(
+  table(
+    columns: 3,
+    // Header row
+    table.header([Fréquence (Hz)], [Tension de sortie (V)], [Gain (dB)]),
+    [100], [1,00], [0,0],
+    [1000], [0,85], [-1,4],
+    [1590], [0,71], [-3,0],
+    [5000], [0,30], [-10,5],
+    [10000], [0,16], [-15,9],
+  ),
+  caption: [Mesures pour une tension d'entrée de 1~V],
+) <mesures>
+
+#figure(
+  image(
+    "media/gain.svg",
+    width: 65%,
+    alt: "Gain en fonction de la fréquence : constant jusqu'à 1 kHz, puis décroissant",
+  ),
+  caption: [Gain théorique du filtre],
+) <courbe>
+
+== Calcul du gain
+
+#figure(
+  ```c
+  // Gain in dB
+  double gain_db(double v_out, double v_in) {
+      return 20 * log10(v_out / v_in);
+  }
+  ```,
+  caption: [Calcul du gain en C],
+) <code>
 
 = Conclusion
-#lorem(350)
+
+Le gain mesuré vaut -3~dB à la fréquence calculée dans la @theorie, ce qui confirme l'@coupure.
