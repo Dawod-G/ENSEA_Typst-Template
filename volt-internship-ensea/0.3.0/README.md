@@ -2,6 +2,8 @@
 
 Unofficial template for internship reports at ENSEA, a French engineering school.
 
+[View this README on GitHub](https://github.com/Dawod-G/ENSEA_Typst-Template/blob/main/volt-internship-ensea/0.3.0/README.md)
+
 ## Usage
 
 Either use this template in the Typst web app:
