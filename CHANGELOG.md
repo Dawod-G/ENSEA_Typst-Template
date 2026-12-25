@@ -57,7 +57,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 
 - Les renvois vers une annexe affichaient « showAppendices Annexe A. » ; ils affichent maintenant « Annexe A » et « Annexe A.1 ».
 
-### [0.2.0][internship-0.2.0] - 2025-09-29
+### [0.2.0][internship-0.2.0] - 2025-10-06
 
 #### Ajouté
 
@@ -83,13 +83,13 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 
 - Problème d'import.
 
-### [0.1.1][internship-0.1.1] - 2025-08-20
+### [0.1.1][internship-0.1.1] - 2025-08-21
 
 #### Corrigé
 
 - Problème d'import (bibliographie).
 
-### [0.1.0][internship-0.1.0] - 2025-08-15
+### [0.1.0][internship-0.1.0] - 2025-08-19
 
 - Première version.
 
@@ -111,7 +111,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 
 - Copie du logo dans `template/media/logo-ENSEA.png`, remplacée par `ensea-logo()`.
 
-### [0.1.1][lab-0.1.1] - 2025-09-29
+### [0.1.1][lab-0.1.1] - 2025-10-06
 
 #### Modifié
 
@@ -122,7 +122,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 
 - Espacement des titres.
 
-### [0.1.0][lab-0.1.0] - 2025-08-15
+### [0.1.0][lab-0.1.0] - 2025-08-19
 
 - Première version.
 
