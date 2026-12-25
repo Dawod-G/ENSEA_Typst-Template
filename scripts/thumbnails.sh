@@ -19,8 +19,14 @@
 # all:      both (default).
 set -euo pipefail
 
-dir=${1%/}
+usage="Usage: scripts/thumbnails.sh <package-folder> [all|pages|examples]"
+dir=${1:?"$usage"}
+dir=${dir%/}
 mode=${2:-all}
+case "$mode" in
+  all | pages | examples) ;;
+  *) echo "$usage" >&2; exit 1 ;;
+esac
 package=$(basename "$(dirname "$dir")")
 version=$(basename "$dir")
 
