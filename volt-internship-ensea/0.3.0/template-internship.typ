@@ -342,6 +342,8 @@
   set list(indent: 15pt, marker: [--]) // config. of lists
 
   show figure.where(kind: image): set figure(supplement: "Figure")
+  // "Listing" in French too, instead of the default "Liste" of Typst
+  show figure.where(kind: raw): set figure(supplement: "Listing")
 
   show figure: fig => {
     // The number is read at the figure itself, not at its caption: below

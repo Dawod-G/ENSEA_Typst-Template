@@ -31,6 +31,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - **Migration depuis la 0.2.1** : dans `main-internship.typ`, remplacer aussi `@preview/glossy:0.8.0` par `@preview/glossy:0.9.2`. Sinon, la compilation échoue quand le glossaire est activé (`dictionary does not contain key "reference"`).
 - Le résumé anglais est déclaré en anglais britannique (`en-GB`) et non plus `en-FR`.
 - Légendes en anglais : « Figure 1.1: … » au lieu de « Figure 1.1 – … », comme d'usage en anglais. Le français garde le tiret, précédé d'une espace insécable.
+- En français, les extraits de code légendés s'appellent « Listing 1.1 » au lieu de « Liste 1.1 », comme en anglais.
 - Glossaire : plus d'espace avant le deux-points en anglais (« ENSEA (…): … ») ; en français, l'espace avant le deux-points devient insécable.
 
 #### Supprimé
@@ -40,7 +41,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 
 #### Corrigé
 
-- La numérotation des extraits de code légendés repart à 1 à chaque chapitre et à chaque annexe (« Liste 2.1 » au lieu de « Liste 2.2 »).
+- La numérotation des extraits de code légendés repart à 1 à chaque chapitre et à chaque annexe (« Listing 2.1 » au lieu de « Listing 2.2 »).
 - `company-logo` donné comme un simple chemin (`"media/logo.png"`) affichait ce texte sur la couverture et dans les en-têtes. Le template s'arrête maintenant avec un message qui montre la bonne écriture : `image("media/logo.png", alt: "…")`. Le README est corrigé.
 - Une figure contenant des sous-figures affichait le numéro de la dernière sous-figure (« Figure 1.3 » au lieu de « Figure 1.1 »), différent de celui des renvois.
 - Un tableau légendé plus haut qu'une page perdait ses dernières lignes sur le pied de page. Il continue maintenant sur la page suivante ; les tableaux plus courts restent d'un seul tenant.
@@ -101,6 +102,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 
 - Exemple : un court compte rendu de TP (équation, tableau de mesures, courbe, code légendé, renvois) remplace le texte de remplissage. La page de garde montre où indiquer le groupe, la date et l'encadrant.
 - En français, un renvoi vers un titre affiche « Partie I » au lieu de « Chapitre I ».
+- En français, les extraits de code légendés s'appellent « Listing 1 » au lieu de « Liste 1 », comme en anglais.
 - Légendes en anglais : « Figure 1: … » au lieu de « Figure 1 – … », comme d'usage en anglais. Le français garde le tiret, précédé d'une espace insécable.
 
 #### Corrigé
