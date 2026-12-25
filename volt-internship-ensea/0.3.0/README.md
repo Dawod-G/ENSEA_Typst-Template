@@ -2,8 +2,6 @@
 
 Unofficial template for internship reports at ENSEA, a French engineering school.
 
-## README [here](https://github.com/Dawod-G/ENSEA_Typst-Template/blob/main/volt-internship-ensea/0.3.0/README.md)
-
 ## Usage
 
 Either use this template in the Typst web app:
@@ -11,7 +9,7 @@ Either use this template in the Typst web app:
 #import "@preview/volt-internship-ensea:0.3.0": *
 ```
 or use the command line to initialize a new project based on this template:
-```typst
+```sh
 typst init @preview/volt-internship-ensea:0.3.0
 ```
 
@@ -19,8 +17,8 @@ typst init @preview/volt-internship-ensea:0.3.0
 
 | Parameter                 | Default Value  | Description                             | Mandatory |
 |---------------------------|----------------|-----------------------------------------|-----------|
-| `company-logo`            | `none`         | Path to the company logo                | ✅        |
-| `authors`                 | `none`         | Name(s) of the report author(s)         | ✅        |
+| `company-logo`            | `none`         | Company logo, as an image: `image("media/logo.png", alt: "…")` | ✅        |
+| `authors`                 | `none`         | Name(s) of the report author(s); with a single author, keep the comma: `("Jean DUPONT",)` | ✅        |
 | `student-info`            | `none`         | Information about the student(s)        | ✅        |
 | `title`                   | `none`         | Title of the internship report          | ✅        |
 | `internship-details`      | `none`         | Company name, location, duration, etc.  | ✅        |
@@ -37,7 +35,7 @@ typst init @preview/volt-internship-ensea:0.3.0
 Figures, tables and equations placed in the acknowledgements or the abstract (front matter) are not numbered nor listed, as usual in academic reports.
 
 ## Example
-```typst
+```typst no-run
 #import "@preview/glossy:0.9.2": *
 #show: init-glossary.with(yaml("glossary.yaml"), term-links: true)
 #import "abstract.typ": *
@@ -101,14 +99,14 @@ In the web app: *Export* → *PDF* → *PDF standard*. If something is missing, 
 - Do not skip heading levels (`=` then `===`).
 - Keep `lang` consistent with the language of the report.
 
-## Custom fonction
+## Custom functions
 ### `named-equation()`
 
 The function `named-equation(equation, label, name)` associates a description and a label with an equation, allowing its name to be displayed in the list of equations.
 
 In a report using the template with `enable-list-equations: true`, the name appears in the list of equations:
 
-```typst
+```typst no-run
 #import "@preview/volt-internship-ensea:0.3.0": *
 
 #show: internship.with(
@@ -119,13 +117,17 @@ In a report using the template with `enable-list-equations: true`, the name appe
 = Introduction
 Avec `named-equation` :
 #named-equation(
-  $ P = I^2 times R $,
+  math.equation(
+    block: true,
+    alt: "P égale I au carré fois R",
+    $ P = I^2 times R $,
+  ),
   <Effet-Joule>,
   [Effet Joule],
 )
 
 Sans `named-equation` :
-$ U = R times I $
+#math.equation(block: true, alt: "U égale R fois I", $ U = R times I $)
 ```
 
 <!-- crop: 4 2.3cm 2.5cm; 5 2.3cm 4cm -->
@@ -147,7 +149,7 @@ The function `ensea-logo(..args)` displays the ENSEA logo shipped with the packa
 
 The function `abstract-config(language, doc)` defines the border and background of the abstract based on the language parameter, which can take the values `fr` or `en` (`FRENCH` and `ENGLISH` still work).
 
-```typst
+```typst no-run
 #import "@preview/volt-internship-ensea:0.3.0": *
 
 #show: internship.with(
@@ -181,4 +183,4 @@ If you find any issues or have suggestions for improvements, feel free to open a
 
 ## License
 
-The Typst template is licensed under the [MIT license](https://github.com/Dawod-G/ENSEA_Typst-Template/blob/main/LICENSE.md). This license does not apply to the ENSEA logo or associated image files, which remain the property of ENSEA.
+The Typst template is licensed under the [MIT license](https://github.com/Dawod-G/ENSEA_Typst-Template/blob/volt-internship-ensea/v0.2.1/LICENSE.md). This license does not apply to the ENSEA logo or associated image files, which remain the property of ENSEA.

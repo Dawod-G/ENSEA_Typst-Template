@@ -23,11 +23,12 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 #### Modifié
 
 - `abstract-config()` accepte `fr` et `en` ; `FRENCH` et `ENGLISH` restent acceptés.
-- Les figures, tableaux et équations des remerciements et du résumé ne sont plus numérotés ni listés, comme d'usage pour les pages liminaires.
+- Les figures, tableaux et équations des remerciements et du résumé ne sont plus numérotés ni listés, comme d'usage pour les pages liminaires. Un renvoi (`@…`) vers l'un de ces éléments ne compile donc plus : écrire par exemple « la figure ci-dessous ».
 - Le pied de page n'affiche le chapitre en cours qu'à partir du corps du rapport.
 - Exemple : les deux résumés sont séparés par `#v(1.8em)` au lieu de `#v(1.5em + 1.5em)`, pour garder le même espacement sans le titre invisible.
 - Version minimale de Typst : 0.14.0 (PDF balisés, `math.equation(alt:)`).
 - Dépendances : hydra 0.6.3 (corrige un plantage possible sous Typst 0.15) et glossy 0.9.2. Avec glossy 0.9, un terme affiché en forme courte, longue ou complète (`@terme:short`, `:long`, `:both`) compte désormais comme sa première utilisation.
+- **Migration depuis la 0.2.1** : dans `main-internship.typ`, remplacer aussi `@preview/glossy:0.8.0` par `@preview/glossy:0.9.2`. Sinon, la compilation échoue quand le glossaire est activé (`dictionary does not contain key "reference"`).
 - Le résumé anglais est déclaré en anglais britannique (`en-GB`) et non plus `en-FR`.
 - Légendes en anglais : « Figure 1.1: … » au lieu de « Figure 1.1 – … », comme d'usage en anglais. Le français garde le tiret, précédé d'une espace insécable.
 - Glossaire : plus d'espace avant le deux-points en anglais (« ENSEA (…): … ») ; en français, l'espace avant le deux-points devient insécable.

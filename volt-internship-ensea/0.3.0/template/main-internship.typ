@@ -19,7 +19,7 @@
   // Company logo, with a text alternative for accessibility
   company-logo: image("media/logo.png", alt: "Logo de l'entreprise"),
 
-  // Name(s) of the report author(s)
+  // Name(s) of the report author(s); keep the comma, even with a single author
   authors: (
     "Jean DUPONT",
   ),
@@ -61,7 +61,7 @@
 == Une figure pour illustrer la "Liste des figures"
 #figure(ensea-logo(width: 25%), caption: [Logo de l'ENSEA])
 
-== Une tableau pour illustrer la "Liste des tableaux" et le "Glossaire"
+== Un tableau pour illustrer la "Liste des tableaux" et le "Glossaire"
 #figure(
   table(
     columns: 3,
