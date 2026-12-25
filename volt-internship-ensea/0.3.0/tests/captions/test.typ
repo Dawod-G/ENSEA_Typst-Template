@@ -68,3 +68,18 @@ Renvois : @sub, @sub-a et @sub-b.
   raw(range(1, 91).map(i => "ligne " + str(i)).join("\n"), block: true),
   caption: [Listing plus haut qu'une page],
 )
+
+= Légende en haut
+// The caption must follow the table on the next page
+#v(23cm)
+Texte
+#[
+  #show figure.where(kind: table): set figure.caption(position: top)
+  #figure(
+    table(
+      columns: 1,
+      ..range(80).map(i => [#i])
+    ),
+    caption: [Légende au-dessus],
+  )
+]
