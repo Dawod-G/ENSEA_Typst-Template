@@ -263,10 +263,12 @@
       "The `authors` variable must be defined. It should be a list of strings representing the authors of the report.",
     )
   }
+  // A single author can be given alone: "Jean DUPONT" or ("Jean DUPONT")
+  let authors = if type(authors) == str { (authors,) } else { authors }
 
   if student-info == none {
     panic(
-      "The `student-info` variable must be defined. It should be a string with the student's information.",
+      "The `student-info` variable must be defined. It should be content in square brackets: `student-info: [...]`.",
     )
   }
 
@@ -278,7 +280,7 @@
 
   if internship-details == none {
     panic(
-      "The `internship-details` variable must be defined. It should be a string describing the details of the internship.",
+      "The `internship-details` variable must be defined. It should be content in square brackets: `internship-details: [...]`.",
     )
   }
 
@@ -341,31 +343,48 @@
 
   show figure.where(kind: image): set figure(supplement: "Figure")
 
-  show figure.caption: it => if not (it.numbering == none) {
-    context text(
-      [*#it.supplement #it.counter.display()*#t.caption-sep#it.body],
-    )
-  } else {
-    context text(
-      [#it.body],
-    )
+  show figure: fig => {
+    // The number is read at the figure itself, not at its caption: below
+    // subfigures, the counter has already counted them
+    show figure.caption: it => if not (it.numbering == none) {
+      context text(
+        [*#it.supplement #numbering(
+            it.numbering,
+            ..it.counter.at(fig.location()),
+          )*#t.caption-sep#it.body],
+      )
+    } else {
+      context text(
+        [#it.body],
+      )
+    }
+
+    // Configure the figure caption alignment:
+    // if figure caption has more than one line,
+    // it makes it left-aligned
+    show figure.caption: it => {
+      layout(size => [
+        #let text-size = measure(it.supplement + it.separator + it.body)
+        #let my-align
+        #if text-size.width < size.width {
+          my-align = center
+        } else {
+          my-align = left
+        }
+        #align(my-align, text(size: 8pt)[#it])
+      ])
+    }
+
+    fig
   }
 
-  // Configure the figure caption alignment:
-  // if figure caption has more than one line,
-  // it makes it left-aligned
-  show figure.caption: it => {
-    layout(size => [
-      #let text-size = measure(it.supplement + it.separator + it.body)
-      #let my-align
-      #if text-size.width < size.width {
-        my-align = center
-      } else {
-        my-align = left
-      }
-      #align(my-align, text(size: 8pt)[#it])
-    ])
-  }
+  // A table higher than a page continues on the next one, instead of losing its
+  // last rows below the page; shorter tables are kept in one piece
+  show figure.where(kind: table): set block(breakable: true)
+  show figure.where(kind: table, placement: none): fig => layout(size => {
+    let height = measure(fig, width: size.width).height
+    if height > size.height { fig } else { block(breakable: false, fig) }
+  })
 
   // Configure the raw block properties
   show raw.where(block: true): set par(justify: false)

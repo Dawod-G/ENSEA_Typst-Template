@@ -20,7 +20,7 @@ typst init @preview/volt-internship-ensea:0.3.0
 | Parameter                 | Default Value  | Description                             | Mandatory |
 |---------------------------|----------------|-----------------------------------------|-----------|
 | `company-logo`            | `none`         | Company logo, as an image: `image("media/logo.png", alt: "…")` | ✅        |
-| `authors`                 | `none`         | Name(s) of the report author(s); with a single author, keep the comma: `("Jean DUPONT",)` | ✅        |
+| `authors`                 | `none`         | Name(s) of the report author(s); a single name can be given alone: `"Jean DUPONT"` | ✅        |
 | `student-info`            | `none`         | Information about the student(s)        | ✅        |
 | `title`                   | `none`         | Title of the internship report          | ✅        |
 | `internship-details`      | `none`         | Company name, location, duration, etc.  | ✅        |

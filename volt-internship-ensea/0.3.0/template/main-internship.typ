@@ -19,7 +19,7 @@
   // Company logo, with a text alternative for accessibility
   company-logo: image("media/logo.png", alt: "Logo de l'entreprise"),
 
-  // Name(s) of the report author(s); keep the comma, even with a single author
+  // Name(s) of the report author(s)
   authors: (
     "Jean DUPONT",
   ),

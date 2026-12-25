@@ -42,6 +42,10 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 
 - La numérotation des extraits de code légendés repart à 1 à chaque chapitre et à chaque annexe (« Liste 2.1 » au lieu de « Liste 2.2 »).
 - `company-logo` donné comme un simple chemin (`"media/logo.png"`) affichait ce texte sur la couverture et dans les en-têtes. Le template s'arrête maintenant avec un message qui montre la bonne écriture : `image("media/logo.png", alt: "…")`. Le README est corrigé.
+- Une figure contenant des sous-figures affichait le numéro de la dernière sous-figure (« Figure 1.3 » au lieu de « Figure 1.1 »), différent de celui des renvois.
+- Un tableau légendé plus haut qu'une page perdait ses dernières lignes sur le pied de page. Il continue maintenant sur la page suivante ; les tableaux plus courts restent d'un seul tenant.
+- `authors` accepte un nom seul (`"Jean DUPONT"`) : oublier la virgule de `("Jean DUPONT",)` arrêtait la compilation avec un message obscur.
+- Les messages d'erreur de `student-info` et `internship-details` demandent un contenu entre crochets `[…]`, et non plus une chaîne.
 
 ### [0.2.1][internship-0.2.1] - 2026-12-09
 
@@ -132,7 +136,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - Vignettes générées depuis l'exemple : script `scripts/thumbnails.sh`, lancé à chaque push sur `main` pour les versions sans tag.
 - Workflow unique `maintain-main` pour tout ce qui est commité automatiquement sur `main` (formatage typstyle, liens du README, vignettes), en un seul commit. Il remplace `update-README-links`, `thumbnails` et le job de formatage de `typstyle`, qui ne fait plus que vérifier les PR.
 - Vérification PDF/A-2a + PDF/UA-1 (accessibilité) des exemples et des tests anglais dans la CI. Les images `abstract-config.png` et `named-equation.png` sont le rendu du code des exemples du README, que le script lit directement dans le README (complété des paramètres obligatoires du template, puis recadré).
-- Tests `lang-en` et `front-matter` (internship), test `lang-en` (lab) et tests de non-régression `appendix-refs` et `listing-numbering` (internship).
+- Tests `lang-en` et `front-matter` (internship), test `lang-en` (lab) et tests de non-régression `appendix-refs`, `listing-numbering` et `captions` (internship).
 
 #### Modifié
 
