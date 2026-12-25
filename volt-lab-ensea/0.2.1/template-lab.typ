@@ -5,8 +5,23 @@
 
 // Fixed texts of the template, by language
 #let STRINGS = (
-  fr: (region: "fr", last-sep: " et ", objectives: "Objectifs", colon: " : "),
-  en: (region: "gb", last-sep: " and ", objectives: "Objectives", colon: ": "),
+  fr: (
+    region: "fr",
+    last-sep: " et ",
+    // French typography: no line break before the dash
+    caption-sep: [~-- ],
+    part: "Partie",
+    objectives: "Objectifs",
+    colon: " : ",
+  ),
+  en: (
+    region: "gb",
+    last-sep: " and ",
+    caption-sep: [: ],
+    part: "Section",
+    objectives: "Objectives",
+    colon: ": ",
+  ),
 )
 
 // ENSEA logo of the package, usable in the report: #ensea-logo(width: 25%)
@@ -41,16 +56,18 @@
       "The `authors` variable must be defined. It should be a list of strings representing the authors of the report.",
     )
   }
+  // A single author can be given alone: "Jean DUPONT" or ("Jean DUPONT")
+  let authors = if type(authors) == str { (authors,) } else { authors }
 
   if student-info == none {
     panic(
-      "The `student-info` variable must be defined. It should be a string with the student's information.",
+      "The `student-info` variable must be defined. It should be content in square brackets: `student-info: [...]`.",
     )
   }
 
   if lab-description == none {
     panic(
-      "The `lab-description` variable must be defined. It should be a string describing the lab.",
+      "The `lab-description` variable must be defined. It should be content in square brackets: `lab-description: [...]`.",
     )
   }
 
@@ -76,7 +93,7 @@
   // Display links in blue.
   show link: set text(fill: blue.darken(40%))
 
-  set heading(numbering: "I.1.a.")
+  set heading(numbering: "I.1.a.", supplement: t.part)
   show heading: set text(hyphenate: false)
   show heading: set par(justify: false)
 
@@ -105,31 +122,48 @@
 
   show figure.where(kind: image): set figure(supplement: "Figure")
 
-  show figure.caption: it => if not (it.numbering == none) {
-    context text(
-      [*#it.supplement #it.counter.display()* -- #it.body],
-    )
-  } else {
-    context text(
-      [#it.body],
-    )
+  show figure: fig => {
+    // The number is read at the figure itself, not at its caption: below
+    // subfigures, the counter has already counted them
+    show figure.caption: it => if not (it.numbering == none) {
+      context text(
+        [*#it.supplement #numbering(
+            it.numbering,
+            ..it.counter.at(fig.location()),
+          )*#t.caption-sep#it.body],
+      )
+    } else {
+      context text(
+        [#it.body],
+      )
+    }
+
+    // Configure the figure caption alignment:
+    // if figure caption has more than one line,
+    // it makes it left-aligned
+    show figure.caption: it => {
+      layout(size => [
+        #let text-size = measure(it.supplement + it.separator + it.body)
+        #let my-align
+        #if text-size.width < size.width {
+          my-align = center
+        } else {
+          my-align = left
+        }
+        #align(my-align, text(size: 8pt)[#it])
+      ])
+    }
+
+    fig
   }
 
-  // Configure the figure caption alignment:
-  // if figure caption has more than one line,
-  // it makes it left-aligned
-  show figure.caption: it => {
-    layout(size => [
-      #let text-size = measure(it.supplement + it.separator + it.body)
-      #let my-align
-      #if text-size.width < size.width {
-        my-align = center
-      } else {
-        my-align = left
-      }
-      #align(my-align, text(size: 8pt)[#it])
-    ])
-  }
+  // A table higher than a page continues on the next one, instead of losing its
+  // last rows below the page; shorter tables are kept in one piece
+  show figure.where(kind: table): set block(breakable: true)
+  show figure.where(kind: table, placement: none): fig => layout(size => {
+    let height = measure(fig, width: size.width).height
+    if height > size.height { fig } else { block(breakable: false, fig) }
+  })
 
   // Configure the raw block properties
   show raw.where(block: true): set par(justify: false)
