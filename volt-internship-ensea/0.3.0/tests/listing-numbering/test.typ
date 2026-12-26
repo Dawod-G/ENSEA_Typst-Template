@@ -19,11 +19,19 @@
 
 = Premier chapitre
 #figure(raw("a", block: true), caption: [Premier]) <listing-1>
+#figure(table[x], caption: [Premier])
+$ a $
 
 = Second chapitre
 #figure(raw("b", block: true), caption: [Second]) <listing-2>
+#figure(table[x], caption: [Second]) <table-2>
+$ b $ <equation-2>
 
-#context for lbl in (<listing-1>, <listing-2>, <listing-appendix>) {
-  let f = query(lbl).first()
-  assert.eq(f.counter.at(f.location()), (1,))
+#context {
+  for lbl in (<listing-1>, <listing-2>, <listing-appendix>, <table-2>) {
+    let f = query(lbl).first()
+    assert.eq(f.counter.at(f.location()), (1,))
+  }
+  assert.eq(query(<listing-1>).first().supplement, [Listing])
+  assert.eq(counter(math.equation).at(<equation-2>), (1,))
 }
