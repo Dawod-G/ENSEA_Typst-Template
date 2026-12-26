@@ -4,7 +4,7 @@
 // - a table or a listing higher than a page continues on the next one, a shorter one is not split
 // - the separator of the captions can be changed in the report
 // - a footnote stays on the page of its table
-// - a floating table higher than a page is not cut off
+// - a floating table or listing higher than a page is not cut off
 // - an element placed in a long table keeps its position
 // - a single author can be given without a trailing comma
 #import "/template-internship.typ": *
@@ -131,4 +131,11 @@ Texte
   placement: bottom,
   table[x],
   caption: [Tableau flottant court],
+)
+
+= Listing flottant
+#figure(
+  placement: auto,
+  raw(range(1, 91).map(i => "ligne " + str(i)).join("\n"), block: true),
+  caption: [Listing flottant long],
 )
