@@ -6,7 +6,7 @@
   authors: "Jean DUPONT",
   student-info: [Élève ingénieur],
   title: [Titre],
-  internship-details: [Détails du stage],
+  details: [Détails du stage],
 )
 #let check(expected, ..changes) = {
   let message = catch(() => internship(..args, ..changes, []))

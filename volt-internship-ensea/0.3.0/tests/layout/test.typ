@@ -14,7 +14,7 @@
   authors: "Jean DUPONT",
   student-info: [Élève ingénieur],
   title: [Test de la mise en page],
-  internship-details: [Détails du stage],
+  details: [Détails du stage],
   acknowledgements: [Remerciements],
   abstract: abstract-config(language: "fr")[Résumé court.],
   references: bibliography("/template/references.bib"),

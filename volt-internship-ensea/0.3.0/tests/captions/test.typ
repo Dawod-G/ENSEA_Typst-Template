@@ -15,7 +15,7 @@
   authors: "Jean DUPONT",
   student-info: [Élève ingénieur],
   title: [Test des légendes],
-  internship-details: [Détails du stage],
+  details: [Détails du stage],
   acknowledgements: [Remerciements],
   abstract: none,
   references: none,

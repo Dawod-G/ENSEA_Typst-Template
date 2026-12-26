@@ -2,12 +2,12 @@
 // It is also compiled with --pdf-standard a-2a,ua-1 by the CI.
 #import "/template-lab.typ": *
 
-#show: report.with(
+#show: lab.with(
   lang: "en",
   title: [English lab report],
   authors: ("Jane DOE", "John SMITH"),
   student-info: [Engineering student],
-  lab-description: [Measure the response of an RC circuit.],
+  details: [Measure the response of an RC circuit.],
 )
 
 #outline()

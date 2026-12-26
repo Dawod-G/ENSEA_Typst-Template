@@ -7,7 +7,7 @@
   authors: ("Jean DUPONT", "Marie DUBOIS"),
   student-info: [Élève ingénieur],
   title: [Test des renvois vers les annexes],
-  internship-details: [Détails du stage],
+  details: [Détails du stage],
   acknowledgements: [Remerciements],
   abstract: none,
   references: none,

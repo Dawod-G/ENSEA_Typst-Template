@@ -11,11 +11,11 @@
 #import "/template-lab.typ": *
 #import "@preview/subpar:0.2.2"
 
-#show: report.with(
+#show: lab.with(
   title: [Test des légendes],
   authors: "Jean DUPONT",
   student-info: [Élève ingénieur],
-  lab-description: [Objectifs du TP],
+  details: [Objectifs du TP],
 )
 
 = Sous-figures <sous-figures>

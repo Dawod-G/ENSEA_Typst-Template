@@ -19,7 +19,7 @@
   authors: "Jean DUPONT",
   student-info: [Élève ingénieur],
   title: [Test de la numérotation],
-  internship-details: [Détails du stage],
+  details: [Détails du stage],
   acknowledgements: [= Titre dans les remerciements],
   abstract: [= Titre dans le résumé],
   references: none,

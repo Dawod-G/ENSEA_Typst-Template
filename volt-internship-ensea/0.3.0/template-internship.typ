@@ -232,7 +232,7 @@
   authors: none,
   student-info: none,
   title: none,
-  internship-details: none,
+  details: none,
   // Optional variables
   enable-list-figures: true,
   enable-list-tables: false,
@@ -273,13 +273,13 @@
 
   if title == none {
     panic(
-      "The `title` variable must be defined. It should be a string representing the title of the report.",
+      "The `title` variable must be defined. It should be text or content: `title: [...]`.",
     )
   }
 
-  if internship-details == none {
+  if details == none {
     panic(
-      "The `internship-details` variable must be defined. It should be content in square brackets: `internship-details: [...]`.",
+      "The `details` variable must be defined. It should be content in square brackets: `details: [...]`.",
     )
   }
 
@@ -545,7 +545,7 @@
 
   linebreak()
   set par(justify: true)
-  block(text(weight: 400, size: 12pt, [#internship-details]))
+  block(text(weight: 400, size: 12pt, [#details]))
 
   pagebreak()
   // Definition of the following pages with different margins

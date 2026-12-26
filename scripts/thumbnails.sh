@@ -39,7 +39,7 @@ case "$package" in
   authors: ("Jean DUPONT",),
   student-info: [Élève ingénieur en X#super[ème] année],
   title: [Titre du rapport de stage],
-  internship-details: [Stage effectué au sein de la société *TechSolutions*.],
+  details: [Stage effectué au sein de la société *TechSolutions*.],
   acknowledgements: [#lorem(40)],
   enable-list-figures: false,
   enable-bibliography: false,

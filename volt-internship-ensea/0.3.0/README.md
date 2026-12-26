@@ -23,7 +23,7 @@ typst init @preview/volt-internship-ensea:0.3.0
 | `authors`                 | `none`         | Name(s) of the report author(s); a single name can be given alone: `"Jean DUPONT"` | ✅        |
 | `student-info`            | `none`         | Information about the student(s)        | ✅        |
 | `title`                   | `none`         | Title of the internship report          | ✅        |
-| `internship-details`      | `none`         | Company name, location, duration, etc.  | ✅        |
+| `details`                 | `none`         | Company name, location, duration, etc.  | ✅        |
 | `abstract`                | `none`         | Abstract, see [`abstract-config()`](#abstract-config) | ❌        |
 | `acknowledgements`        | `none`         | Acknowledgements                        | ❌        |
 | `appendices`              | `none`         | Appendices                              | ❌        |
@@ -66,7 +66,7 @@ In an unnumbered chapter (`#heading(numbering: none)[Conclusion]`), figures, tab
     Promotion 20XX #linebreak()
     Année 20XX/20XX],
   title: [#lorem(10)],
-  internship-details: [Stage effectué du *1#super[er] mars au 30 août 2025*, au sein de la société *TechSolutions*, située à Paris.
+  details: [Stage effectué du *1#super[er] mars au 30 août 2025*, au sein de la société *TechSolutions*, située à Paris.
 
     Sous la responsabilité de : #linebreak()
     - M. *Pierre LEFEVRE*, Directeur de la Stratégie #linebreak()

@@ -25,7 +25,7 @@
   authors: ("Jane DOE", "John SMITH"),
   student-info: [Engineering student],
   title: [English internship report],
-  internship-details: [Internship details],
+  details: [Internship details],
   enable-list-figures: true,
   enable-list-tables: true,
   enable-list-equations: true,

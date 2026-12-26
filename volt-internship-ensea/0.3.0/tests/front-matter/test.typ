@@ -7,7 +7,7 @@
   authors: ("Jean DUPONT",),
   student-info: [Élève ingénieur],
   title: [Test des pages liminaires],
-  internship-details: [Détails du stage],
+  details: [Détails du stage],
   acknowledgements: [
     #figure(rect(), caption: [Figure des remerciements]) <fig-ack>
     $ a = b $ <eq-ack>

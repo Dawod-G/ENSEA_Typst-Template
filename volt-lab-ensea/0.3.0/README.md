@@ -22,7 +22,7 @@ typst init @preview/volt-lab-ensea:0.3.0
 | `title`          | `none`        | Title of the lab report                              |
 | `authors`        | `none`        | Name(s) of the student(s); a single name can be given alone: `"Jean DUPONT"` |
 | `student-info`   | `none`        | Information about the student(s)                     |
-| `lab-description`| `none`        | Description of the lab objectives                    |
+| `details`        | `none`        | Objectives of the lab, displayed after "Objectifs :" ("Objectives:" in English) |
 | `lang`           | `"fr"`        | Language of the report: `"fr"` or `"en"` (optional)  |
 
 All fields listed above are **mandatory**, except `lang`.
@@ -32,7 +32,7 @@ All fields listed above are **mandatory**, except `lang`.
 ```typst
 #import "@preview/volt-lab-ensea:0.3.0": *
 
-#show: report.with(
+#show: lab.with(
   title: [TP n°~1 : étude d'un filtre RC passe-bas],
   authors: (
     "Jean DUPONT",
@@ -41,7 +41,7 @@ All fields listed above are **mandatory**, except `lang`.
   student-info: [*Élève ingénieur en X#super[e] année* #linebreak()
     Promotion 20XX #linebreak()
     Année 20XX/20XX],
-  lab-description: [
+  details: [
     - Calculer la fréquence de coupure d'un filtre RC.
     - Mesurer son gain en fonction de la fréquence.
     - Comparer les mesures à la théorie.

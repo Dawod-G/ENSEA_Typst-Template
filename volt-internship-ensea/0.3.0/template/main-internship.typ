@@ -36,7 +36,7 @@
   title: [Conception d'un capteur de température sans fil basse consommation (exemple fictif)],
 
   // Company name, location, duration, etc.
-  internship-details: [*Rapport fictif donné en exemple : l'entreprise, les personnes, les mesures et les résultats sont inventés.*
+  details: [*Rapport fictif donné en exemple : l'entreprise, les personnes, les mesures et les résultats sont inventés.*
 
     Stage effectué du *JJ/MM/20XX au JJ/MM/20XX*, au sein de la société *TechSolutions*, située à Paris.
 
