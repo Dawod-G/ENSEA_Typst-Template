@@ -21,6 +21,7 @@
 #let STRINGS = (
   fr: (
     region: "fr",
+    logo-alt: "Logo ENSEA",
     last-sep: " et ",
     // French typography: no line break before the dash or the colon
     caption-sep: [~-- ],
@@ -43,6 +44,7 @@
   ),
   en: (
     region: "gb",
+    logo-alt: "ENSEA logo",
     last-sep: " and ",
     caption-sep: [: ],
     colon-sep: [: ],
@@ -507,7 +509,7 @@
     #stack(
       dir: ltr, // left-to-right
       spacing: 5em, // space between contents
-      ensea-logo(height: 40mm),
+      ensea-logo(alt: t.logo-alt, height: 40mm),
       align(horizon, fit-logo(company-logo, 40mm, 100mm)),
     )
 
@@ -559,7 +561,7 @@
       #stack(
         dir: ltr,
 
-        align(left + horizon, ensea-logo(height: 12mm)),
+        align(left + horizon, ensea-logo(alt: t.logo-alt, height: 12mm)),
 
         align(center + horizon)[
           #text(size: 8pt)[

@@ -7,6 +7,7 @@
 #let STRINGS = (
   fr: (
     region: "fr",
+    logo-alt: "Logo ENSEA",
     last-sep: " et ",
     // French typography: no line break before the dash
     caption-sep: [~-- ],
@@ -16,6 +17,7 @@
   ),
   en: (
     region: "gb",
+    logo-alt: "ENSEA logo",
     last-sep: " and ",
     caption-sep: [: ],
     part: "Section",
@@ -228,7 +230,7 @@
     )
 
     #linebreak()
-    #block(ensea-logo(height: 40mm))
+    #block(ensea-logo(alt: t.logo-alt, height: 40mm))
 
     #linebreak()
     // Title element: tagged as the document title in the PDF (accessibility)
@@ -275,7 +277,7 @@
       #stack(
         dir: ltr,
 
-        align(left + horizon, ensea-logo(height: 12mm)),
+        align(left + horizon, ensea-logo(alt: t.logo-alt, height: 12mm)),
 
         align(right + bottom)[
           #text(size: 8pt)[

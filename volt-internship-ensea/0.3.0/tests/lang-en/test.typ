@@ -54,3 +54,9 @@
 )
 
 See @intro, @joule, @appendix-a and @appendix-a-1, as in @horowitz2015art.
+
+// The text alternative of the logo does not appear in the reference images
+#context for logo in query(image).filter(i => "ENSEA" in i.alt) {
+  assert.eq(logo.alt, "ENSEA logo")
+}
+#context assert(query(image).any(i => i.alt == "ENSEA logo"))
