@@ -8,6 +8,10 @@
 
 #let ROSE-ENSEA = rgb("A6004C")
 
+// Contrast of at least 3:1 with the black text and 4.5:1 with the white and grey
+// backgrounds: links are only marked by their colour (WCAG 1.4.1 and 1.4.3)
+#let LINK-COLOR = blue.darken(10%)
+
 // ENSEA logo of the package, usable in the report: #ensea-logo(width: 25%)
 // (the path is resolved inside the package, so the report needs no copy of it)
 #let ensea-logo(alt: "Logo ENSEA", ..args) = image(
@@ -100,6 +104,7 @@
     inset: 8pt,
     outset: 5pt,
     radius: 10pt,
+    width: 100%,
     [#set text(lang: lang, region: region)
       #heading(numbering: none, outlined: false, title)
       #doc],
@@ -219,6 +224,20 @@
   doc
 }
 
+// Logo with a given height, reduced if it is wider than the maximum width
+#let fit-logo(logo, height, max-width) = context {
+  let scaled = {
+    set image(height: height)
+    logo
+  }
+  if measure(scaled).width <= max-width {
+    scaled
+  } else {
+    set image(width: max-width)
+    logo
+  }
+}
+
 // ============================
 // MAIN CONFIGURATION
 // ============================
@@ -304,7 +323,7 @@
     if type(it.dest) == location {
       it
     } else {
-      set text(fill: blue.darken(40%))
+      set text(fill: LINK-COLOR)
       it
     }
   }
@@ -343,19 +362,32 @@
 
   // The number is read at the figure itself, not at its caption: below
   // subfigures, the counter has already counted them. The location goes through
-  // the separator, which the template does not print, so that the caption rules
-  // stay outside of this one and a report can still override them.
-  show figure: fig => {
-    set figure.caption(separator: metadata(fig.location()))
+  // the separator, with the one chosen in the report, if any, so that the caption
+  // rules stay outside of this one and a report can still override them.
+  set figure.caption(separator: t.caption-sep)
+  show figure: fig => context {
+    let sep = figure.caption.separator
+    // In a subfigure, the separator is already the one of the parent figure
+    if type(sep) == content and sep.func() == metadata { sep = sep.value.sep }
+    set figure.caption(separator: metadata((loc: fig.location(), sep: sep)))
     fig
   }
 
   show figure.caption: it => if not (it.numbering == none) {
     context {
-      let sep = figure.caption.separator
-      let in-figure = type(sep) == content and sep.func() == metadata
-      let number = it.counter.at(if in-figure { sep.value } else { here() })
-      [*#it.supplement #numbering(it.numbering, ..number)*#t.caption-sep#it.body]
+      let is-data(sep) = type(sep) == content and sep.func() == metadata
+      let data = figure.caption.separator
+      let number = it.counter.at(if is-data(data) {
+        data.value.loc
+      } else {
+        here()
+      })
+      let sep = if is-data(it.separator) {
+        it.separator.value.sep
+      } else {
+        it.separator
+      }
+      [*#it.supplement #numbering(it.numbering, ..number)*#sep#it.body]
     }
   } else {
     it.body
@@ -378,16 +410,25 @@
   }
 
   // A table or a listing higher than a page continues on the next one, instead
-  // of losing its last lines below the page; shorter ones are kept in one piece
+  // of losing its last lines below the page; shorter ones are kept in one piece.
+  // The height is measured outside of the flow: a block returned by layout()
+  // could not move to the next page together with its footnotes
   let long-figure = figure.where(kind: table).or(figure.where(kind: raw))
+  let too-high = state("volt-too-high", false)
   show long-figure: set block(breakable: true)
-  show long-figure: fig => if fig.placement != none {
-    fig
-  } else {
-    layout(size => {
-      let height = measure(fig, width: size.width).height
-      if height > size.height { fig } else { block(breakable: false, fig) }
-    })
+  show long-figure: fig => {
+    place(layout(size => too-high.update(
+      measure(fig, width: size.width).height > size.height,
+    )))
+    context if too-high.get() {
+      // A floating figure cannot be split: it goes back to the flow
+      show place: it => it.body
+      fig
+    } else if fig.placement != none {
+      fig
+    } else {
+      block(breakable: false, fig)
+    }
   }
   // A caption placed above a table stays with it
   show figure.caption: set block(sticky: true)
@@ -407,16 +448,20 @@
   // Number of a figure or an equation, after the one of its chapter or appendix
   let chapter-numbering(n) = {
     let format = if state("BACKMATTER", false).get() { "A.1" } else { "1.1" }
-    numbering(format, counter(heading).get().first(), n)
+    let chapter = counter(heading).get().first()
+    // Before the first numbered chapter (unnumbered introduction): "1", not "0.1"
+    if chapter == 0 { str(n) } else { numbering(format, chapter, n) }
   }
   set figure(numbering: chapter-numbering)
   set math.equation(numbering: n => strong("(" + chapter-numbering(n) + ")"))
 
   // References to appendix headings: "Annexe A", "Annexe A.1"
+  // (page references, form: "page", are left to Typst)
   show ref: it => {
     let el = it.element
     if (
-      el != none
+      it.form == "normal"
+        and el != none
         and el.func() == heading
         and state("BACKMATTER", false).at(el.location())
     ) {
@@ -432,12 +477,16 @@
     }
   }
 
-  // Reset figure, table, listing and equation counters to 0 at each level-1 heading
+  // Reset figure, table, listing and equation counters to 0 at each
+  // numbered level-1 heading: an unnumbered chapter continues the previous one,
+  // otherwise two figures would have the same number
   show heading.where(level: 1): hdr => {
-    counter(figure.where(kind: image)).update(0)
-    counter(figure.where(kind: table)).update(0)
-    counter(figure.where(kind: raw)).update(0)
-    counter(math.equation).update(0)
+    if hdr.numbering != none {
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(figure.where(kind: raw)).update(0)
+      counter(math.equation).update(0)
+    }
     hdr
   }
 
@@ -462,12 +511,11 @@
     )
 
     #linebreak()
-    #set image(height: 40mm)
     #stack(
       dir: ltr, // left-to-right
       spacing: 5em, // space between contents
-      ensea-logo(),
-      company-logo,
+      ensea-logo(height: 40mm),
+      align(horizon, fit-logo(company-logo, 40mm, 100mm)),
     )
 
     #linebreak()
@@ -515,11 +563,10 @@
       // to use #hydra outside of the page header, an #anchor must be placed
       #anchor()
 
-      #set image(height: 12mm)
       #stack(
         dir: ltr,
 
-        align(left + horizon, ensea-logo()),
+        align(left + horizon, ensea-logo(height: 12mm)),
 
         align(center + horizon)[
           #text(size: 8pt)[
@@ -531,7 +578,7 @@
             ]]
         ],
 
-        align(right + horizon, company-logo),
+        align(right + horizon, fit-logo(company-logo, 12mm, 30mm)),
       )
 
       #line(length: 100%)
@@ -569,13 +616,15 @@
 
   // Acknowledgements and abstract (front matter):
   // as usual in academic reports, their figures and equations are not numbered
-  // nor listed in the lists of figures, tables and equations
+  // nor listed in the lists of figures, tables and equations; their headings are
+  // not chapters
   {
+    set heading(numbering: none, outlined: false)
     set figure(numbering: none, outlined: false)
     set math.equation(numbering: none)
 
     counter(page).update(1)
-    heading(numbering: none, outlined: false, t.acknowledgements)
+    heading(t.acknowledgements)
     acknowledgements
 
     if (enable-abstract) {
@@ -587,25 +636,51 @@
   pagebreak()
   // Contents configuration
   show outline.entry.where(level: 1): it => {
-    v(1em, weak: true)
     if it.element.func() == heading {
       // make level 1 headings bold
       // set rule rather than strong(): a Strong tag around the entry
       // would break the outline structure required by PDF/UA
+      v(1em, weak: true)
       set text(weight: "bold")
       it
     } else {
-      // make figure and equation prefixes bold, and show the names of the
-      // equations defined with named-equation()
+      // make figure and equation prefixes bold; only the equations defined with
+      // named-equation() are listed, since the others have no name to show
+      let is-equation = it.element.func() == math.equation
       let label = it.element.at("label", default: none)
-      let name = if it.element.func() == math.equation and label != none {
+      let name = if is-equation and label != none {
         names.final().at(str(label), default: none)
       }
-      link(
-        it.element.location(), // make entry linkable
-        it.indented(strong(it.prefix()), name + it.inner()),
-      )
+      if not is-equation or name != none {
+        v(1em, weak: true)
+        link(
+          it.element.location(), // make entry linkable
+          it.indented(strong(it.prefix()), name + it.inner()),
+        )
+      }
     }
+  }
+
+  // A glossary term in an outline (from a caption or a heading) does not count as
+  // its first use, which would leave only the short form in the text.
+  // glossy puts a metadata element, labelled with the key, for each term
+  show outline: it => {
+    show ref: r => {
+      let (key, ..modifiers) = str(r.target).split(":")
+      let is-term = query(label(key)).any(el => (
+        el.func() == metadata and el.value == key
+      ))
+      // The other modifiers either do not count or cannot be combined
+      let counts = modifiers.all(m => (
+        lower(m) in ("both", "cap", "pl", "a", "an")
+      ))
+      if is-term and counts {
+        ref(label(str(r.target) + ":nouse"), supplement: r.supplement)
+      } else {
+        r
+      }
+    }
+    it
   }
 
   show outline.entry: set text(hyphenate: false)
