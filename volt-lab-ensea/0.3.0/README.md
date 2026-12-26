@@ -2,18 +2,19 @@
 
 Unofficial template for lab reports at ENSEA, a French engineering school.
 
-[View this README on GitHub](https://github.com/Dawod-G/ENSEA_Typst-Template/blob/main/volt-lab-ensea/0.2.1/README.md)
+[View this README on GitHub](https://github.com/Dawod-G/ENSEA_Typst-Template/blob/main/volt-lab-ensea/0.3.0/README.md)
 
 ## Usage
 
-Either use this template in the Typst web app:
-```typst
-#import "@preview/volt-lab-ensea:0.2.1": *
-```
-or use the command line to initialize a new project based on this template:
-```sh
-typst init @preview/volt-lab-ensea:0.2.1
-```
+- **Typst web app**: click *Start from template* and search for `volt-lab-ensea`.
+- **On your computer** (VS Code or another editor, or the command line): create the project with the command below, then open the new folder in your editor and edit `main-lab.typ`.
+  ```sh
+  typst init @preview/volt-lab-ensea:0.3.0
+  ```
+- **In an existing project**: import the package, then follow the [example](#example).
+  ```typst
+  #import "@preview/volt-lab-ensea:0.3.0": *
+  ```
 
 ## Default Values
 
@@ -22,35 +23,41 @@ typst init @preview/volt-lab-ensea:0.2.1
 | `title`          | `none`        | Title of the lab report                              |
 | `authors`        | `none`        | Name(s) of the student(s); a single name can be given alone: `"Jean DUPONT"` |
 | `student-info`   | `none`        | Information about the student(s)                     |
-| `lab-description`| `none`        | Description of the lab objectives                    |
+| `details`        | `none`        | Objectives of the lab, displayed after "Objectifs :" ("Objectives:" in English) |
 | `lang`           | `"fr"`        | Language of the report: `"fr"` or `"en"` (optional)  |
 
 All fields listed above are **mandatory**, except `lang`.
 
 ## Example
 
-```typst
-#import "@preview/volt-lab-ensea:0.2.1": *
+This example uses every parameter of the template. It relies on the files created by `typst init`, and on a `references.bib` file described in [Bibliography](#bibliography):
 
-#show: report.with(
+```typst no-run
+#import "@preview/volt-lab-ensea:0.3.0": *
+
+#show: lab.with(
+  // Mandatory parameters
   title: [TP n°~1 : étude d'un filtre RC passe-bas],
   authors: (
     "Jean DUPONT",
     "Marie DUBOIS",
   ),
-  student-info: [*Élève ingénieur en X#super[e] année* #linebreak()
+  student-info: [*Élèves ingénieurs en X#super[e] année* #linebreak()
     Promotion 20XX #linebreak()
     Année 20XX/20XX],
-  lab-description: [
+  details: [
     - Calculer la fréquence de coupure d'un filtre RC.
     - Mesurer son gain en fonction de la fréquence.
     - Comparer les mesures à la théorie.
   ],
+
+  // Language of the report: "fr" or "en"
+  lang: "fr",
 )
 
 = Étude théorique <theorie>
 
-Avec _R_ = 10~kΩ et _C_ = 10~nF, la fréquence de coupure du filtre vaut :
+Avec _R_ = 10~kΩ et _C_ = 10~nF, la fréquence de coupure du filtre vaut @horowitz2015art :
 #math.equation(
   block: true,
   alt: "f c égale 1 sur 2 pi R C, soit environ 1,59 kilohertz",
@@ -59,7 +66,9 @@ Avec _R_ = 10~kΩ et _C_ = 10~nF, la fréquence de coupure du filtre vaut :
 
 = Mesures
 
-Le @mesures donne le gain mesuré.
+== Gain du filtre
+
+Le @mesures donne le gain mesuré, et la @courbe le gain théorique.
 
 #figure(
   table(
@@ -72,16 +81,39 @@ Le @mesures donne le gain mesuré.
   caption: [Mesures pour une tension d'entrée de 1~V],
 ) <mesures>
 
+#figure(
+  image("media/gain.svg", width: 65%, alt: "Gain en fonction de la fréquence : constant, puis décroissant"),
+  caption: [Gain théorique du filtre],
+) <courbe>
+
+== Calcul du gain
+
+Le @code convertit les tensions en décibels.
+
+#figure(
+  ```c
+  double gain_db(double v_out, double v_in) {
+      return 20 * log10(v_out / v_in);
+  }
+  ```,
+  caption: [Calcul du gain en C],
+) <code>
+
 = Conclusion
 
 Le gain mesuré vaut -3~dB à la fréquence calculée dans la @theorie, ce qui confirme l'@coupure.
+
+#figure(ensea-logo(width: 25%), caption: [Logo de l'ENSEA])
+
+// Sources cited in the report, see "Bibliography" below
+#bibliography("references.bib")
 ```
 
 **The report shipped with the template, shown below, is a fictional example:** the people and the measurements are invented. Replace everything with your own content.
 
 <p align="center">
   <img src="./thumbnail/thumbnail-lab-1.png" width="250" alt="Cover page of the fictional lab report" />
-  <img src="./thumbnail/thumbnail-lab-2.png" width="250" alt="Page with an equation, a table of measurements, a plot and references" />
+  <img src="./thumbnail/thumbnail-lab-2.png" width="250" alt="Page with an equation, a table of measurements, a plot and a code listing" />
 </p>
 
 ## Bibliography
@@ -125,7 +157,7 @@ In the web app: *Export* → *PDF* → *PDF standard*. The export fails with an 
 The function `ensea-logo(..args)` displays the ENSEA logo shipped with the package. It takes the same arguments as `image()`, so the report needs no copy of the logo.
 
 ```typst
-#import "@preview/volt-lab-ensea:0.2.1": ensea-logo
+#import "@preview/volt-lab-ensea:0.3.0": ensea-logo
 
 #figure(ensea-logo(width: 25%), caption: [Logo de l'ENSEA])
 ```

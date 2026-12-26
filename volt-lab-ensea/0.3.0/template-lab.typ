@@ -38,18 +38,18 @@
 // MAIN CONFIGURATION
 // ============================
 
-#let report(
+#let lab(
   title: none,
   authors: none,
   student-info: none,
-  lab-description: none,
+  details: none,
   lang: "fr", // "fr" or "en"
   body,
 ) = {
   // Check if all mandatory variables are defined.
   if title == none {
     panic(
-      "The `title` variable must be defined. It should be a string representing the title of the report.",
+      "The `title` variable must be defined. It should be text or content: `title: [...]`.",
     )
   }
 
@@ -67,9 +67,9 @@
     )
   }
 
-  if lab-description == none {
+  if details == none {
     panic(
-      "The `lab-description` variable must be defined. It should be content in square brackets: `lab-description: [...]`.",
+      "The `details` variable must be defined. It should be content in square brackets: `details: [...]`.",
     )
   }
 
@@ -258,7 +258,7 @@
         text(
           weight: 400,
           size: 12pt,
-          [#underline[*#t.objectives*]#t.colon#lab-description],
+          [#underline[*#t.objectives*]#t.colon#details],
         ),
       )
     ]

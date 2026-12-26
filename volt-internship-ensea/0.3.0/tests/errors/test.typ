@@ -1,12 +1,12 @@
 // Error messages of the template (catch() is provided by tytanic)
-#import "/template-internship.typ": *
+#import "/lib.typ": *
 
 #let args = (
   company-logo: [Logo],
   authors: "Jean DUPONT",
   student-info: [Élève ingénieur],
   title: [Titre],
-  internship-details: [Détails du stage],
+  details: [Détails du stage],
 )
 #let check(expected, ..changes) = {
   let message = catch(() => internship(..args, ..changes, []))
@@ -19,9 +19,10 @@
   check("The `" + name + "` variable must be defined", ..((name): none))
 }
 #check("not a path", company-logo: "media/logo.png")
+#check("not its path", glossary: "glossary.yaml")
 #check("`lang` variable must be either", lang: "de")
 #assert(
-  catch(() => abstract-config(language: "de")[]).contains(
-    "Language must be either `fr` or `en`",
+  catch(() => abstract-block(lang: "de")[]).contains(
+    "`lang` variable must be either",
   ),
 )

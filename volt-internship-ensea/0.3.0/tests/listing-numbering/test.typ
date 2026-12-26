@@ -1,13 +1,13 @@
 // Regression test: the numbering of code listings restarts at each chapter,
 // like figures, tables and equations
-#import "/template-internship.typ": *
+#import "/lib.typ": *
 
 #show: internship.with(
   company-logo: image("/template/media/logo.png"),
   authors: ("Jean DUPONT",),
   student-info: [Élève ingénieur],
   title: [Test de la numérotation des extraits de code],
-  internship-details: [Détails du stage],
+  details: [Détails du stage],
   acknowledgements: [Remerciements],
   abstract: none,
   references: none,

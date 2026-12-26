@@ -1,4 +1,4 @@
-#import "@preview/glossy:0.9.2": *
+#import "@preview/glossy:0.9.2"
 #import "@preview/hydra:0.6.3": anchor, hydra, selectors
 
 // Global variables
@@ -83,17 +83,16 @@
 }
 
 // ============================
-// ABSTRACT CONFIGURATION
+// ABSTRACT BLOCK
 // ============================
 
-#let abstract-config(language: none, doc) = {
-  // "FRENCH" and "ENGLISH" are kept for compatibility with versions < 0.3.0
-  let (lang, region, title, fill, stroke) = if language in ("fr", "FRENCH") {
-    ("fr", "fr", [Résumé], none, rgb("CCCCCC"))
-  } else if language in ("en", "ENGLISH") {
-    ("en", "gb", [Abstract], rgb("EEEEEE"), rgb("EEEEEE"))
+#let abstract-block(lang: none, doc) = {
+  let (region, title, fill, stroke) = if lang == "fr" {
+    ("fr", [Résumé], none, rgb("CCCCCC"))
+  } else if lang == "en" {
+    ("gb", [Abstract], rgb("EEEEEE"), rgb("EEEEEE"))
   } else {
-    panic("Language must be either `fr` or `en`")
+    panic("The `lang` variable must be either \"fr\" or \"en\".")
   }
 
   block(
@@ -232,22 +231,19 @@
   authors: none,
   student-info: none,
   title: none,
-  internship-details: none,
+  details: none,
   // Optional variables
   enable-list-figures: true,
   enable-list-tables: false,
   enable-list-equations: false,
   enable-list-appendices: false,
-  enable-glossary: false,
-  enable-abstract: true,
-  enable-bibliography: true,
-  enable-appendices: true,
   lang: "fr", // "fr" or "en"
-  // File to import
+  // Optional sections, displayed if they are given
   abstract: none,
   acknowledgements: none,
   appendices: none,
   references: none,
+  glossary: none, // yaml("glossary.yaml")
   body,
 ) = {
   // Check if all mandatory variables are defined.
@@ -273,13 +269,19 @@
 
   if title == none {
     panic(
-      "The `title` variable must be defined. It should be a string representing the title of the report.",
+      "The `title` variable must be defined. It should be text or content: `title: [...]`.",
     )
   }
 
-  if internship-details == none {
+  if details == none {
     panic(
-      "The `internship-details` variable must be defined. It should be content in square brackets: `internship-details: [...]`.",
+      "The `details` variable must be defined. It should be content in square brackets: `details: [...]`.",
+    )
+  }
+
+  if type(glossary) == str {
+    panic(
+      "The `glossary` variable must be the content of the file, not its path: `glossary: yaml(\"glossary.yaml\")`.",
     )
   }
 
@@ -287,6 +289,13 @@
     panic("The `lang` variable must be either \"fr\" or \"en\".")
   }
   let t = STRINGS.at(lang)
+
+  // Terms of the glossary: @MCU, @MCU:pl...
+  show: if glossary != none {
+    glossy.init-glossary.with(glossary, term-links: true)
+  } else {
+    it => it
+  }
 
   set document(author: authors, title: title)
 
@@ -545,7 +554,7 @@
 
   linebreak()
   set par(justify: true)
-  block(text(weight: 400, size: 12pt, [#internship-details]))
+  block(text(weight: 400, size: 12pt, [#details]))
 
   pagebreak()
   // Definition of the following pages with different margins
@@ -619,10 +628,12 @@
     set math.equation(numbering: none)
 
     counter(page).update(1)
-    heading(t.acknowledgements)
-    acknowledgements
+    if acknowledgements != none {
+      heading(t.acknowledgements)
+      acknowledgements
+    }
 
-    if (enable-abstract) {
+    if abstract != none {
       pagebreak()
       abstract
     }
@@ -688,7 +699,7 @@
   outline(
     title: t.contents,
     // Appendices are listed separately, in the "Liste des annexes"
-    target: if enable-list-appendices and enable-appendices {
+    target: if enable-list-appendices and appendices != none {
       selector(heading).before(<volt-appendices>, inclusive: false)
     } else {
       heading
@@ -720,16 +731,16 @@
   }
 
   // Appendix contents configuration
-  if (enable-list-appendices) and (enable-appendices) {
+  if (enable-list-appendices) and appendices != none {
     pagebreak()
     heading(numbering: none, t.list-appendices)
     v(HEADING-LVL-1-SPACING - 0.5em)
     outline(title: none, target: selector(heading).after(<volt-appendices>))
   }
 
-  if (enable-glossary) {
+  if glossary != none {
     pagebreak()
-    glossary-config(glossary(
+    glossary-config(glossy.glossary(
       title: t.glossary,
       theme: my-glossary-theme,
       sort: true,
@@ -743,7 +754,7 @@
   body
 
   // Bibliography configuration
-  if (enable-bibliography) {
+  if references != none {
     pagebreak()
     set par(justify: false)
     show bibliography: set heading(numbering: "I.1.a.")
@@ -751,7 +762,7 @@
   }
 
   // Appendices configuration
-  if (enable-appendices) {
+  if appendices != none {
     pagebreak()
     show: BACKMATTER // to change numbering style in Appendix
     appendices-config(appendices, lang: lang)

@@ -1,13 +1,14 @@
 // English version of the lab report: every fixed text of the template is translated.
 // It is also compiled with --pdf-standard a-2a,ua-1 by the CI.
-#import "/template-lab.typ": *
+#import "/lib.typ": *
+#import "/lib.typ" as lib
 
-#show: report.with(
+#show: lab.with(
   lang: "en",
   title: [English lab report],
   authors: ("Jane DOE", "John SMITH"),
   student-info: [Engineering student],
-  lab-description: [Measure the response of an RC circuit.],
+  details: [Measure the response of an RC circuit.],
 )
 
 #outline()
@@ -22,3 +23,6 @@ See @intro and @ohm.
   assert.eq(logo.alt, "ENSEA logo")
 }
 #context assert(query(image).any(i => i.alt == "ENSEA logo"))
+
+// Only the public functions are exported
+#assert.eq(dictionary(lib).keys().sorted(), ("ensea-logo", "lab"))

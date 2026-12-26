@@ -6,14 +6,15 @@ Unofficial template for internship reports at ENSEA, a French engineering school
 
 ## Usage
 
-Either use this template in the Typst web app:
-```typst
-#import "@preview/volt-internship-ensea:0.3.0": *
-```
-or use the command line to initialize a new project based on this template:
-```sh
-typst init @preview/volt-internship-ensea:0.3.0
-```
+- **Typst web app**: click *Start from template* and search for `volt-internship-ensea`.
+- **On your computer** (VS Code or another editor, or the command line): create the project with the command below, then open the new folder in your editor and edit `main-internship.typ`.
+  ```sh
+  typst init @preview/volt-internship-ensea:0.3.0
+  ```
+- **In an existing project**: import the package, then follow the [example](#example).
+  ```typst
+  #import "@preview/volt-internship-ensea:0.3.0": *
+  ```
 
 ## Default Values
 
@@ -23,61 +24,120 @@ typst init @preview/volt-internship-ensea:0.3.0
 | `authors`                 | `none`         | Name(s) of the report author(s); a single name can be given alone: `"Jean DUPONT"` | ✅        |
 | `student-info`            | `none`         | Information about the student(s)        | ✅        |
 | `title`                   | `none`         | Title of the internship report          | ✅        |
-| `internship-details`      | `none`         | Company name, location, duration, etc.  | ✅        |
-| `abstract`                | `none`         | Abstract, see [`abstract-config()`](#abstract-config) | ❌        |
+| `details`                 | `none`         | Company name, location, duration, etc.  | ✅        |
+| `abstract`                | `none`         | Abstract, see [`abstract-block()`](#abstract-block) | ❌        |
 | `acknowledgements`        | `none`         | Acknowledgements                        | ❌        |
 | `appendices`              | `none`         | Appendices                              | ❌        |
 | `references`              | `none`         | Bibliography: `bibliography("references.bib")` | ❌        |
+| `glossary`                | `none`         | Glossary: `yaml("glossary.yaml")`, see [Glossary](#glossary) | ❌        |
 | `lang`                    | `"fr"`         | Language of the report: `"fr"` or `"en"` | ❌        |
-| `enable-abstract`         | `true`         | Enable the abstract                     | ❌        |
 | `enable-list-figures`     | `true`         | Enable the list of figures              | ❌        |
 | `enable-list-tables`      | `false`        | Enable the list of tables               | ❌        |
 | `enable-list-equations`   | `false`        | Enable the list of equations: only those defined with [`named-equation()`](#named-equation) are listed | ❌        |
 | `enable-list-appendices`  | `false`        | Enable the list of appendices; they are then removed from the table of contents | ❌        |
-| `enable-glossary`         | `false`        | Enable the glossary                     | ❌        |
-| `enable-bibliography`     | `true`         | Enable the bibliography                 | ❌        |
-| `enable-appendices`       | `true`         | Enable the appendices                   | ❌        |
+
+The abstract, the acknowledgements, the appendices, the bibliography and the glossary are displayed when they are given. To hide one of them, remove its line or put `//` in front of it. Also remove the `@…` references that point to it (glossary terms, appendix labels, citations), otherwise the compilation fails.
 
 Figures, tables and equations placed in the acknowledgements or the abstract (front matter) are not numbered nor listed, as usual in academic reports.
 
 In an unnumbered chapter (`#heading(numbering: none)[Conclusion]`), figures, tables and equations continue the numbering of the previous chapter; before the first numbered chapter, they are numbered 1, 2, 3…
 
 ## Example
+
+This example uses every parameter of the template. It relies on the files created by `typst init` (`abstract.typ`, `glossary.yaml`, `references.bib`…):
+
 ```typst no-run
-#import "@preview/glossy:0.9.2": *
-#show: init-glossary.with(yaml("glossary.yaml"), term-links: true)
+#import "@preview/volt-internship-ensea:0.3.0": *
 #import "abstract.typ": *
 #import "acknowledgements.typ": *
 #import "appendices.typ": *
 
-#import "@preview/volt-internship-ensea:0.3.0": *
-
 #show: internship.with(
-  abstract: abstract(),
-  acknowledgements: acknowledgements(),
-  appendices: annexes(),
-  references: bibliography("references.bib"),
-
+  // Mandatory parameters
   company-logo: image("media/logo.png", alt: "Logo de l'entreprise"),
-  authors: (
-    "Jean DUPONT",
-  ),
+  authors: ("Jean DUPONT",),
   student-info: [*Élève ingénieur en X#super[e] année* #linebreak()
     Promotion 20XX #linebreak()
     Année 20XX/20XX],
-  title: [#lorem(10)],
-  internship-details: [Stage effectué du *1#super[er] mars au 30 août 2025*, au sein de la société *TechSolutions*, située à Paris.
+  title: [Conception d'un capteur de température sans fil],
+  details: [Stage effectué du *1#super[er] mars au 30 août 20XX*, au sein de la société *TechSolutions*, située à Paris.
 
     Sous la responsabilité de : #linebreak()
-    - M. *Pierre LEFEVRE*, Directeur de la Stratégie #linebreak()
-    - Mme *Marie DUBOIS*, Responsable des Opérations #linebreak()
+    - M. *Pierre LEFEVRE*, tuteur en entreprise #linebreak()
+    - Mme *Marie DUBOIS*, tutrice académique #linebreak()
   ],
-  enable-list-figures: false,
-  enable-bibliography: false,
+
+  // Optional sections: remove a line to hide its section
+  acknowledgements: acknowledgements(),
+  abstract: abstract(),
+  glossary: yaml("glossary.yaml"),
+  references: bibliography("references.bib"),
+  appendices: annexes(),
+
+  // Lists displayed after the table of contents
+  enable-list-figures: true,
+  enable-list-tables: true,
+  enable-list-equations: true,
+  enable-list-appendices: true,
+
+  // Language of the report: "fr" or "en"
+  lang: "fr",
 )
 
-= Introduction
-#lorem(120)
+= Introduction <introduction>
+Ce stage de l'@ENSEA porte sur un capteur piloté par un @MCU.  // terms of glossary.yaml
+
+= Réalisation
+== Bilan de consommation
+Le @charges donne la charge consommée, et l'@courant-moyen le courant moyen @horowitz2015art.
+
+#figure(
+  table(
+    columns: 2,
+    table.header([Phase], [Charge (µC)]),
+    [Veille], [600],
+    [Mesure et émission], [1550],
+  ),
+  caption: [Charge consommée pendant un cycle de 5~minutes],
+) <charges>
+
+// Equation, label, then name shown in the list of equations
+#named-equation(
+  math.equation(
+    block: true,
+    alt: "I moyen égale Q sur T, environ 7,2 microampères",
+    $ I_"moy" = Q / T approx "7,2" "µA" $,
+  ),
+  <courant-moyen>,
+  [Courant moyen],
+)
+
+== Programme
+Le @code met le capteur en veille entre deux mesures.
+
+#figure(
+  ```c
+  while (1) {
+      radio_send(read_temperature());
+      sleep_seconds(300);
+  }
+  ```,
+  caption: [Boucle principale du capteur],
+) <code>
+
+= Résultats
+La @autonomie donne l'autonomie calculée ; les relevés sont dans l'@releves.
+
+#figure(
+  image("media/autonomie.svg", width: 65%, alt: "Autonomie en fonction de l'intervalle entre deux mesures"),
+  caption: [Autonomie théorique],
+) <autonomie>
+
+// Unnumbered chapter
+#heading(numbering: none)[Conclusion]
+L'objectif annoncé dans le @introduction est atteint.
+
+#figure(ensea-logo(width: 25%), caption: [Logo de l'ENSEA])
 ```
 
 **The report shipped with the template, shown below, is a fictional example:** the company, the people, the measurements and the results are invented. Replace everything with your own content.
@@ -155,9 +215,9 @@ The function `ensea-logo(..args)` displays the ENSEA logo shipped with the packa
 #figure(ensea-logo(width: 25%), caption: [Logo de l'ENSEA])
 ```
 
-### `abstract-config()`
+### `abstract-block()`
 
-The function `abstract-config(language, doc)` defines the border and background of the abstract based on the language parameter, which can take the values `fr` or `en` (`FRENCH` and `ENGLISH` still work).
+The function `abstract-block(lang: …, doc)` displays an abstract in a box with its title. The `lang` parameter, `"fr"` or `"en"`, sets the title, the hyphenation, the border and the background.
 
 ```typst no-run
 #import "@preview/volt-internship-ensea:0.3.0": *
@@ -165,13 +225,13 @@ The function `abstract-config(language, doc)` defines the border and background 
 #show: internship.with(
   // ... (see Example above)
   abstract: [
-    #abstract-config(language: "fr")[
+    #abstract-block(lang: "fr")[
       #lorem(25)
     ]
 
     #v(1.8em)
 
-    #abstract-config(language: "en")[
+    #abstract-block(lang: "en")[
       #lorem(25)
     ]
   ],
@@ -180,8 +240,23 @@ The function `abstract-config(language, doc)` defines the border and background 
 
 <!-- crop: 3 2.2cm 6.6cm -->
 <p align="center">
-  <img src="./thumbnail/abstract-config.png" width="500" alt="French abstract in a bordered box and English abstract in a grey box" />
+  <img src="./thumbnail/abstract-block.png" width="500" alt="French abstract in a bordered box and English abstract in a grey box" />
 </p>
+
+## Glossary
+
+Describe the terms in a `glossary.yaml` file and give it to the template with `glossary: yaml("glossary.yaml")`:
+
+```yaml
+MCU:
+  short: "MCU"
+  long: "microcontrôleur"
+  description: "Circuit intégré qui réunit un processeur, de la mémoire et des périphériques."
+```
+
+Then write `@MCU` in the text: the first use prints "microcontrôleur (MCU)", the next ones "MCU". Modifiers change the form, for example `@MCU:pl` (plural) or `@MCU:long`. The terms used are listed in the glossary, after the table of contents.
+
+The template relies on the [glossy](https://typst.app/universe/package/glossy/0.9.2) package, whose documentation lists all the fields and modifiers. The report does not need to import it.
 
 ## Subfigures with `subpar`
 

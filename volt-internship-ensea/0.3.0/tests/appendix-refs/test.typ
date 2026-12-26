@@ -1,13 +1,13 @@
 // Regression test: references to appendix headings
 // must read "Annexe A" / "Annexe A.1", not "showAppendices Annexe A."
-#import "/template-internship.typ": *
+#import "/lib.typ": *
 
 #show: internship.with(
   company-logo: image("../../template/media/logo.png"),
   authors: ("Jean DUPONT", "Marie DUBOIS"),
   student-info: [Élève ingénieur],
   title: [Test des renvois vers les annexes],
-  internship-details: [Détails du stage],
+  details: [Détails du stage],
   acknowledgements: [Remerciements],
   abstract: none,
   references: none,

@@ -1,17 +1,12 @@
-#import "@preview/glossy:0.9.2": *
-#show: init-glossary.with(
-  yaml("../../template/glossary.yaml"),
-  term-links: true,
-)
 #import "../../template/acknowledgements.typ": *
 #import "../../template/appendices.typ": *
 
 // Test the local code of the package, not the published version
-#import "/template-internship.typ": *
+#import "/lib.typ": *
 
 // Same as template/abstract.typ, which imports the published package
 #let abstract() = [
-  #abstract-config(language: "fr")[
+  #abstract-block(lang: "fr")[
     _Exemple fictif._ Remplacer les piles de centaines de capteurs sans fil demande un entretien régulier. Ce stage a consisté à concevoir un capteur de température sans fil capable de fonctionner trois ans sur une pile bouton. Le courant moyen mesuré, de 7,9~µA, donne une autonomie estimée à 3,2~ans, qui reste à confirmer par un essai de longue durée.
 
     #underline()[*Mots clés*] : capteur, basse consommation, sans fil, autonomie
@@ -19,7 +14,7 @@
 
   #v(1.8em)
 
-  #abstract-config(language: "en")[
+  #abstract-block(lang: "en")[
     _Fictional example._ Replacing the batteries of hundreds of wireless sensors requires regular maintenance. The goal of this internship was to design a wireless temperature sensor able to run for three years on a coin cell. The measured average current of 7.9~µA gives an estimated battery life of 3.2~years, still to be confirmed by a long-term test.
 
     #underline()[*Keywords*]: sensor, low power, wireless, battery life
@@ -31,6 +26,7 @@
   acknowledgements: acknowledgements(),
   appendices: annexes(),
   references: bibliography("../../template/references.bib"),
+  glossary: yaml("../../template/glossary.yaml"),
 
   // ============================
   // VARIABLES TO MODIFY
@@ -53,7 +49,7 @@
   title: [Conception d'un capteur de température sans fil basse consommation (exemple fictif)],
 
   // Company name, location, duration, etc.
-  internship-details: [*Rapport fictif donné en exemple : l'entreprise, les personnes, les mesures et les résultats sont inventés.*
+  details: [*Rapport fictif donné en exemple : l'entreprise, les personnes, les mesures et les résultats sont inventés.*
 
     Stage effectué du *JJ/MM/20XX au JJ/MM/20XX*, au sein de la société *TechSolutions*, située à Paris.
 
@@ -73,14 +69,6 @@
   enable-list-equations: true,
   // Enable the list of appendices
   enable-list-appendices: true,
-  // Enable the glossary section
-  enable-glossary: true,
-  // Enable the abstract section
-  enable-abstract: true,
-  // Enable the bibliography
-  enable-bibliography: true,
-  // Enable the appendix section
-  enable-appendices: true,
 )
 
 // ============================

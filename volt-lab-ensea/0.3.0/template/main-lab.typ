@@ -1,11 +1,13 @@
-// Test the local code of the package, not the published version
-#import "/template-lab.typ": *
+// FICTIONAL EXAMPLE: the people and the measurements of this report are invented.
+// Replace everything with your own content.
+
+#import "@preview/volt-lab-ensea:0.3.0": *
 
 // ============================
 // VARIABLES TO MODIFY
 // ============================
 
-#show: report.with(
+#show: lab.with(
   // Title of the lab report
   title: [TP n°~1 : étude d'un filtre RC passe-bas (exemple fictif)],
 
@@ -27,12 +29,15 @@
   lang: "fr",
 
   // Description of the lab objectives
-  lab-description: [
+  details: [
     - Calculer la fréquence de coupure d'un filtre RC.
     - Mesurer son gain en fonction de la fréquence.
     - Comparer les mesures à la théorie.
   ],
 )
+
+// To cite sources, see "Bibliography" in the README:
+// https://github.com/Dawod-G/ENSEA_Typst-Template/blob/main/volt-lab-ensea/0.3.0/README.md#bibliography
 
 // ============================
 // DELETE THE LINES BELOW THIS COMMENT
@@ -72,7 +77,7 @@ Le @mesures donne le gain mesuré, et la @courbe le gain théorique.
 
 #figure(
   image(
-    "/template/media/gain.svg",
+    "media/gain.svg",
     width: 65%,
     alt: "Gain en fonction de la fréquence : constant jusqu'à 1 kHz, puis décroissant",
   ),

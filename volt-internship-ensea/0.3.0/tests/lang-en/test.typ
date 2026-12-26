@@ -1,15 +1,11 @@
 // English version of the report: every fixed text of the template is translated.
 // It is also compiled with --pdf-standard a-2a,ua-1 by the CI.
-#import "@preview/glossy:0.9.2": *
-#show: init-glossary.with(
-  yaml("/template/glossary.yaml"),
-  term-links: true,
-)
-#import "/template-internship.typ": *
+#import "/lib.typ": *
+#import "/lib.typ" as lib
 
 #show: internship.with(
   lang: "en",
-  abstract: abstract-config(language: "en")[#lorem(40)],
+  abstract: abstract-block(lang: "en")[#lorem(40)],
   acknowledgements: [#lorem(40)],
   appendices: [
     = An appendix <appendix-a>
@@ -25,12 +21,12 @@
   authors: ("Jane DOE", "John SMITH"),
   student-info: [Engineering student],
   title: [English internship report],
-  internship-details: [Internship details],
+  details: [Internship details],
   enable-list-figures: true,
   enable-list-tables: true,
   enable-list-equations: true,
   enable-list-appendices: true,
-  enable-glossary: true,
+  glossary: yaml("/template/glossary.yaml"),
 )
 
 = Introduction <intro>
@@ -60,3 +56,11 @@ See @intro, @joule, @appendix-a and @appendix-a-1, as in @horowitz2015art.
   assert.eq(logo.alt, "ENSEA logo")
 }
 #context assert(query(image).any(i => i.alt == "ENSEA logo"))
+
+// Only the public functions are exported
+#assert.eq(dictionary(lib).keys().sorted(), (
+  "abstract-block",
+  "ensea-logo",
+  "internship",
+  "named-equation",
+))

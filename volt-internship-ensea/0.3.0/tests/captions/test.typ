@@ -7,7 +7,7 @@
 // - a floating table or listing higher than a page is not cut off
 // - an element placed in a long table keeps its position
 // - a single author can be given without a trailing comma
-#import "/template-internship.typ": *
+#import "/lib.typ": *
 #import "@preview/subpar:0.2.2"
 
 #show: internship.with(
@@ -15,7 +15,7 @@
   authors: "Jean DUPONT",
   student-info: [Élève ingénieur],
   title: [Test des légendes],
-  internship-details: [Détails du stage],
+  details: [Détails du stage],
   acknowledgements: [Remerciements],
   abstract: none,
   references: none,

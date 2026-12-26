@@ -1,18 +1,18 @@
 // Front matter (acknowledgements, abstract): figures and equations are not
 // numbered nor listed; the numbering of the body is not affected
-#import "/template-internship.typ": *
+#import "/lib.typ": *
 
 #show: internship.with(
   company-logo: image("/template/media/logo.png"),
   authors: ("Jean DUPONT",),
   student-info: [Élève ingénieur],
   title: [Test des pages liminaires],
-  internship-details: [Détails du stage],
+  details: [Détails du stage],
   acknowledgements: [
     #figure(rect(), caption: [Figure des remerciements]) <fig-ack>
     $ a = b $ <eq-ack>
   ],
-  abstract: abstract-config(language: "fr")[
+  abstract: abstract-block(lang: "fr")[
     #figure(table[x], caption: [Tableau du résumé]) <tab-abstract>
   ],
   references: none,

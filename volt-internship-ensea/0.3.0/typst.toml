@@ -2,7 +2,7 @@
 name = "volt-internship-ensea"
 version = "0.3.0"
 compiler = "0.14.0"
-entrypoint = "template-internship.typ"
+entrypoint = "lib.typ"
 authors = ["Dawod-G"]
 license = "MIT"
 description = "Unofficial template for internship reports at ENSEA, a French engineering school."

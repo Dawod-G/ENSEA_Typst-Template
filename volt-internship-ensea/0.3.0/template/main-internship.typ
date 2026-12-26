@@ -1,8 +1,6 @@
 // FICTIONAL EXAMPLE: the company, the people, the measurements and the results
 // of this report are invented. Replace everything with your own content.
 
-#import "@preview/glossy:0.9.2": *
-#show: init-glossary.with(yaml("glossary.yaml"), term-links: true)
 #import "abstract.typ": *
 #import "acknowledgements.typ": *
 #import "appendices.typ": *
@@ -10,10 +8,13 @@
 #import "@preview/volt-internship-ensea:0.3.0": *
 
 #show: internship.with(
+  // Optional sections: put // in front of a line to hide it, and remove the @
+  // references pointing to it
   abstract: abstract(),
   acknowledgements: acknowledgements(),
   appendices: annexes(),
   references: bibliography("references.bib"),
+  glossary: yaml("glossary.yaml"),
 
   // ============================
   // VARIABLES TO MODIFY
@@ -36,7 +37,7 @@
   title: [Conception d'un capteur de température sans fil basse consommation (exemple fictif)],
 
   // Company name, location, duration, etc.
-  internship-details: [*Rapport fictif donné en exemple : l'entreprise, les personnes, les mesures et les résultats sont inventés.*
+  details: [*Rapport fictif donné en exemple : l'entreprise, les personnes, les mesures et les résultats sont inventés.*
 
     Stage effectué du *JJ/MM/20XX au JJ/MM/20XX*, au sein de la société *TechSolutions*, située à Paris.
 
@@ -54,8 +55,6 @@
   enable-list-figures: true,
   // Enable the list of equations
   enable-list-equations: true,
-  // Enable the glossary
-  enable-glossary: true,
 )
 
 // ============================
