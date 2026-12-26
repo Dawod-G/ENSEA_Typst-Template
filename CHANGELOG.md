@@ -16,7 +16,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 
 #### Ajouté
 
-- Paramètre `lang` : rapport en français (`"fr"`, par défaut) ou en anglais (`"en"`). Tous les textes fixes du template sont traduits (page de garde, « Chapitre », « Annexe », sommaire, listes, glossaire, remerciements, « et »).
+- Paramètre `lang` : rapport en français (`"fr"`, par défaut) ou en anglais (`"en"`). Tous les textes fixes du template sont traduits (page de garde, « Chapitre », « Annexe », sommaire, listes, glossaire, remerciements, « et », texte alternatif du logo ENSEA).
 - Fonction `ensea-logo()`, qui affiche le logo ENSEA fourni par le paquet.
 - Conformité **PDF/UA-1** (accessibilité) et PDF/A-2a : sommaire correctement balisé, titre de couverture balisé comme titre du document, texte alternatif par défaut pour `ensea-logo()`, textes alternatifs dans l'exemple, section « Accessibility » dans le README.
 
@@ -130,6 +130,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - Les messages d'erreur de `student-info` et `lab-description` demandent un contenu entre crochets `[…]`, et non plus une chaîne.
 - `#set figure.caption(separator: …)` était ignoré.
 - La note de bas de page d'un tableau légendé pouvait se retrouver sur la page précédant le tableau.
+- Le texte alternatif du logo ENSEA, sur la page de garde et dans les en-têtes, est en anglais dans un compte rendu en anglais.
 
 ### [0.2.0][lab-0.2.0] - 2026-12-04
 
