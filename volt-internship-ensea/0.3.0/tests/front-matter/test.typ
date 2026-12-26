@@ -1,6 +1,6 @@
 // Front matter (acknowledgements, abstract): figures and equations are not
 // numbered nor listed; the numbering of the body is not affected
-#import "/template-internship.typ": *
+#import "/lib.typ": *
 
 #show: internship.with(
   company-logo: image("/template/media/logo.png"),

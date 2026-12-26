@@ -4,7 +4,7 @@
 // - a page reference to an appendix shows its page
 // - figures made with subpar follow the template (code of the README)
 // - only the equations with a name are listed
-#import "/template-internship.typ": *
+#import "/lib.typ": *
 #import "@preview/subpar:0.2.2"
 
 #let subfigures(..args) = context subpar.grid(

@@ -1,6 +1,6 @@
 // Without any optional section: no empty page (acknowledgements, list of
 // appendices), and the page numbers still start after the cover page
-#import "/template-internship.typ": *
+#import "/lib.typ": *
 
 #show: internship.with(
   company-logo: image("/template/media/logo.png"),

@@ -1,6 +1,6 @@
 // Regression test: the numbering of code listings restarts at each chapter,
 // like figures, tables and equations
-#import "/template-internship.typ": *
+#import "/lib.typ": *
 
 #show: internship.with(
   company-logo: image("/template/media/logo.png"),

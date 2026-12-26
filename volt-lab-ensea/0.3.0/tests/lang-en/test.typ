@@ -1,6 +1,7 @@
 // English version of the lab report: every fixed text of the template is translated.
 // It is also compiled with --pdf-standard a-2a,ua-1 by the CI.
-#import "/template-lab.typ": *
+#import "/lib.typ": *
+#import "/lib.typ" as lib
 
 #show: lab.with(
   lang: "en",
@@ -22,3 +23,6 @@ See @intro and @ohm.
   assert.eq(logo.alt, "ENSEA logo")
 }
 #context assert(query(image).any(i => i.alt == "ENSEA logo"))
+
+// Only the public functions are exported
+#assert.eq(dictionary(lib).keys().sorted(), ("ensea-logo", "lab"))

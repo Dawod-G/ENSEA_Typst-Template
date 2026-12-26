@@ -2,7 +2,7 @@
 #import "../../template/appendices.typ": *
 
 // Test the local code of the package, not the published version
-#import "/template-internship.typ": *
+#import "/lib.typ": *
 
 // Same as template/abstract.typ, which imports the published package
 #let abstract() = [

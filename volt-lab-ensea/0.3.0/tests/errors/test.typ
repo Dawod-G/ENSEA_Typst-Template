@@ -1,5 +1,5 @@
 // Error messages of the template (catch() is provided by tytanic)
-#import "/template-lab.typ": *
+#import "/lib.typ": *
 
 #let args = (
   title: [Titre],

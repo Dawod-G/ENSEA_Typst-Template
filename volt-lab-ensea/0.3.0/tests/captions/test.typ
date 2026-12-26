@@ -8,7 +8,7 @@
 // - a floating table or listing higher than a page is not cut off
 // - an element placed in a long table keeps its position
 // - a single author can be given without a trailing comma
-#import "/template-lab.typ": *
+#import "/lib.typ": *
 #import "@preview/subpar:0.2.2"
 
 #show: lab.with(

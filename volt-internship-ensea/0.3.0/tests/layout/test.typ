@@ -2,7 +2,7 @@
 // - a wide company logo, even with a size, is not cropped and stays in the cover page and in the header
 // - the box of a short abstract fills the line
 // - a glossary term in a heading or a caption does not count as used in the lists
-#import "/template-internship.typ": *
+#import "/lib.typ": *
 
 #show: internship.with(
   company-logo: image("wide-logo.svg", height: 30mm),

@@ -1,5 +1,5 @@
 // Test the local code of the package, not the published version
-#import "/template-lab.typ": *
+#import "/lib.typ": *
 
 // ============================
 // VARIABLES TO MODIFY

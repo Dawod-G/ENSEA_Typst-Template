@@ -1,6 +1,7 @@
 // English version of the report: every fixed text of the template is translated.
 // It is also compiled with --pdf-standard a-2a,ua-1 by the CI.
-#import "/template-internship.typ": *
+#import "/lib.typ": *
+#import "/lib.typ" as lib
 
 #show: internship.with(
   lang: "en",
@@ -55,3 +56,11 @@ See @intro, @joule, @appendix-a and @appendix-a-1, as in @horowitz2015art.
   assert.eq(logo.alt, "ENSEA logo")
 }
 #context assert(query(image).any(i => i.alt == "ENSEA logo"))
+
+// Only the public functions are exported
+#assert.eq(dictionary(lib).keys().sorted(), (
+  "abstract-block",
+  "ensea-logo",
+  "internship",
+  "named-equation",
+))
