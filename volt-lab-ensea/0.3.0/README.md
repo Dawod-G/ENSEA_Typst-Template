@@ -2,17 +2,17 @@
 
 Unofficial template for lab reports at ENSEA, a French engineering school.
 
-[View this README on GitHub](https://github.com/Dawod-G/ENSEA_Typst-Template/blob/main/volt-lab-ensea/0.2.1/README.md)
+[View this README on GitHub](https://github.com/Dawod-G/ENSEA_Typst-Template/blob/main/volt-lab-ensea/0.3.0/README.md)
 
 ## Usage
 
 Either use this template in the Typst web app:
 ```typst
-#import "@preview/volt-lab-ensea:0.2.1": *
+#import "@preview/volt-lab-ensea:0.3.0": *
 ```
 or use the command line to initialize a new project based on this template:
 ```sh
-typst init @preview/volt-lab-ensea:0.2.1
+typst init @preview/volt-lab-ensea:0.3.0
 ```
 
 ## Default Values
@@ -30,7 +30,7 @@ All fields listed above are **mandatory**, except `lang`.
 ## Example
 
 ```typst
-#import "@preview/volt-lab-ensea:0.2.1": *
+#import "@preview/volt-lab-ensea:0.3.0": *
 
 #show: report.with(
   title: [TP n°~1 : étude d'un filtre RC passe-bas],
@@ -125,7 +125,7 @@ In the web app: *Export* → *PDF* → *PDF standard*. The export fails with an 
 The function `ensea-logo(..args)` displays the ENSEA logo shipped with the package. It takes the same arguments as `image()`, so the report needs no copy of the logo.
 
 ```typst
-#import "@preview/volt-lab-ensea:0.2.1": ensea-logo
+#import "@preview/volt-lab-ensea:0.3.0": ensea-logo
 
 #figure(ensea-logo(width: 25%), caption: [Logo de l'ENSEA])
 ```

@@ -1,6 +1,6 @@
 [package]
 name = "volt-lab-ensea"
-version = "0.2.1"
+version = "0.3.0"
 compiler = "0.14.0"
 entrypoint = "template-lab.typ"
 authors = ["Dawod-G"]

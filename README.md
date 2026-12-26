@@ -5,14 +5,14 @@ Custom templates for documents made at ENSEA, in French or English (`lang: "fr"`
 
 **The reports shown below are fictional examples:** the people, the company, the measurements and the results are invented.
 
-## Lab template: for lab reports (v0.2.1)
+## Lab template: for lab reports (v0.3.0)
 
 [Typst Universe](https://typst.app/universe/package/volt-lab-ensea) \
-[README](https://github.com/Dawod-G/ENSEA_Typst-Template/blob/main/volt-lab-ensea/0.2.1/README.md)
+[README](https://github.com/Dawod-G/ENSEA_Typst-Template/blob/main/volt-lab-ensea/0.3.0/README.md)
 
 <p align="center">
-  <img src="volt-lab-ensea/0.2.1/thumbnail/thumbnail-lab-1.png" width="250" />
-  <img src="volt-lab-ensea/0.2.1/thumbnail/thumbnail-lab-2.png" width="250" />
+  <img src="volt-lab-ensea/0.3.0/thumbnail/thumbnail-lab-1.png" width="250" />
+  <img src="volt-lab-ensea/0.3.0/thumbnail/thumbnail-lab-2.png" width="250" />
 </p>
 
 ## Internship template: for internship reports (v0.3.0)

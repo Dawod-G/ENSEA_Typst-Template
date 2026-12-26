@@ -111,7 +111,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 
 ## volt-lab-ensea
 
-### [0.2.1][lab-0.2.1] - Non publié
+### [0.3.0][lab-0.3.0] - Non publié
 
 #### Modifié
 
@@ -191,7 +191,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 [internship-0.1.2]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.1.1...volt-internship-ensea/v0.1.2
 [internship-0.1.1]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.1.0...volt-internship-ensea/v0.1.1
 [internship-0.1.0]: https://github.com/Dawod-G/ENSEA_Typst-Template/releases/tag/volt-internship-ensea/v0.1.0
-[lab-0.2.1]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-lab-ensea/v0.2.0...HEAD
+[lab-0.3.0]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-lab-ensea/v0.2.0...HEAD
 [lab-0.2.0]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-lab-ensea/v0.1.1...volt-lab-ensea/v0.2.0
 [lab-0.1.1]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-lab-ensea/v0.1.0...volt-lab-ensea/v0.1.1
 [lab-0.1.0]: https://github.com/Dawod-G/ENSEA_Typst-Template/releases/tag/volt-lab-ensea/v0.1.0

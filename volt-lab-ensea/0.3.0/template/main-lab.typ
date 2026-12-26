@@ -1,7 +1,7 @@
 // FICTIONAL EXAMPLE: the people and the measurements of this report are invented.
 // Replace everything with your own content.
 
-#import "@preview/volt-lab-ensea:0.2.1": *
+#import "@preview/volt-lab-ensea:0.3.0": *
 
 // ============================
 // VARIABLES TO MODIFY
