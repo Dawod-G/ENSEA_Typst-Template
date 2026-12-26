@@ -1,10 +1,5 @@
 // English version of the report: every fixed text of the template is translated.
 // It is also compiled with --pdf-standard a-2a,ua-1 by the CI.
-#import "@preview/glossy:0.9.2": *
-#show: init-glossary.with(
-  yaml("/template/glossary.yaml"),
-  term-links: true,
-)
 #import "/template-internship.typ": *
 
 #show: internship.with(
@@ -30,7 +25,7 @@
   enable-list-tables: true,
   enable-list-equations: true,
   enable-list-appendices: true,
-  enable-glossary: true,
+  glossary: yaml("/template/glossary.yaml"),
 )
 
 = Introduction <intro>

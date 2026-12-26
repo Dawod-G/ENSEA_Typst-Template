@@ -1,4 +1,4 @@
-#import "@preview/glossy:0.9.2": *
+#import "@preview/glossy:0.9.2"
 #import "@preview/hydra:0.6.3": anchor, hydra, selectors
 
 // Global variables
@@ -237,13 +237,13 @@
   enable-list-tables: false,
   enable-list-equations: false,
   enable-list-appendices: false,
-  enable-glossary: false,
   lang: "fr", // "fr" or "en"
   // Optional sections, displayed if they are given
   abstract: none,
   acknowledgements: none,
   appendices: none,
   references: none,
+  glossary: none, // yaml("glossary.yaml")
   body,
 ) = {
   // Check if all mandatory variables are defined.
@@ -279,10 +279,23 @@
     )
   }
 
+  if type(glossary) == str {
+    panic(
+      "The `glossary` variable must be the content of the file, not its path: `glossary: yaml(\"glossary.yaml\")`.",
+    )
+  }
+
   if lang not in STRINGS {
     panic("The `lang` variable must be either \"fr\" or \"en\".")
   }
   let t = STRINGS.at(lang)
+
+  // Terms of the glossary: @MCU, @MCU:pl...
+  show: if glossary != none {
+    glossy.init-glossary.with(glossary, term-links: true)
+  } else {
+    it => it
+  }
 
   set document(author: authors, title: title)
 
@@ -725,9 +738,9 @@
     outline(title: none, target: selector(heading).after(<volt-appendices>))
   }
 
-  if (enable-glossary) {
+  if glossary != none {
     pagebreak()
-    glossary-config(glossary(
+    glossary-config(glossy.glossary(
       title: t.glossary,
       theme: my-glossary-theme,
       sort: true,

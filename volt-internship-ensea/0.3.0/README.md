@@ -28,14 +28,14 @@ typst init @preview/volt-internship-ensea:0.3.0
 | `acknowledgements`        | `none`         | Acknowledgements                        | ❌        |
 | `appendices`              | `none`         | Appendices                              | ❌        |
 | `references`              | `none`         | Bibliography: `bibliography("references.bib")` | ❌        |
+| `glossary`                | `none`         | Glossary: `yaml("glossary.yaml")`, see [Glossary](#glossary) | ❌        |
 | `lang`                    | `"fr"`         | Language of the report: `"fr"` or `"en"` | ❌        |
 | `enable-list-figures`     | `true`         | Enable the list of figures              | ❌        |
 | `enable-list-tables`      | `false`        | Enable the list of tables               | ❌        |
 | `enable-list-equations`   | `false`        | Enable the list of equations: only those defined with [`named-equation()`](#named-equation) are listed | ❌        |
 | `enable-list-appendices`  | `false`        | Enable the list of appendices; they are then removed from the table of contents | ❌        |
-| `enable-glossary`         | `false`        | Enable the glossary                     | ❌        |
 
-The abstract, the acknowledgements, the appendices and the bibliography are displayed when they are given. To hide one of them, remove its line or put `//` in front of it.
+The abstract, the acknowledgements, the appendices, the bibliography and the glossary are displayed when they are given. To hide one of them, remove its line or put `//` in front of it.
 
 Figures, tables and equations placed in the acknowledgements or the abstract (front matter) are not numbered nor listed, as usual in academic reports.
 
@@ -43,8 +43,6 @@ In an unnumbered chapter (`#heading(numbering: none)[Conclusion]`), figures, tab
 
 ## Example
 ```typst no-run
-#import "@preview/glossy:0.9.2": *
-#show: init-glossary.with(yaml("glossary.yaml"), term-links: true)
 #import "abstract.typ": *
 #import "acknowledgements.typ": *
 #import "appendices.typ": *
@@ -180,6 +178,21 @@ The function `abstract-block(lang, doc)` displays an abstract in a box with its 
 <p align="center">
   <img src="./thumbnail/abstract-block.png" width="500" alt="French abstract in a bordered box and English abstract in a grey box" />
 </p>
+
+## Glossary
+
+Describe the terms in a `glossary.yaml` file and give it to the template with `glossary: yaml("glossary.yaml")`:
+
+```yaml
+MCU:
+  short: "MCU"
+  long: "microcontrôleur"
+  description: "Circuit intégré qui réunit un processeur, de la mémoire et des périphériques."
+```
+
+Then write `@MCU` in the text: the first use prints "microcontrôleur (MCU)", the next ones "MCU". Modifiers change the form, for example `@MCU:pl` (plural) or `@MCU:long`. The terms used are listed in the glossary, after the table of contents.
+
+The template relies on the [glossy](https://typst.app/universe/package/glossy/0.9.2) package, whose documentation lists all the fields and modifiers. The report does not need to import it.
 
 ## Subfigures with `subpar`
 

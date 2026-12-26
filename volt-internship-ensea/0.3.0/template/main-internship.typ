@@ -1,8 +1,6 @@
 // FICTIONAL EXAMPLE: the company, the people, the measurements and the results
 // of this report are invented. Replace everything with your own content.
 
-#import "@preview/glossy:0.9.2": *
-#show: init-glossary.with(yaml("glossary.yaml"), term-links: true)
 #import "abstract.typ": *
 #import "acknowledgements.typ": *
 #import "appendices.typ": *
@@ -14,6 +12,7 @@
   acknowledgements: acknowledgements(),
   appendices: annexes(),
   references: bibliography("references.bib"),
+  glossary: yaml("glossary.yaml"),
 
   // ============================
   // VARIABLES TO MODIFY
@@ -54,8 +53,6 @@
   enable-list-figures: true,
   // Enable the list of equations
   enable-list-equations: true,
-  // Enable the glossary
-  enable-glossary: true,
 )
 
 // ============================

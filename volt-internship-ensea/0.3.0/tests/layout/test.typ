@@ -2,11 +2,6 @@
 // - a wide company logo, even with a size, is not cropped and stays in the cover page and in the header
 // - the box of a short abstract fills the line
 // - a glossary term in a heading or a caption does not count as used in the lists
-#import "@preview/glossy:0.9.2": *
-#show: init-glossary.with(
-  yaml("/template/glossary.yaml"),
-  term-links: true,
-)
 #import "/template-internship.typ": *
 
 #show: internship.with(
@@ -21,7 +16,7 @@
   appendices: none,
   enable-list-figures: false,
   enable-list-tables: true,
-  enable-glossary: true,
+  glossary: yaml("/template/glossary.yaml"),
 )
 
 = Glossaire : @ENSEA

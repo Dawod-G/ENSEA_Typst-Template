@@ -19,6 +19,7 @@
   check("The `" + name + "` variable must be defined", ..((name): none))
 }
 #check("not a path", company-logo: "media/logo.png")
+#check("not its path", glossary: "glossary.yaml")
 #check("`lang` variable must be either", lang: "de")
 #assert(
   catch(() => abstract-block(lang: "de")[]).contains(

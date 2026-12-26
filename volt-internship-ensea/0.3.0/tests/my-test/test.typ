@@ -1,8 +1,3 @@
-#import "@preview/glossy:0.9.2": *
-#show: init-glossary.with(
-  yaml("../../template/glossary.yaml"),
-  term-links: true,
-)
 #import "../../template/acknowledgements.typ": *
 #import "../../template/appendices.typ": *
 
@@ -31,6 +26,7 @@
   acknowledgements: acknowledgements(),
   appendices: annexes(),
   references: bibliography("../../template/references.bib"),
+  glossary: yaml("../../template/glossary.yaml"),
 
   // ============================
   // VARIABLES TO MODIFY
@@ -73,8 +69,6 @@
   enable-list-equations: true,
   // Enable the list of appendices
   enable-list-appendices: true,
-  // Enable the glossary section
-  enable-glossary: true,
 )
 
 // ============================
