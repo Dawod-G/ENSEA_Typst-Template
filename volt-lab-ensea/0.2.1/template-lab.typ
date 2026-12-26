@@ -3,10 +3,6 @@
 #let HEADING-LVL-2-SPACING = 1.25em
 #let HEADING-LVL-3-SPACING = 1em
 
-// Contrast of at least 3:1 with the black text and 4.5:1 with the white
-// background: links are only marked by their colour (WCAG 1.4.1 and 1.4.3)
-#let LINK-COLOR = blue.darken(10%)
-
 // Fixed texts of the template, by language
 #let STRINGS = (
   fr: (
@@ -94,8 +90,10 @@
     region: t.region,
   )
 
-  // Display links in blue.
-  show link: set text(fill: LINK-COLOR)
+  // Display links in blue
+  // (contrast of at least 3:1 with the black text and 4.5:1 with the white
+  // background: links are only marked by their colour, WCAG 1.4.1 and 1.4.3)
+  show link: set text(fill: blue.darken(10%))
 
   set heading(numbering: "I.1.a.", supplement: t.part)
   show heading: set text(hyphenate: false)
@@ -190,7 +188,7 @@
     )))
     context if too-high.get() {
       // A floating figure cannot be split: it goes back to the flow
-      show place: it => it.body
+      show place.where(float: true): it => it.body
       fig
     } else if fig.placement != none {
       fig

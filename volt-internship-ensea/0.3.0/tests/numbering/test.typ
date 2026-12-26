@@ -37,6 +37,7 @@
 
 #heading(numbering: none)[Introduction]
 #figure(rect(), caption: [Introduction]) <fig-intro>
+$ x = y $
 
 = Premier chapitre <chapitre>
 #figure(rect(), caption: [Premier]) <fig-1>
@@ -55,6 +56,7 @@ $ c = d $ <sans-nom>
 
 #heading(numbering: none)[Conclusion]
 #figure(rect(), caption: [Conclusion]) <fig-conclusion>
+$ x = y $
 Renvois : @fig-intro, @fig-1, @sub, @sub-a, @sub-b, @fig-conclusion, @annexe-fig, @sub-annexe, @annexe, page de l'annexe : #ref(<annexe>, form: "page").
 
 #context assert.eq(counter(heading).at(<chapitre>), (1,))

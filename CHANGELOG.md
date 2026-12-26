@@ -30,10 +30,10 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - Exemple : les deux résumés sont séparés par `#v(1.8em)` au lieu de `#v(1.5em + 1.5em)`, pour garder le même espacement sans le titre invisible.
 - Version minimale de Typst : 0.14.0 (PDF balisés, `math.equation(alt:)`).
 - Dépendances : hydra 0.6.3 (corrige un plantage possible sous Typst 0.15) et glossy 0.9.2.
-- **Migration depuis la 0.2.1** : dans `main-internship.typ`, remplacer aussi `@preview/glossy:0.8.0` par `@preview/glossy:0.9.2`. Sinon, la compilation échoue quand le glossaire est activé (`dictionary does not contain key "reference"`).
+- **Migration depuis la 0.2.1** : remplacer `volt-internship-ensea:0.2.1` par `volt-internship-ensea:0.3.0` dans `main-internship.typ` et `abstract.typ`, et `@preview/glossy:0.8.0` par `@preview/glossy:0.9.2` dans `main-internship.typ`. Sinon, la compilation échoue quand le glossaire est activé (`dictionary does not contain key "reference"`).
 - Le résumé anglais est déclaré en anglais britannique (`en-GB`) et non plus `en-FR`.
 - Légendes en anglais : « Figure 1.1: … » au lieu de « Figure 1.1 – … », comme d'usage en anglais. Le français garde le tiret, précédé d'une espace insécable.
-- En français, les extraits de code légendés s'appellent « Listing 1.1 » au lieu de « Liste 1.1 », comme en anglais.
+- En français, les extraits de code légendés s'appellent « Listing 1.1 » au lieu de « Liste 1.1 », comme en anglais. Relire l'article devant les renvois : « le Listing 1 ».
 - Glossaire : plus d'espace avant le deux-points en anglais (« ENSEA (…): … ») ; en français, l'espace avant le deux-points devient insécable.
 - Liens d'un bleu plus clair, pour mieux les distinguer du texte noir (contraste de 3,8:1 au lieu de 2,2:1).
 - Liste des équations : seules les équations créées avec `named-equation()` y figurent. Les autres y apparaissaient sans nom.
@@ -59,7 +59,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - Après un chapitre non numéroté (`#heading(numbering: none)[Conclusion]`), deux figures pouvaient porter le même numéro. La numérotation continue maintenant celle du chapitre précédent ; dans une introduction non numérotée, « Figure 0.1 » devient « Figure 1 ».
 - Un titre dans les remerciements ou le résumé n'est plus numéroté ni listé au sommaire, et ne décale plus les chapitres.
 - `#ref(<annexe>, form: "page")` affiche la page de l'annexe au lieu de « Annexe A ».
-- Un logo d'entreprise très large ne sort plus de la page de garde ni ne comprime l'en-tête.
+- Un logo d'entreprise très large ne sort plus de la page de garde ni ne comprime l'en-tête. Le template règle sa taille lui-même, sans le rogner, même si `image()` en précise une.
 - Le cadre d'un résumé court occupe toute la largeur de la ligne.
 - Un terme du glossaire dans une légende ou un titre n'est plus considéré comme déjà utilisé dans le texte parce qu'il apparaît dans une liste ou au sommaire.
 
@@ -68,7 +68,6 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 #### Modifié
 
 - Dépendance hydra 0.6.3, qui corrige un plantage possible sous Typst 0.15.
-- README : l'exemple est un extrait du compte rendu fourni ; ajout d'une bibliographie expliqué.
 
 #### Corrigé
 
@@ -117,10 +116,11 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 #### Modifié
 
 - Exemple : un court compte rendu de TP (équation, tableau de mesures, courbe, code légendé, renvois) remplace le texte de remplissage. La page de garde montre où indiquer le groupe, la date et l'encadrant. Le titre et la page de garde précisent que tout est inventé.
-- En français, un renvoi vers un titre affiche « Partie I » au lieu de « Chapitre I ».
-- En français, les extraits de code légendés s'appellent « Listing 1 » au lieu de « Liste 1 », comme en anglais.
+- En français, un renvoi vers un titre affiche « Partie I » au lieu de « Chapitre I ». Relire l'article devant ces renvois : « la Partie I ».
+- En français, les extraits de code légendés s'appellent « Listing 1 » au lieu de « Liste 1 », comme en anglais. Relire l'article devant les renvois : « le Listing 1 ».
 - Légendes en anglais : « Figure 1: … » au lieu de « Figure 1 – … », comme d'usage en anglais. Le français garde le tiret, précédé d'une espace insécable.
 - Liens d'un bleu plus clair, pour mieux les distinguer du texte noir (contraste de 3,8:1 au lieu de 2,2:1).
+- README : l'exemple est un extrait du compte rendu fourni ; ajout d'une bibliographie expliqué.
 
 #### Corrigé
 
@@ -176,6 +176,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 
 #### Modifié
 
+- La CI compile aussi les tests avec la version minimale de Typst.
 - README : liens vers les dernières versions, choix de la langue.
 - Les tests vérifient le code du dépôt au lieu de la version publiée.
 - typstyle ne formate et ne vérifie plus les versions publiées (celles qui ont un tag).

@@ -5,6 +5,7 @@
 // - the separator of the captions can be changed in the report
 // - a footnote stays on the page of its table
 // - a floating table higher than a page is not cut off
+// - an element placed in a long table keeps its position
 // - a single author can be given without a trailing comma
 #import "/template-internship.typ": *
 #import "@preview/subpar:0.2.2"
@@ -46,7 +47,7 @@ Renvois : @bode, @gain et @phase.
 #figure(
   table(
     columns: 2,
-    table.header[f][G],
+    table.header[f][G#place(dx: 3cm)[placé]],
     ..range(120).map(i => [#i]),
   ),
   caption: [Tableau long],

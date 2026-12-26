@@ -8,10 +8,6 @@
 
 #let ROSE-ENSEA = rgb("A6004C")
 
-// Contrast of at least 3:1 with the black text and 4.5:1 with the white and grey
-// backgrounds: links are only marked by their colour (WCAG 1.4.1 and 1.4.3)
-#let LINK-COLOR = blue.darken(10%)
-
 // ENSEA logo of the package, usable in the report: #ensea-logo(width: 25%)
 // (the path is resolved inside the package, so the report needs no copy of it)
 #let ensea-logo(alt: "Logo ENSEA", ..args) = image(
@@ -224,20 +220,6 @@
   doc
 }
 
-// Logo with a given height, reduced if it is wider than the maximum width
-#let fit-logo(logo, height, max-width) = context {
-  let scaled = {
-    set image(height: height)
-    logo
-  }
-  if measure(scaled).width <= max-width {
-    scaled
-  } else {
-    set image(width: max-width)
-    logo
-  }
-}
-
 // ============================
 // MAIN CONFIGURATION
 // ============================
@@ -319,11 +301,13 @@
   )
 
   // Display links in blue, except in the outline
+  // (contrast of at least 3:1 with the black text and 4.5:1 with the white and
+  // grey backgrounds: links are only marked by their colour, WCAG 1.4.1 and 1.4.3)
   show link: it => {
     if type(it.dest) == location {
       it
     } else {
-      set text(fill: LINK-COLOR)
+      set text(fill: blue.darken(10%))
       it
     }
   }
@@ -422,7 +406,7 @@
     )))
     context if too-high.get() {
       // A floating figure cannot be split: it goes back to the flow
-      show place: it => it.body
+      show place.where(float: true): it => it.body
       fig
     } else if fig.placement != none {
       fig
@@ -488,6 +472,15 @@
       counter(math.equation).update(0)
     }
     hdr
+  }
+
+  // Logo scaled to the given height, or less if it is wider than the maximum
+  // width; its proportions are kept, even if the report gives it a size
+  let fit-logo(logo, height, max-width) = context {
+    // Large area: relative sizes need one, and a small one would crop the logo
+    let size = measure(logo, width: 100cm, height: 100cm)
+    let ratio = calc.min(height / size.height, max-width / size.width)
+    scale(ratio * 100%, reflow: true, box(..size, logo))
   }
 
   // First page configuration
@@ -667,6 +660,10 @@
   show outline: it => {
     show ref: r => {
       let (key, ..modifiers) = str(r.target).split(":")
+      // glossy also accepts the article first: @a:MCU
+      if lower(key) in ("a", "an") and modifiers.len() > 0 {
+        key = modifiers.remove(0)
+      }
       let is-term = query(label(key)).any(el => (
         el.func() == metadata and el.value == key
       ))
