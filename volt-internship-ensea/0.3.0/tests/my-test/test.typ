@@ -75,12 +75,6 @@
   enable-list-appendices: true,
   // Enable the glossary section
   enable-glossary: true,
-  // Enable the abstract section
-  enable-abstract: true,
-  // Enable the bibliography
-  enable-bibliography: true,
-  // Enable the appendix section
-  enable-appendices: true,
 )
 
 // ============================

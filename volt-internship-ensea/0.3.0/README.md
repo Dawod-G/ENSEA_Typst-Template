@@ -29,14 +29,13 @@ typst init @preview/volt-internship-ensea:0.3.0
 | `appendices`              | `none`         | Appendices                              | ❌        |
 | `references`              | `none`         | Bibliography: `bibliography("references.bib")` | ❌        |
 | `lang`                    | `"fr"`         | Language of the report: `"fr"` or `"en"` | ❌        |
-| `enable-abstract`         | `true`         | Enable the abstract                     | ❌        |
 | `enable-list-figures`     | `true`         | Enable the list of figures              | ❌        |
 | `enable-list-tables`      | `false`        | Enable the list of tables               | ❌        |
 | `enable-list-equations`   | `false`        | Enable the list of equations: only those defined with [`named-equation()`](#named-equation) are listed | ❌        |
 | `enable-list-appendices`  | `false`        | Enable the list of appendices; they are then removed from the table of contents | ❌        |
 | `enable-glossary`         | `false`        | Enable the glossary                     | ❌        |
-| `enable-bibliography`     | `true`         | Enable the bibliography                 | ❌        |
-| `enable-appendices`       | `true`         | Enable the appendices                   | ❌        |
+
+The abstract, the acknowledgements, the appendices and the bibliography are displayed when they are given. To hide one of them, remove its line or put `//` in front of it.
 
 Figures, tables and equations placed in the acknowledgements or the abstract (front matter) are not numbered nor listed, as usual in academic reports.
 
@@ -73,7 +72,6 @@ In an unnumbered chapter (`#heading(numbering: none)[Conclusion]`), figures, tab
     - Mme *Marie DUBOIS*, Responsable des Opérations #linebreak()
   ],
   enable-list-figures: false,
-  enable-bibliography: false,
 )
 
 = Introduction

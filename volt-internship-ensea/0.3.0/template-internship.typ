@@ -238,11 +238,8 @@
   enable-list-equations: false,
   enable-list-appendices: false,
   enable-glossary: false,
-  enable-abstract: true,
-  enable-bibliography: true,
-  enable-appendices: true,
   lang: "fr", // "fr" or "en"
-  // File to import
+  // Optional sections, displayed if they are given
   abstract: none,
   acknowledgements: none,
   appendices: none,
@@ -618,10 +615,12 @@
     set math.equation(numbering: none)
 
     counter(page).update(1)
-    heading(t.acknowledgements)
-    acknowledgements
+    if acknowledgements != none {
+      heading(t.acknowledgements)
+      acknowledgements
+    }
 
-    if (enable-abstract) {
+    if abstract != none {
       pagebreak()
       abstract
     }
@@ -687,7 +686,7 @@
   outline(
     title: t.contents,
     // Appendices are listed separately, in the "Liste des annexes"
-    target: if enable-list-appendices and enable-appendices {
+    target: if enable-list-appendices and appendices != none {
       selector(heading).before(<volt-appendices>, inclusive: false)
     } else {
       heading
@@ -719,7 +718,7 @@
   }
 
   // Appendix contents configuration
-  if (enable-list-appendices) and (enable-appendices) {
+  if (enable-list-appendices) and appendices != none {
     pagebreak()
     heading(numbering: none, t.list-appendices)
     v(HEADING-LVL-1-SPACING - 0.5em)
@@ -742,7 +741,7 @@
   body
 
   // Bibliography configuration
-  if (enable-bibliography) {
+  if references != none {
     pagebreak()
     set par(justify: false)
     show bibliography: set heading(numbering: "I.1.a.")
@@ -750,7 +749,7 @@
   }
 
   // Appendices configuration
-  if (enable-appendices) {
+  if appendices != none {
     pagebreak()
     show: BACKMATTER // to change numbering style in Appendix
     appendices-config(appendices, lang: lang)
