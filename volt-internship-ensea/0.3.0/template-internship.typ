@@ -86,31 +86,24 @@
 
 #let abstract-config(language: none, doc) = {
   // "FRENCH" and "ENGLISH" are kept for compatibility with versions < 0.3.0
-  if language in ("fr", "FRENCH") {
-    block(
-      fill: none,
-      stroke: rgb("CCCCCC"),
-      inset: 8pt,
-      outset: 5pt,
-      radius: 10pt,
-      [#set text(lang: "fr", region: "fr")
-        #heading(numbering: none, outlined: false)[Résumé]
-        #doc],
-    )
+  let (lang, region, title, fill, stroke) = if language in ("fr", "FRENCH") {
+    ("fr", "fr", [Résumé], none, rgb("CCCCCC"))
   } else if language in ("en", "ENGLISH") {
-    block(
-      fill: rgb("EEEEEE"),
-      stroke: rgb("EEEEEE"),
-      inset: 8pt,
-      outset: 5pt,
-      radius: 10pt,
-      [#set text(lang: "en", region: "gb")
-        #heading(numbering: none, outlined: false)[Abstract]
-        #doc],
-    )
+    ("en", "gb", [Abstract], rgb("EEEEEE"), rgb("EEEEEE"))
   } else {
     panic("Language must be either `fr` or `en`")
   }
+
+  block(
+    fill: fill,
+    stroke: stroke,
+    inset: 8pt,
+    outset: 5pt,
+    radius: 10pt,
+    [#set text(lang: lang, region: region)
+      #heading(numbering: none, outlined: false, title)
+      #doc],
+  )
 }
 
 // ============================
@@ -365,9 +358,7 @@
       [*#it.supplement #numbering(it.numbering, ..number)*#t.caption-sep#it.body]
     }
   } else {
-    context text(
-      [#it.body],
-    )
+    it.body
   }
 
   // Configure the figure caption alignment:
@@ -413,41 +404,13 @@
     content
   }
 
-  set figure(
-    numbering: n => {
-      let appx = state("BACKMATTER", false).get()
-      let hdr = counter(heading).get()
-      let format = if appx {
-        "A.1"
-      } else {
-        "1.1"
-      }
-      let h = if appx {
-        hdr.at(0)
-      } else {
-        hdr.first()
-      }
-      numbering(format, h, n)
-    },
-  )
-
-  set math.equation(
-    numbering: n => {
-      let appx = state("BACKMATTER", false).get()
-      let hdr = counter(heading).get()
-      let format = if appx {
-        "(A.1)"
-      } else {
-        "(1.1)"
-      }
-      let h = if appx {
-        hdr.at(0)
-      } else {
-        hdr.first()
-      }
-      strong(numbering(format, h, n))
-    },
-  )
+  // Number of a figure or an equation, after the one of its chapter or appendix
+  let chapter-numbering(n) = {
+    let format = if state("BACKMATTER", false).get() { "A.1" } else { "1.1" }
+    numbering(format, counter(heading).get().first(), n)
+  }
+  set figure(numbering: chapter-numbering)
+  set math.equation(numbering: n => strong("(" + chapter-numbering(n) + ")"))
 
   // References to appendix headings: "Annexe A", "Annexe A.1"
   show ref: it => {
@@ -604,14 +567,6 @@
     ],
   )
 
-  // From the Typst forum:
-  // https://forum.typst.app/t/how-can-i-switch-from-roman-to-arabic-page-numbers-without-breaking-the-total-page-count/4130
-  // set page(
-  //   numbering: (..n) => context {
-  //     numbering("i/i", n.at(0), ..counter(page).at(<LAST-ROMAN-PAGE>))
-  //   },
-  // )
-
   // Acknowledgements and abstract (front matter):
   // as usual in academic reports, their figures and equations are not numbered
   // nor listed in the lists of figures, tables and equations
@@ -631,67 +586,40 @@
 
   pagebreak()
   // Contents configuration
-  show outline.entry.where(
-    level: 1,
-  ): it => {
-    // make level 1 headings bold
+  show outline.entry.where(level: 1): it => {
+    v(1em, weak: true)
     if it.element.func() == heading {
-      v(1em, weak: true)
+      // make level 1 headings bold
       // set rule rather than strong(): a Strong tag around the entry
       // would break the outline structure required by PDF/UA
       set text(weight: "bold")
       it
-    } // make figure prefix bold
-    else if (it.element.func() == figure) {
-      v(1em, weak: true)
-      link(
-        it.element.location(), // make entry linkable
-        it.indented(strong(it.prefix()), it.inner()),
-      )
-    } // make named-equation prefix bold
-    else if (
-      (it.element.func() == math.equation) and (it.element.has("label"))
-    ) {
-      v(1em, weak: true)
-      let description = names.final().at(str(it.element.label), default: none)
-      link(
-        it.element.location(), // make entry linkable
-        it.indented(strong(it.prefix()), { description + it.inner() }),
-      )
-    } // make equation prefix bold
-    else if (
-      (it.element.func() == math.equation) and not (it.element.has("label"))
-    ) {
-      v(1em, weak: true)
-      link(
-        it.element.location(), // make entry linkable
-        it.indented(strong(it.prefix()), it.inner()),
-      )
     } else {
-      it
+      // make figure and equation prefixes bold, and show the names of the
+      // equations defined with named-equation()
+      let label = it.element.at("label", default: none)
+      let name = if it.element.func() == math.equation and label != none {
+        names.final().at(str(label), default: none)
+      }
+      link(
+        it.element.location(), // make entry linkable
+        it.indented(strong(it.prefix()), name + it.inner()),
+      )
     }
   }
 
   show outline.entry: set text(hyphenate: false)
   show outline: set par(justify: false)
 
-  if not (enable-list-appendices) {
-    outline(
-      title: t.contents,
-      // indent: 1em,
-    )
-  } else {
+  outline(
+    title: t.contents,
     // Appendices are listed separately, in the "Liste des annexes"
-    outline(
-      title: t.contents,
-      // indent: 1em,
-      target: if enable-appendices {
-        selector(heading).before(<volt-appendices>, inclusive: false)
-      } else {
-        heading
-      },
-    )
-  }
+    target: if enable-list-appendices and enable-appendices {
+      selector(heading).before(<volt-appendices>, inclusive: false)
+    } else {
+      heading
+    },
+  )
 
   // Figure contents configuration
   if (enable-list-figures) {
@@ -732,17 +660,10 @@
       theme: my-glossary-theme,
       sort: true,
       ignore-case: false,
-      // show-all: true,
     ))
   }
 
-  // From the Typst forum:
-  // https://forum.typst.app/t/how-can-i-switch-from-roman-to-arabic-page-numbers-without-breaking-the-total-page-count/4130
-  // [#metadata("LAST-ROMAN-PAGE") <LAST-ROMAN-PAGE>]
   pagebreak()
-  // counter(page).update(1)
-  // set page(numbering: "1/1")
-
   // Marks the start of the body, from which the footer shows the chapter
   [#metadata(none) <volt-body>]
   body

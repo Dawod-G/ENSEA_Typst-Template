@@ -141,9 +141,7 @@
       [*#it.supplement #numbering(it.numbering, ..number)*#t.caption-sep#it.body]
     }
   } else {
-    context text(
-      [#it.body],
-    )
+    it.body
   }
 
   // Configure the figure caption alignment:
@@ -180,28 +178,14 @@
   // Configure the raw block properties
   show raw.where(block: true): set par(justify: false)
 
-  // // From the INSA Typst Template by SkytAsul:
-  // // https://github.com/SkytAsul/INSA-Typst-Template
-  // show raw.line: it => if it.count > 1 {
-  //   text(fill: luma(150), str(it.number)) + h(2em) + it.body
-  // } else { it }
-
   // Contents configuration
-  show outline.entry.where(
-    level: 1,
-  ): it => {
+  show outline.entry.where(level: 1): it => {
+    v(1em, weak: true)
     // make level 1 headings bold
-    if it.element.func() == heading {
-      v(1em, weak: true)
-      // set rule rather than strong(): a Strong tag around the entry
-      // would break the outline structure required by PDF/UA
-      set text(weight: "bold")
-      it
-    } // make figure prefix bold
-    else {
-      v(1em, weak: true)
-      it
-    }
+    // set rule rather than strong(): a Strong tag around the entry
+    // would break the outline structure required by PDF/UA
+    set text(weight: "bold") if it.element.func() == heading
+    it
   }
 
   show outline.entry: set text(hyphenate: false)
@@ -220,11 +204,7 @@
     )
 
     #linebreak()
-    #stack(
-      dir: ltr, // left-to-right
-      spacing: 5em, // space between contents
-      ensea-logo(height: 40mm),
-    )
+    #block(ensea-logo(height: 40mm))
 
     #linebreak()
     // Title element: tagged as the document title in the PDF (accessibility)
