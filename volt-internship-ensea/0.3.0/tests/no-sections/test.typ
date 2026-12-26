@@ -23,4 +23,6 @@
   assert.eq(contents.page(), 2)
   assert.eq(counter(page).at(contents), (1,))
   assert.eq(here().page(), 3)
+  // No empty page after the body
+  assert.eq(counter(page).final(), (2,))
 }
