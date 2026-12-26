@@ -6,14 +6,15 @@ Unofficial template for internship reports at ENSEA, a French engineering school
 
 ## Usage
 
-Either use this template in the Typst web app:
-```typst
-#import "@preview/volt-internship-ensea:0.3.0": *
-```
-or use the command line to initialize a new project based on this template:
-```sh
-typst init @preview/volt-internship-ensea:0.3.0
-```
+- **Typst web app**: click *Start from template* and search for `volt-internship-ensea`.
+- **On your computer** (VS Code or another editor, or the command line): create the project with the command below, then open the new folder in your editor and edit `main-internship.typ`.
+  ```sh
+  typst init @preview/volt-internship-ensea:0.3.0
+  ```
+- **In an existing project**: import the package, then follow the [example](#example).
+  ```typst
+  #import "@preview/volt-internship-ensea:0.3.0": *
+  ```
 
 ## Default Values
 
@@ -35,7 +36,7 @@ typst init @preview/volt-internship-ensea:0.3.0
 | `enable-list-equations`   | `false`        | Enable the list of equations: only those defined with [`named-equation()`](#named-equation) are listed | ❌        |
 | `enable-list-appendices`  | `false`        | Enable the list of appendices; they are then removed from the table of contents | ❌        |
 
-The abstract, the acknowledgements, the appendices, the bibliography and the glossary are displayed when they are given. To hide one of them, remove its line or put `//` in front of it.
+The abstract, the acknowledgements, the appendices, the bibliography and the glossary are displayed when they are given. To hide one of them, remove its line or put `//` in front of it. Also remove the `@…` references that point to it (glossary terms, appendix labels, citations), otherwise the compilation fails.
 
 Figures, tables and equations placed in the acknowledgements or the abstract (front matter) are not numbered nor listed, as usual in academic reports.
 
@@ -216,7 +217,7 @@ The function `ensea-logo(..args)` displays the ENSEA logo shipped with the packa
 
 ### `abstract-block()`
 
-The function `abstract-block(lang, doc)` displays an abstract in a box with its title. The `lang` parameter, `"fr"` or `"en"`, sets the title, the hyphenation, the border and the background.
+The function `abstract-block(lang: …, doc)` displays an abstract in a box with its title. The `lang` parameter, `"fr"` or `"en"`, sets the title, the hyphenation, the border and the background.
 
 ```typst no-run
 #import "@preview/volt-internship-ensea:0.3.0": *

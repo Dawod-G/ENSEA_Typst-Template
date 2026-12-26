@@ -8,6 +8,8 @@
 #import "@preview/volt-internship-ensea:0.3.0": *
 
 #show: internship.with(
+  // Optional sections: put // in front of a line to hide it, and remove the @
+  // references pointing to it
   abstract: abstract(),
   acknowledgements: acknowledgements(),
   appendices: annexes(),

@@ -6,14 +6,15 @@ Unofficial template for lab reports at ENSEA, a French engineering school.
 
 ## Usage
 
-Either use this template in the Typst web app:
-```typst
-#import "@preview/volt-lab-ensea:0.3.0": *
-```
-or use the command line to initialize a new project based on this template:
-```sh
-typst init @preview/volt-lab-ensea:0.3.0
-```
+- **Typst web app**: click *Start from template* and search for `volt-lab-ensea`.
+- **On your computer** (VS Code or another editor, or the command line): create the project with the command below, then open the new folder in your editor and edit `main-lab.typ`.
+  ```sh
+  typst init @preview/volt-lab-ensea:0.3.0
+  ```
+- **In an existing project**: import the package, then follow the [example](#example).
+  ```typst
+  #import "@preview/volt-lab-ensea:0.3.0": *
+  ```
 
 ## Default Values
 
@@ -112,7 +113,7 @@ Le gain mesuré vaut -3~dB à la fréquence calculée dans la @theorie, ce qui c
 
 <p align="center">
   <img src="./thumbnail/thumbnail-lab-1.png" width="250" alt="Cover page of the fictional lab report" />
-  <img src="./thumbnail/thumbnail-lab-2.png" width="250" alt="Page with an equation, a table of measurements, a plot and references" />
+  <img src="./thumbnail/thumbnail-lab-2.png" width="250" alt="Page with an equation, a table of measurements, a plot and a code listing" />
 </p>
 
 ## Bibliography

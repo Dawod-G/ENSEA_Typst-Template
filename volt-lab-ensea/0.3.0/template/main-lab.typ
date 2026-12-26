@@ -36,6 +36,9 @@
   ],
 )
 
+// To cite sources, see "Bibliography" in the README:
+// https://github.com/Dawod-G/ENSEA_Typst-Template/blob/main/volt-lab-ensea/0.3.0/README.md#bibliography
+
 // ============================
 // DELETE THE LINES BELOW THIS COMMENT
 // ============================

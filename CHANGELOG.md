@@ -206,7 +206,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - Vignettes générées depuis l'exemple : script `scripts/thumbnails.sh`, lancé à chaque push sur `main` pour les versions sans tag.
 - Workflow unique `maintain-main` pour tout ce qui est commité automatiquement sur `main` (formatage typstyle, liens du README, vignettes), en un seul commit. Il remplace `update-README-links`, `thumbnails` et le job de formatage de `typstyle`, qui ne fait plus que vérifier les PR.
 - Vérification PDF/A-2a + PDF/UA-1 (accessibilité) des exemples et des tests anglais dans la CI. Les images `abstract-block.png` et `named-equation.png` sont le rendu du code des exemples du README, que le script lit directement dans le README (complété des paramètres obligatoires du template, puis recadré).
-- Tests `lang-en`, `front-matter`, `numbering`, `layout` et `errors` (internship), tests `lang-en` et `errors` (lab) et tests de non-régression `appendix-refs`, `listing-numbering` (internship) et `captions` (internship et lab).
+- Tests `lang-en`, `front-matter`, `numbering`, `layout`, `errors` et `no-sections` (internship), tests `lang-en` et `errors` (lab) et tests de non-régression `appendix-refs`, `listing-numbering` (internship) et `captions` (internship et lab).
 
 #### Modifié
 
@@ -215,7 +215,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - Les tests vérifient le code du dépôt au lieu de la version publiée.
 - typstyle ne formate et ne vérifie plus les versions publiées (celles qui ont un tag).
 - `scripts/thumbnails.sh` refuse une version publiée (qui a un tag) ou un dossier inexistant.
-- Les tests `lang-en` et `appendix-refs` sont comparés à des images de référence.
+- Les tests `lang-en`, `appendix-refs`, `captions`, `layout` et `numbering` sont comparés à des images de référence.
 - `typstyle-action` est fixée à la version 1.0.2 (typstyle 0.15.4) au lieu de suivre `main` ; Dependabot propose les mises à jour.
 
 [internship-0.3.0]: https://github.com/Dawod-G/ENSEA_Typst-Template/compare/volt-internship-ensea/v0.2.1...HEAD
