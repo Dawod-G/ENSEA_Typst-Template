@@ -24,7 +24,7 @@ typst init @preview/volt-internship-ensea:0.3.0
 | `student-info`            | `none`         | Information about the student(s)        | ✅        |
 | `title`                   | `none`         | Title of the internship report          | ✅        |
 | `details`                 | `none`         | Company name, location, duration, etc.  | ✅        |
-| `abstract`                | `none`         | Abstract, see [`abstract-config()`](#abstract-config) | ❌        |
+| `abstract`                | `none`         | Abstract, see [`abstract-block()`](#abstract-block) | ❌        |
 | `acknowledgements`        | `none`         | Acknowledgements                        | ❌        |
 | `appendices`              | `none`         | Appendices                              | ❌        |
 | `references`              | `none`         | Bibliography: `bibliography("references.bib")` | ❌        |
@@ -155,9 +155,9 @@ The function `ensea-logo(..args)` displays the ENSEA logo shipped with the packa
 #figure(ensea-logo(width: 25%), caption: [Logo de l'ENSEA])
 ```
 
-### `abstract-config()`
+### `abstract-block()`
 
-The function `abstract-config(language, doc)` defines the border and background of the abstract based on the language parameter, which can take the values `fr` or `en` (`FRENCH` and `ENGLISH` still work).
+The function `abstract-block(lang, doc)` displays an abstract in a box with its title. The `lang` parameter, `"fr"` or `"en"`, sets the title, the hyphenation, the border and the background.
 
 ```typst no-run
 #import "@preview/volt-internship-ensea:0.3.0": *
@@ -165,13 +165,13 @@ The function `abstract-config(language, doc)` defines the border and background 
 #show: internship.with(
   // ... (see Example above)
   abstract: [
-    #abstract-config(language: "fr")[
+    #abstract-block(lang: "fr")[
       #lorem(25)
     ]
 
     #v(1.8em)
 
-    #abstract-config(language: "en")[
+    #abstract-block(lang: "en")[
       #lorem(25)
     ]
   ],
@@ -180,7 +180,7 @@ The function `abstract-config(language, doc)` defines the border and background 
 
 <!-- crop: 3 2.2cm 6.6cm -->
 <p align="center">
-  <img src="./thumbnail/abstract-config.png" width="500" alt="French abstract in a bordered box and English abstract in a grey box" />
+  <img src="./thumbnail/abstract-block.png" width="500" alt="French abstract in a bordered box and English abstract in a grey box" />
 </p>
 
 ## Subfigures with `subpar`

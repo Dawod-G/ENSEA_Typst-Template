@@ -83,17 +83,16 @@
 }
 
 // ============================
-// ABSTRACT CONFIGURATION
+// ABSTRACT BLOCK
 // ============================
 
-#let abstract-config(language: none, doc) = {
-  // "FRENCH" and "ENGLISH" are kept for compatibility with versions < 0.3.0
-  let (lang, region, title, fill, stroke) = if language in ("fr", "FRENCH") {
-    ("fr", "fr", [Résumé], none, rgb("CCCCCC"))
-  } else if language in ("en", "ENGLISH") {
-    ("en", "gb", [Abstract], rgb("EEEEEE"), rgb("EEEEEE"))
+#let abstract-block(lang: none, doc) = {
+  let (region, title, fill, stroke) = if lang == "fr" {
+    ("fr", [Résumé], none, rgb("CCCCCC"))
+  } else if lang == "en" {
+    ("gb", [Abstract], rgb("EEEEEE"), rgb("EEEEEE"))
   } else {
-    panic("Language must be either `fr` or `en`")
+    panic("The `lang` variable must be either \"fr\" or \"en\".")
   }
 
   block(

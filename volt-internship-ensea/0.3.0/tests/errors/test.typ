@@ -21,7 +21,7 @@
 #check("not a path", company-logo: "media/logo.png")
 #check("`lang` variable must be either", lang: "de")
 #assert(
-  catch(() => abstract-config(language: "de")[]).contains(
-    "Language must be either `fr` or `en`",
+  catch(() => abstract-block(lang: "de")[]).contains(
+    "`lang` variable must be either",
   ),
 )

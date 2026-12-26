@@ -9,7 +9,7 @@
 
 #show: internship.with(
   lang: "en",
-  abstract: abstract-config(language: "en")[#lorem(40)],
+  abstract: abstract-block(lang: "en")[#lorem(40)],
   acknowledgements: [#lorem(40)],
   appendices: [
     = An appendix <appendix-a>

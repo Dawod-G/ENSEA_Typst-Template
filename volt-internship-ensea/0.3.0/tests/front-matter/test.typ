@@ -12,7 +12,7 @@
     #figure(rect(), caption: [Figure des remerciements]) <fig-ack>
     $ a = b $ <eq-ack>
   ],
-  abstract: abstract-config(language: "fr")[
+  abstract: abstract-block(lang: "fr")[
     #figure(table[x], caption: [Tableau du résumé]) <tab-abstract>
   ],
   references: none,

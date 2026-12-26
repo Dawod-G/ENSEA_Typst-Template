@@ -16,7 +16,7 @@
   title: [Test de la mise en page],
   details: [Détails du stage],
   acknowledgements: [Remerciements],
-  abstract: abstract-config(language: "fr")[Résumé court.],
+  abstract: abstract-block(lang: "fr")[Résumé court.],
   references: bibliography("/template/references.bib"),
   appendices: none,
   enable-list-figures: false,
