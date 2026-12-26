@@ -52,8 +52,10 @@ All fields listed above are **mandatory**, except `lang`.
 #lorem(120)
 ```
 
+**The report shipped with the template, shown below, is a fictional example:** the people and the measurements are invented. Replace everything with your own content.
+
 <p align="center">
-  <img src="./thumbnail/thumbnail-lab-1.png" width="250" alt="Cover page of the lab report" />
+  <img src="./thumbnail/thumbnail-lab-1.png" width="250" alt="Cover page of the fictional lab report" />
   <img src="./thumbnail/thumbnail-lab-2.png" width="250" alt="Page with an equation, a table of measurements, a plot and references" />
 </p>
 

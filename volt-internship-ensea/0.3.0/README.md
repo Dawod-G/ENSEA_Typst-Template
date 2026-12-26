@@ -54,7 +54,7 @@ Figures, tables and equations placed in the acknowledgements or the abstract (fr
   abstract: abstract(),
   acknowledgements: acknowledgements(),
   appendices: annexes(),
-  references: bibliography("references.bib", full: true),
+  references: bibliography("references.bib"),
 
   company-logo: image("media/logo.png", alt: "Logo de l'entreprise"),
   authors: (
@@ -78,15 +78,17 @@ Figures, tables and equations placed in the acknowledgements or the abstract (fr
 #lorem(120)
 ```
 
+**The report shipped with the template, shown below, is a fictional example:** the company, the people, the measurements and the results are invented. Replace everything with your own content.
+
 <p align="center">
-  <img src="./thumbnail/thumbnail-internship-1.png" width="250" alt="Cover page of the internship report" />
+  <img src="./thumbnail/thumbnail-internship-1.png" width="250" alt="Cover page of the fictional internship report" />
   <img src="./thumbnail/thumbnail-internship-2.png" width="250" alt="Acknowledgements page" />
   <br/>
   <img src="./thumbnail/thumbnail-internship-3.png" width="250" alt="French and English abstracts" />
   <img src="./thumbnail/thumbnail-internship-4.png" width="250" alt="Table of contents" />
     <br/>
-  <img src="./thumbnail/thumbnail-internship-5.png" width="250" alt="Introduction chapter with a figure, a table and a citation" />
-  <img src="./thumbnail/thumbnail-internship-6.png" width="250" alt="Appendix with a figure" />
+  <img src="./thumbnail/thumbnail-internship-5.png" width="250" alt="First page of the body, with a table, a named equation and a code listing" />
+  <img src="./thumbnail/thumbnail-internship-6.png" width="250" alt="Appendix with a table" />
 </p>
 
 ## Accessibility

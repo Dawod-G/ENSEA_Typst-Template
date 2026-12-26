@@ -25,6 +25,8 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - `abstract-config()` accepte `fr` et `en` ; `FRENCH` et `ENGLISH` restent acceptés.
 - Les figures, tableaux et équations des remerciements et du résumé ne sont plus numérotés ni listés, comme d'usage pour les pages liminaires. Un renvoi (`@…`) vers l'un de ces éléments ne compile donc plus : écrire par exemple « la figure ci-dessous ».
 - Le pied de page n'affiche le chapitre en cours qu'à partir du corps du rapport.
+- Exemple : un court rapport de stage fictif (tableau, équation nommée, code légendé, courbe, citation, glossaire, annexe, renvois) remplace le texte de remplissage. Le titre et la page de garde précisent que tout est inventé.
+- Exemple : la bibliographie n'affiche plus que les sources citées (`full: true` retiré).
 - Exemple : les deux résumés sont séparés par `#v(1.8em)` au lieu de `#v(1.5em + 1.5em)`, pour garder le même espacement sans le titre invisible.
 - Version minimale de Typst : 0.14.0 (PDF balisés, `math.equation(alt:)`).
 - Dépendances : hydra 0.6.3 (corrige un plantage possible sous Typst 0.15) et glossy 0.9.2. Avec glossy 0.9, un terme affiché en forme courte, longue ou complète (`@terme:short`, `:long`, `:both`) compte désormais comme sa première utilisation.
@@ -102,7 +104,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 
 #### Modifié
 
-- Exemple : un court compte rendu de TP (équation, tableau de mesures, courbe, code légendé, renvois) remplace le texte de remplissage. La page de garde montre où indiquer le groupe, la date et l'encadrant.
+- Exemple : un court compte rendu de TP (équation, tableau de mesures, courbe, code légendé, renvois) remplace le texte de remplissage. La page de garde montre où indiquer le groupe, la date et l'encadrant. Le titre et la page de garde précisent que tout est inventé.
 - En français, un renvoi vers un titre affiche « Partie I » au lieu de « Chapitre I ».
 - En français, les extraits de code légendés s'appellent « Listing 1 » au lieu de « Liste 1 », comme en anglais.
 - Légendes en anglais : « Figure 1: … » au lieu de « Figure 1 – … », comme d'usage en anglais. Le français garde le tiret, précédé d'une espace insécable.

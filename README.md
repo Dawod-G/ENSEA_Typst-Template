@@ -3,6 +3,8 @@
   
 Custom templates for documents made at ENSEA, in French or English (`lang: "fr"` or `lang: "en"`).
 
+**The reports shown below are fictional examples:** the people, the company, the measurements and the results are invented.
+
 ## Lab template: for lab reports (v0.2.1)
 
 [Typst Universe](https://typst.app/universe/package/volt-lab-ensea) \

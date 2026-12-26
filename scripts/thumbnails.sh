@@ -34,7 +34,7 @@ version=$(basename "$dir")
 # and the parameters that replace "// ... (see Example above)" in the README examples
 case "$package" in
   volt-internship-ensea)
-    prefix=internship pages="1 2 3 4 7 11"
+    prefix=internship pages="1 2 3 4 8 11"
     example_params='  company-logo: image("/template/media/logo.png", alt: "Logo de l'"'"'entreprise"),
   authors: ("Jean DUPONT",),
   student-info: [Élève ingénieur en X#super[ème] année],

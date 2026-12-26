@@ -1,3 +1,6 @@
+// FICTIONAL EXAMPLE: the people and the measurements of this report are invented.
+// Replace everything with your own content.
+
 #import "@preview/volt-lab-ensea:0.2.1": *
 
 // ============================
@@ -6,7 +9,7 @@
 
 #show: report.with(
   // Title of the lab report
-  title: [TP n°~1 : étude d'un filtre RC passe-bas],
+  title: [TP n°~1 : étude d'un filtre RC passe-bas (exemple fictif)],
 
   // Name(s) of the student(s) contributing to the report
   authors: (
@@ -18,7 +21,9 @@
   student-info: [*Élèves ingénieurs en X#super[e] année*, groupe X #linebreak()
     Promotion 20XX, année 20XX/20XX #linebreak()
     Électronique, séance du JJ/MM/AAAA #linebreak()
-    Encadrant : M. *Pierre LEFEVRE*],
+    Encadrant : M. *Pierre LEFEVRE*
+
+    *Compte rendu fictif donné en exemple : les noms et les mesures sont inventés.*],
 
   // Language of the report: "fr" or "en"
   lang: "fr",

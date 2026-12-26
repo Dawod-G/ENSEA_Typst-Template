@@ -1,14 +1,16 @@
+// FICTIONAL EXAMPLE: replace with your own content
 #let annexes() = [
-  = Une figure pour illustrer les "Annexes"
-  #figure(
-    image(
-      "media/logo.png",
-      width: 25%,
-      alt: "Logo générique d'entreprise",
-    ),
-    caption: [Logo générique],
-  )
+  = Relevés du courant moyen <releves>
+  Chaque relevé dure une heure, à 20~°C, avec une mesure toutes les 5~minutes.
 
-  == Annexe de niveau 2
-  #lorem(50)
+  #figure(
+    table(
+      columns: 2,
+      table.header([Prototype], [Courant moyen (µA)]),
+      [N° 1], [7,8],
+      [N° 2], [8,0],
+      [N° 3], [7,9],
+    ),
+    caption: [Courant moyen des trois prototypes],
+  )
 ]

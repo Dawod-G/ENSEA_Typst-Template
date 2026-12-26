@@ -53,4 +53,4 @@
   [Joule heating],
 )
 
-See @intro, @joule, @appendix-a and @appendix-a-1, as in @newton1833philosophiae.
+See @intro, @joule, @appendix-a and @appendix-a-1, as in @horowitz2015art.
