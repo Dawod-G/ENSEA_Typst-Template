@@ -49,6 +49,14 @@ case "$package" in
   *) echo "Unknown package: $package" >&2; exit 1 ;;
 esac
 
+if [ ! -d "$dir" ]; then
+  echo "No such version folder: $dir" >&2; exit 1
+fi
+# A version with a release tag is published: its images must not change
+if git -C "$dir" rev-parse -q --verify "refs/tags/$package/v$version" > /dev/null; then
+  echo "$package $version is published (tag found): images not regenerated" >&2; exit 1
+fi
+
 # The documents import @preview/<package>:<version>: point it to the local code
 cache=$(mktemp -d)
 work="$dir/thumbnail/.pages"

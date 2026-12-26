@@ -4,7 +4,7 @@
 
 #show: internship.with(
   company-logo: image("../../template/media/logo.png"),
-  authors: ("Jean DUPONT",),
+  authors: ("Jean DUPONT", "Marie DUBOIS"),
   student-info: [Élève ingénieur],
   title: [Test des renvois vers les annexes],
   internship-details: [Détails du stage],
@@ -16,11 +16,13 @@
   appendices: [
     = Première annexe <annexe-a>
     == Sous-annexe <annexe-a-1>
+    $ a = b $
   ],
 )
 
 = Introduction <intro>
-Voir @intro, @annexe-a, @annexe-a-1 et @annexe-a[Appendix].
+== Contexte <contexte>
+Voir @intro, @contexte, @annexe-a, @annexe-a-1 et @annexe-a[Appendix].
 
 #context {
   // The supplement is printed in references: it must not be used as a tag

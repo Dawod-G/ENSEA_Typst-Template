@@ -32,13 +32,15 @@ typst init @preview/volt-internship-ensea:0.3.0
 | `enable-abstract`         | `true`         | Enable the abstract                     | ❌        |
 | `enable-list-figures`     | `true`         | Enable the list of figures              | ❌        |
 | `enable-list-tables`      | `false`        | Enable the list of tables               | ❌        |
-| `enable-list-equations`   | `false`        | Enable the list of equations            | ❌        |
-| `enable-list-appendices`  | `false`        | Enable the list of appendices           | ❌        |
+| `enable-list-equations`   | `false`        | Enable the list of equations: only those defined with [`named-equation()`](#named-equation) are listed | ❌        |
+| `enable-list-appendices`  | `false`        | Enable the list of appendices; they are then removed from the table of contents | ❌        |
 | `enable-glossary`         | `false`        | Enable the glossary                     | ❌        |
 | `enable-bibliography`     | `true`         | Enable the bibliography                 | ❌        |
 | `enable-appendices`       | `true`         | Enable the appendices                   | ❌        |
 
 Figures, tables and equations placed in the acknowledgements or the abstract (front matter) are not numbered nor listed, as usual in academic reports.
+
+In an unnumbered chapter (`#heading(numbering: none)[Conclusion]`), figures, tables and equations continue the numbering of the previous chapter; before the first numbered chapter, they are numbered 1, 2, 3…
 
 ## Example
 ```typst no-run
@@ -112,7 +114,7 @@ In the web app: *Export* → *PDF* → *PDF standard*. The export fails with an 
 
 The function `named-equation(equation, label, name)` associates a description and a label with an equation, allowing its name to be displayed in the list of equations.
 
-In a report using the template with `enable-list-equations: true`, the name appears in the list of equations:
+In a report using the template with `enable-list-equations: true`, the name appears in the list of equations. Equations without a name are numbered but not listed:
 
 ```typst no-run
 #import "@preview/volt-internship-ensea:0.3.0": *
@@ -180,6 +182,29 @@ The function `abstract-config(language, doc)` defines the border and background 
 <p align="center">
   <img src="./thumbnail/abstract-config.png" width="500" alt="French abstract in a bordered box and English abstract in a grey box" />
 </p>
+
+## Subfigures with `subpar`
+
+The [subpar](https://typst.app/universe/package/subpar) package uses its own numbering ("Fig. 1"). To number its figures by chapter like the others ("Figure 3.1", and "Figure 3.1a" in references), define this function in the file where you use it, and call it instead of `subpar.grid`:
+
+```typst no-run
+#import "@preview/subpar:0.2.2"
+
+#let subfigures(..args) = context subpar.grid(
+  numbering: figure.numbering,
+  numbering-sub-ref: (n, m) => (figure.numbering)(n) + numbering("a", m),
+  supplement: [Figure],
+  ..args,
+)
+
+#subfigures(
+  figure(image("gain.png", alt: "…"), caption: [Gain]), <gain>,
+  figure(image("phase.png", alt: "…"), caption: [Phase]), <phase>,
+  columns: 2,
+  caption: [Diagramme de Bode],
+  label: <bode>,
+)
+```
 
 ## Changelog
 

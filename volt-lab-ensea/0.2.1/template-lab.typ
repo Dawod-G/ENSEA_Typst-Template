@@ -90,8 +90,10 @@
     region: t.region,
   )
 
-  // Display links in blue.
-  show link: set text(fill: blue.darken(40%))
+  // Display links in blue
+  // (contrast of at least 3:1 with the black text and 4.5:1 with the white
+  // background: links are only marked by their colour, WCAG 1.4.1 and 1.4.3)
+  show link: set text(fill: blue.darken(10%))
 
   set heading(numbering: "I.1.a.", supplement: t.part)
   show heading: set text(hyphenate: false)
@@ -126,24 +128,35 @@
 
   // The number is read at the figure itself, not at its caption: below
   // subfigures, the counter has already counted them. The location goes through
-  // the separator, which the template does not print, so that the caption rules
-  // stay outside of this one and a report can still override them.
-  show figure: fig => {
-    set figure.caption(separator: metadata(fig.location()))
+  // the separator, with the one chosen in the report, if any, so that the caption
+  // rules stay outside of this one and a report can still override them.
+  set figure.caption(separator: t.caption-sep)
+  show figure: fig => context {
+    let sep = figure.caption.separator
+    // In a subfigure, the separator is already the one of the parent figure
+    if type(sep) == content and sep.func() == metadata { sep = sep.value.sep }
+    set figure.caption(separator: metadata((loc: fig.location(), sep: sep)))
     fig
   }
 
   show figure.caption: it => if not (it.numbering == none) {
     context {
-      let sep = figure.caption.separator
-      let in-figure = type(sep) == content and sep.func() == metadata
-      let number = it.counter.at(if in-figure { sep.value } else { here() })
-      [*#it.supplement #numbering(it.numbering, ..number)*#t.caption-sep#it.body]
+      let is-data(sep) = type(sep) == content and sep.func() == metadata
+      let data = figure.caption.separator
+      let number = it.counter.at(if is-data(data) {
+        data.value.loc
+      } else {
+        here()
+      })
+      let sep = if is-data(it.separator) {
+        it.separator.value.sep
+      } else {
+        it.separator
+      }
+      [*#it.supplement #numbering(it.numbering, ..number)*#sep#it.body]
     }
   } else {
-    context text(
-      [#it.body],
-    )
+    it.body
   }
 
   // Configure the figure caption alignment:
@@ -163,16 +176,25 @@
   }
 
   // A table or a listing higher than a page continues on the next one, instead
-  // of losing its last lines below the page; shorter ones are kept in one piece
+  // of losing its last lines below the page; shorter ones are kept in one piece.
+  // The height is measured outside of the flow: a block returned by layout()
+  // could not move to the next page together with its footnotes
   let long-figure = figure.where(kind: table).or(figure.where(kind: raw))
+  let too-high = state("volt-too-high", false)
   show long-figure: set block(breakable: true)
-  show long-figure: fig => if fig.placement != none {
-    fig
-  } else {
-    layout(size => {
-      let height = measure(fig, width: size.width).height
-      if height > size.height { fig } else { block(breakable: false, fig) }
-    })
+  show long-figure: fig => {
+    place(layout(size => too-high.update(
+      measure(fig, width: size.width).height > size.height,
+    )))
+    context if too-high.get() {
+      // A floating figure cannot be split: it goes back to the flow
+      show place.where(float: true): it => it.body
+      fig
+    } else if fig.placement != none {
+      fig
+    } else {
+      block(breakable: false, fig)
+    }
   }
   // A caption placed above a table stays with it
   show figure.caption: set block(sticky: true)
@@ -180,28 +202,14 @@
   // Configure the raw block properties
   show raw.where(block: true): set par(justify: false)
 
-  // // From the INSA Typst Template by SkytAsul:
-  // // https://github.com/SkytAsul/INSA-Typst-Template
-  // show raw.line: it => if it.count > 1 {
-  //   text(fill: luma(150), str(it.number)) + h(2em) + it.body
-  // } else { it }
-
   // Contents configuration
-  show outline.entry.where(
-    level: 1,
-  ): it => {
+  show outline.entry.where(level: 1): it => {
+    v(1em, weak: true)
     // make level 1 headings bold
-    if it.element.func() == heading {
-      v(1em, weak: true)
-      // set rule rather than strong(): a Strong tag around the entry
-      // would break the outline structure required by PDF/UA
-      set text(weight: "bold")
-      it
-    } // make figure prefix bold
-    else {
-      v(1em, weak: true)
-      it
-    }
+    // set rule rather than strong(): a Strong tag around the entry
+    // would break the outline structure required by PDF/UA
+    set text(weight: "bold") if it.element.func() == heading
+    it
   }
 
   show outline.entry: set text(hyphenate: false)
@@ -220,11 +228,7 @@
     )
 
     #linebreak()
-    #stack(
-      dir: ltr, // left-to-right
-      spacing: 5em, // space between contents
-      ensea-logo(height: 40mm),
-    )
+    #block(ensea-logo(height: 40mm))
 
     #linebreak()
     // Title element: tagged as the document title in the PDF (accessibility)

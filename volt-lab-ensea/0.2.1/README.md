@@ -33,7 +33,7 @@ All fields listed above are **mandatory**, except `lang`.
 #import "@preview/volt-lab-ensea:0.2.1": *
 
 #show: report.with(
-  title: [#lorem(10)],
+  title: [TP n°~1 : étude d'un filtre RC passe-bas],
   authors: (
     "Jean DUPONT",
     "Marie DUBOIS",
@@ -42,14 +42,39 @@ All fields listed above are **mandatory**, except `lang`.
     Promotion 20XX #linebreak()
     Année 20XX/20XX],
   lab-description: [
-    - #lorem(15) #linebreak()
-    - #lorem(15) #linebreak()
-    - #lorem(15)
+    - Calculer la fréquence de coupure d'un filtre RC.
+    - Mesurer son gain en fonction de la fréquence.
+    - Comparer les mesures à la théorie.
   ],
 )
 
-= Introduction
-#lorem(120)
+= Étude théorique <theorie>
+
+Avec _R_ = 10~kΩ et _C_ = 10~nF, la fréquence de coupure du filtre vaut :
+#math.equation(
+  block: true,
+  alt: "f c égale 1 sur 2 pi R C, soit environ 1,59 kilohertz",
+  $ f_c = 1 / (2 pi R C) approx "1,59" "kHz" $,
+) <coupure>
+
+= Mesures
+
+Le @mesures donne le gain mesuré.
+
+#figure(
+  table(
+    columns: 3,
+    table.header([Fréquence (Hz)], [Tension de sortie (V)], [Gain (dB)]),
+    [100], [1,00], [0,0],
+    [1590], [0,71], [-3,0],
+    [10000], [0,16], [-15,9],
+  ),
+  caption: [Mesures pour une tension d'entrée de 1~V],
+) <mesures>
+
+= Conclusion
+
+Le gain mesuré vaut -3~dB à la fréquence calculée dans la @theorie, ce qui confirme l'@coupure.
 ```
 
 **The report shipped with the template, shown below, is a fictional example:** the people and the measurements are invented. Replace everything with your own content.
@@ -58,6 +83,27 @@ All fields listed above are **mandatory**, except `lang`.
   <img src="./thumbnail/thumbnail-lab-1.png" width="250" alt="Cover page of the fictional lab report" />
   <img src="./thumbnail/thumbnail-lab-2.png" width="250" alt="Page with an equation, a table of measurements, a plot and references" />
 </p>
+
+## Bibliography
+
+Put your sources in a `references.bib` file next to the report, cite them with `@key`, and add the bibliography at the end of the report. Its title follows `lang`:
+
+```typst no-run
+Le filtre RC est décrit dans @horowitz2015art.
+
+#bibliography("references.bib")
+```
+
+with, in `references.bib`:
+
+```bib
+@book{horowitz2015art,
+  title     = {The Art of Electronics},
+  author    = {Horowitz, Paul and Hill, Winfield},
+  year      = {2015},
+  publisher = {Cambridge University Press},
+}
+```
 
 ## Accessibility
 

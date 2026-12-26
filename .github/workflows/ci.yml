@@ -59,11 +59,13 @@ jobs:
         with:
           typst-version: ${{ steps.typst.outputs.version }}
 
-      - name: Compile the template
+      - name: Compile the template and the tests
         working-directory: ${{ steps.version.outputs.dir }}
         run: |
-          for f in template/main-*.typ; do
-            typst compile --package-cache-path "$TYPST_PACKAGE_CACHE_PATH" "$f" "$RUNNER_TEMP/$(basename "$f" .typ).pdf"
+          for f in template/main-*.typ tests/*/test.typ; do
+            case "$f" in tests/errors/*) continue ;; esac # needs catch() of tytanic
+            echo "Compiling $f"
+            typst compile --root . --package-cache-path "$TYPST_PACKAGE_CACHE_PATH" "$f" "$RUNNER_TEMP/out.pdf"
           done
 
       # Accessibility: the example (French) and the lang-en test (English) must
