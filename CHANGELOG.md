@@ -22,7 +22,9 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 
 #### Modifié
 
-- `abstract-config()` accepte `fr` et `en` ; `FRENCH` et `ENGLISH` restent acceptés.
+- **Noms** : `internship-details` devient `details`, et `abstract-config(language: …)` devient `abstract-block(lang: …)`, qui n'accepte plus que `"fr"` et `"en"`.
+- **Glossaire** : il se donne avec `glossary: yaml("glossary.yaml")`. Le rapport n'importe plus glossy et suit toujours la version du template.
+- **Sections** : le résumé, les remerciements, les annexes, la bibliographie et le glossaire s'affichent dès qu'ils sont donnés. Sans `acknowledgements`, la page « Remerciements » vide disparaît, comme la liste des annexes d'un rapport sans annexe.
 - Les figures, tableaux et équations des remerciements et du résumé ne sont plus numérotés ni listés, comme d'usage pour les pages liminaires. Un renvoi (`@…`) vers l'un de ces éléments ne compile donc plus : écrire par exemple « la figure ci-dessous ».
 - Le pied de page n'affiche le chapitre en cours qu'à partir du corps du rapport.
 - Exemple : un court rapport de stage fictif (tableau, équation nommée, code légendé, courbe, citation, glossaire, annexe, renvois) remplace le texte de remplissage. Le titre et la page de garde précisent que tout est inventé.
@@ -30,19 +32,20 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - Exemple : les deux résumés sont séparés par `#v(1.8em)` au lieu de `#v(1.5em + 1.5em)`, pour garder le même espacement sans le titre invisible.
 - Version minimale de Typst : 0.14.0 (PDF balisés, `math.equation(alt:)`).
 - Dépendances : hydra 0.6.3 (corrige un plantage possible sous Typst 0.15) et glossy 0.9.2.
-- **Migration depuis la 0.2.1** : remplacer `volt-internship-ensea:0.2.1` par `volt-internship-ensea:0.3.0` dans `main-internship.typ` et `abstract.typ`, et `@preview/glossy:0.8.0` par `@preview/glossy:0.9.2` dans `main-internship.typ`. Sinon, la compilation échoue quand le glossaire est activé (`dictionary does not contain key "reference"`).
 - Le résumé anglais est déclaré en anglais britannique (`en-GB`) et non plus `en-FR`.
 - Légendes en anglais : « Figure 1.1: … » au lieu de « Figure 1.1 – … », comme d'usage en anglais. Le français garde le tiret, précédé d'une espace insécable.
 - En français, les extraits de code légendés s'appellent « Listing 1.1 » au lieu de « Liste 1.1 », comme en anglais. Relire l'article devant les renvois : « le Listing 1 ».
 - Glossaire : plus d'espace avant le deux-points en anglais (« ENSEA (…): … ») ; en français, l'espace avant le deux-points devient insécable.
 - Liens d'un bleu plus clair, pour mieux les distinguer du texte noir (contraste de 3,8:1 au lieu de 2,2:1).
 - Liste des équations : seules les équations créées avec `named-equation()` y figurent. Les autres y apparaissaient sans nom.
-- README : numérotation des sous-figures avec `subpar`, effet de `enable-list-appendices` sur le sommaire.
+- README : l'exemple montre toutes les possibilités du template ; numérotation des sous-figures avec `subpar`, effet de `enable-list-appendices` sur le sommaire.
 
 #### Supprimé
 
 - Copie du logo dans `template/media/logo-ENSEA.png`, remplacée par `ensea-logo()`.
 - Titre invisible que `abstract-config()` insérait pour masquer le chapitre du pied de page.
+- Paramètres `enable-abstract`, `enable-bibliography`, `enable-appendices` et `enable-glossary`.
+- Noms internes : `import *` n'apporte plus que `internship`, `abstract-block`, `named-equation` et `ensea-logo`. Les réglages internes (`ROSE-ENSEA`, `HEADING-LVL-…`) et les fonctions de glossy et d'hydra ne sont plus accessibles.
 
 #### Corrigé
 
@@ -53,7 +56,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - `authors` accepte un nom seul (`"Jean DUPONT"`) : oublier la virgule de `("Jean DUPONT",)` arrêtait la compilation avec un message obscur.
 - La description du lien vers une annexe, lue par les lecteurs d'écran, disait « Chapitre Annexe A. » ; elle dit maintenant « Annexe A. ».
 - Exemple : « Xe année » et « 1er mars » suivent l'usage typographique, et un terme ajouté à la fin de `glossary.yaml` n'est plus rattaché à « ENSEA ».
-- Les messages d'erreur de `student-info` et `internship-details` demandent un contenu entre crochets `[…]`, et non plus une chaîne.
+- Les messages d'erreur de `student-info` et de `details` demandent un contenu entre crochets `[…]`, et non plus une chaîne.
 - `#set figure.caption(separator: …)` était ignoré.
 - La note de bas de page d'un tableau légendé pouvait se retrouver sur la page précédant le tableau.
 - Après un chapitre non numéroté (`#heading(numbering: none)[Conclusion]`), deux figures pouvaient porter le même numéro. La numérotation continue maintenant celle du chapitre précédent ; dans une introduction non numérotée, « Figure 0.1 » devient « Figure 1 ».
@@ -62,6 +65,23 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - Un logo d'entreprise très large ne sort plus de la page de garde ni ne comprime l'en-tête. Le template règle sa taille lui-même, sans le rogner, même si `image()` en précise une.
 - Le cadre d'un résumé court occupe toute la largeur de la ligne.
 - Un terme du glossaire dans une légende ou un titre n'est plus considéré comme déjà utilisé dans le texte parce qu'il apparaît dans une liste ou au sommaire.
+
+#### Migration depuis la 0.2.1
+
+1. Remplacer `volt-internship-ensea:0.2.1` par `volt-internship-ensea:0.3.0` dans `main-internship.typ` **et** dans `abstract.typ` (un oubli dans `abstract.typ` ne provoque pas d'erreur). La ligne `#import` d'`abstract.typ` nomme aussi `abstract-config`, à remplacer par `abstract-block`.
+2. Dans `main-internship.typ`, supprimer les lignes `#import "@preview/glossy:0.8.0": *` et `#show: init-glossary.with(…)`. Si le rapport utilise des termes du glossaire (`@ENSEA`), ajouter `glossary: yaml("glossary.yaml"),` dans `internship.with(…)`, sinon la compilation échoue (`label <ENSEA> does not exist in the document`). La page « Glossaire » s'affiche alors toujours.
+3. Adapter les noms :
+
+| 0.2.1 | 0.3.0 |
+|---|---|
+| `internship-details: […]` | `details: […]` |
+| `#abstract-config(language: "FRENCH")[…]` | `#abstract-block(lang: "fr")[…]` |
+| `#abstract-config(language: "ENGLISH")[…]` | `#abstract-block(lang: "en")[…]` |
+| `enable-glossary: …` | supprimer la ligne, voir l'étape 2 |
+| `enable-abstract: false` | supprimer aussi la ligne `abstract:` |
+| `enable-bibliography: false` | supprimer aussi la ligne `references:` |
+| `enable-appendices: false` | supprimer aussi la ligne `appendices:` |
+| `enable-abstract`, `enable-bibliography` ou `enable-appendices` à `true` | supprimer la ligne |
 
 ### [0.2.1][internship-0.2.1] - 2026-12-09
 
@@ -115,22 +135,35 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 
 #### Modifié
 
+- **Noms** : la fonction `report()` devient `lab()`, et `lab-description` devient `details`, comme dans volt-internship-ensea.
 - Exemple : un court compte rendu de TP (équation, tableau de mesures, courbe, code légendé, renvois) remplace le texte de remplissage. La page de garde montre où indiquer le groupe, la date et l'encadrant. Le titre et la page de garde précisent que tout est inventé.
 - En français, un renvoi vers un titre affiche « Partie I » au lieu de « Chapitre I ». Relire l'article devant ces renvois : « la Partie I ».
 - En français, les extraits de code légendés s'appellent « Listing 1 » au lieu de « Liste 1 », comme en anglais. Relire l'article devant les renvois : « le Listing 1 ».
 - Légendes en anglais : « Figure 1: … » au lieu de « Figure 1 – … », comme d'usage en anglais. Le français garde le tiret, précédé d'une espace insécable.
 - Liens d'un bleu plus clair, pour mieux les distinguer du texte noir (contraste de 3,8:1 au lieu de 2,2:1).
-- README : l'exemple est un extrait du compte rendu fourni ; ajout d'une bibliographie expliqué.
+- README : l'exemple montre toutes les possibilités du template ; ajout d'une bibliographie expliqué.
+
+#### Supprimé
+
+- Noms internes : `import *` n'apporte plus que `lab` et `ensea-logo`.
 
 #### Corrigé
 
 - Une figure contenant des sous-figures affichait le numéro de la dernière sous-figure (« Figure 3 » au lieu de « Figure 1 »), différent de celui des renvois.
 - Un tableau ou un extrait de code légendé plus haut qu'une page perdait ses dernières lignes. Il continue maintenant sur la page suivante ; les plus courts restent d'un seul tenant, même avec `#show figure: set block(breakable: true)`. Un tableau ou un code flottant (`placement:`) trop haut est remis dans le texte pour pouvoir être coupé.
 - `authors` accepte un nom seul (`"Jean DUPONT"`) : oublier la virgule de `("Jean DUPONT",)` arrêtait la compilation avec un message obscur.
-- Les messages d'erreur de `student-info` et `lab-description` demandent un contenu entre crochets `[…]`, et non plus une chaîne.
+- Les messages d'erreur de `student-info` et de `details` demandent un contenu entre crochets `[…]`, et non plus une chaîne.
 - `#set figure.caption(separator: …)` était ignoré.
 - La note de bas de page d'un tableau légendé pouvait se retrouver sur la page précédant le tableau.
 - Le texte alternatif du logo ENSEA, sur la page de garde et dans les en-têtes, est en anglais dans un compte rendu en anglais.
+
+#### Migration depuis la 0.2.0
+
+| 0.2.0 | 0.3.0 |
+|---|---|
+| `volt-lab-ensea:0.2.0` | `volt-lab-ensea:0.3.0` |
+| `#show: report.with(` | `#show: lab.with(` |
+| `lab-description: […]` | `details: […]` |
 
 ### [0.2.0][lab-0.2.0] - 2026-12-04
 
@@ -172,7 +205,7 @@ Chaque paquet publié sur [Typst Universe](https://typst.app/universe/) suit son
 - Ce journal des modifications et la procédure de publication dans le README.
 - Vignettes générées depuis l'exemple : script `scripts/thumbnails.sh`, lancé à chaque push sur `main` pour les versions sans tag.
 - Workflow unique `maintain-main` pour tout ce qui est commité automatiquement sur `main` (formatage typstyle, liens du README, vignettes), en un seul commit. Il remplace `update-README-links`, `thumbnails` et le job de formatage de `typstyle`, qui ne fait plus que vérifier les PR.
-- Vérification PDF/A-2a + PDF/UA-1 (accessibilité) des exemples et des tests anglais dans la CI. Les images `abstract-config.png` et `named-equation.png` sont le rendu du code des exemples du README, que le script lit directement dans le README (complété des paramètres obligatoires du template, puis recadré).
+- Vérification PDF/A-2a + PDF/UA-1 (accessibilité) des exemples et des tests anglais dans la CI. Les images `abstract-block.png` et `named-equation.png` sont le rendu du code des exemples du README, que le script lit directement dans le README (complété des paramètres obligatoires du template, puis recadré).
 - Tests `lang-en`, `front-matter`, `numbering`, `layout` et `errors` (internship), tests `lang-en` et `errors` (lab) et tests de non-régression `appendix-refs`, `listing-numbering` (internship) et `captions` (internship et lab).
 
 #### Modifié
