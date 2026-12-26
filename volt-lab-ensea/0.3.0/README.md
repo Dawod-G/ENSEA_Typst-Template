@@ -29,16 +29,19 @@ All fields listed above are **mandatory**, except `lang`.
 
 ## Example
 
-```typst
+This example uses every parameter of the template. It relies on the files created by `typst init`, and on a `references.bib` file described in [Bibliography](#bibliography):
+
+```typst no-run
 #import "@preview/volt-lab-ensea:0.3.0": *
 
 #show: lab.with(
+  // Mandatory parameters
   title: [TP n°~1 : étude d'un filtre RC passe-bas],
   authors: (
     "Jean DUPONT",
     "Marie DUBOIS",
   ),
-  student-info: [*Élève ingénieur en X#super[e] année* #linebreak()
+  student-info: [*Élèves ingénieurs en X#super[e] année* #linebreak()
     Promotion 20XX #linebreak()
     Année 20XX/20XX],
   details: [
@@ -46,11 +49,14 @@ All fields listed above are **mandatory**, except `lang`.
     - Mesurer son gain en fonction de la fréquence.
     - Comparer les mesures à la théorie.
   ],
+
+  // Language of the report: "fr" or "en"
+  lang: "fr",
 )
 
 = Étude théorique <theorie>
 
-Avec _R_ = 10~kΩ et _C_ = 10~nF, la fréquence de coupure du filtre vaut :
+Avec _R_ = 10~kΩ et _C_ = 10~nF, la fréquence de coupure du filtre vaut @horowitz2015art :
 #math.equation(
   block: true,
   alt: "f c égale 1 sur 2 pi R C, soit environ 1,59 kilohertz",
@@ -59,7 +65,9 @@ Avec _R_ = 10~kΩ et _C_ = 10~nF, la fréquence de coupure du filtre vaut :
 
 = Mesures
 
-Le @mesures donne le gain mesuré.
+== Gain du filtre
+
+Le @mesures donne le gain mesuré, et la @courbe le gain théorique.
 
 #figure(
   table(
@@ -72,9 +80,32 @@ Le @mesures donne le gain mesuré.
   caption: [Mesures pour une tension d'entrée de 1~V],
 ) <mesures>
 
+#figure(
+  image("media/gain.svg", width: 65%, alt: "Gain en fonction de la fréquence : constant, puis décroissant"),
+  caption: [Gain théorique du filtre],
+) <courbe>
+
+== Calcul du gain
+
+Le @code convertit les tensions en décibels.
+
+#figure(
+  ```c
+  double gain_db(double v_out, double v_in) {
+      return 20 * log10(v_out / v_in);
+  }
+  ```,
+  caption: [Calcul du gain en C],
+) <code>
+
 = Conclusion
 
 Le gain mesuré vaut -3~dB à la fréquence calculée dans la @theorie, ce qui confirme l'@coupure.
+
+#figure(ensea-logo(width: 25%), caption: [Logo de l'ENSEA])
+
+// Sources cited in the report, see "Bibliography" below
+#bibliography("references.bib")
 ```
 
 **The report shipped with the template, shown below, is a fictional example:** the people and the measurements are invented. Replace everything with your own content.

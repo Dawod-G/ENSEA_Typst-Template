@@ -42,38 +42,101 @@ Figures, tables and equations placed in the acknowledgements or the abstract (fr
 In an unnumbered chapter (`#heading(numbering: none)[Conclusion]`), figures, tables and equations continue the numbering of the previous chapter; before the first numbered chapter, they are numbered 1, 2, 3…
 
 ## Example
+
+This example uses every parameter of the template. It relies on the files created by `typst init` (`abstract.typ`, `glossary.yaml`, `references.bib`…):
+
 ```typst no-run
+#import "@preview/volt-internship-ensea:0.3.0": *
 #import "abstract.typ": *
 #import "acknowledgements.typ": *
 #import "appendices.typ": *
 
-#import "@preview/volt-internship-ensea:0.3.0": *
-
 #show: internship.with(
-  abstract: abstract(),
-  acknowledgements: acknowledgements(),
-  appendices: annexes(),
-  references: bibliography("references.bib"),
-
+  // Mandatory parameters
   company-logo: image("media/logo.png", alt: "Logo de l'entreprise"),
-  authors: (
-    "Jean DUPONT",
-  ),
+  authors: ("Jean DUPONT",),
   student-info: [*Élève ingénieur en X#super[e] année* #linebreak()
     Promotion 20XX #linebreak()
     Année 20XX/20XX],
-  title: [#lorem(10)],
-  details: [Stage effectué du *1#super[er] mars au 30 août 2025*, au sein de la société *TechSolutions*, située à Paris.
+  title: [Conception d'un capteur de température sans fil],
+  details: [Stage effectué du *1#super[er] mars au 30 août 20XX*, au sein de la société *TechSolutions*, située à Paris.
 
     Sous la responsabilité de : #linebreak()
-    - M. *Pierre LEFEVRE*, Directeur de la Stratégie #linebreak()
-    - Mme *Marie DUBOIS*, Responsable des Opérations #linebreak()
+    - M. *Pierre LEFEVRE*, tuteur en entreprise #linebreak()
+    - Mme *Marie DUBOIS*, tutrice académique #linebreak()
   ],
-  enable-list-figures: false,
+
+  // Optional sections: remove a line to hide its section
+  acknowledgements: acknowledgements(),
+  abstract: abstract(),
+  glossary: yaml("glossary.yaml"),
+  references: bibliography("references.bib"),
+  appendices: annexes(),
+
+  // Lists displayed after the table of contents
+  enable-list-figures: true,
+  enable-list-tables: true,
+  enable-list-equations: true,
+  enable-list-appendices: true,
+
+  // Language of the report: "fr" or "en"
+  lang: "fr",
 )
 
-= Introduction
-#lorem(120)
+= Introduction <introduction>
+Ce stage de l'@ENSEA porte sur un capteur piloté par un @MCU.  // terms of glossary.yaml
+
+= Réalisation
+== Bilan de consommation
+Le @charges donne la charge consommée, et l'@courant-moyen le courant moyen @horowitz2015art.
+
+#figure(
+  table(
+    columns: 2,
+    table.header([Phase], [Charge (µC)]),
+    [Veille], [600],
+    [Mesure et émission], [1550],
+  ),
+  caption: [Charge consommée pendant un cycle de 5~minutes],
+) <charges>
+
+// Equation, label, then name shown in the list of equations
+#named-equation(
+  math.equation(
+    block: true,
+    alt: "I moyen égale Q sur T, environ 7,2 microampères",
+    $ I_"moy" = Q / T approx "7,2" "µA" $,
+  ),
+  <courant-moyen>,
+  [Courant moyen],
+)
+
+== Programme
+Le @code met le capteur en veille entre deux mesures.
+
+#figure(
+  ```c
+  while (1) {
+      radio_send(read_temperature());
+      sleep_seconds(300);
+  }
+  ```,
+  caption: [Boucle principale du capteur],
+) <code>
+
+= Résultats
+La @autonomie donne l'autonomie calculée ; les relevés sont dans l'@releves.
+
+#figure(
+  image("media/autonomie.svg", width: 65%, alt: "Autonomie en fonction de l'intervalle entre deux mesures"),
+  caption: [Autonomie théorique],
+) <autonomie>
+
+// Unnumbered chapter
+#heading(numbering: none)[Conclusion]
+L'objectif annoncé dans le @introduction est atteint.
+
+#figure(ensea-logo(width: 25%), caption: [Logo de l'ENSEA])
 ```
 
 **The report shipped with the template, shown below, is a fictional example:** the company, the people, the measurements and the results are invented. Replace everything with your own content.
