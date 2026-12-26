@@ -39,6 +39,7 @@ See [CHANGELOG.md](CHANGELOG.md) (in French).
 
 1. Copy the latest version folder (e.g. `volt-internship-ensea/0.3.0`) to the new version number.
 2. Bump the version in `typst.toml`, the `@preview` imports of `template/` and the README links.
+   Check [Typst Universe](https://typst.app/universe/) for new versions of the packages used (`glossy`, `hydra`, and `subpar` in the README and the tests): Dependabot does not cover them.
 3. Make the changes and describe them in `CHANGELOG.md`, under the new version marked "Non publié".
    The thumbnails are regenerated from the example by the `maintain-main` workflow on every push to `main` (versions without a tag only), or by hand with `scripts/thumbnails.sh volt-internship-ensea/0.3.0` (pages listed in the script).
 4. Submit the folder, without `tests/`, to [typst/packages](https://github.com/typst/packages).
